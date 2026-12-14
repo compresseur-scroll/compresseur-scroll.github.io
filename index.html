@@ -468,6 +468,13 @@ footer .in { max-width: 1240px; margin: 0 auto; padding: 28px var(--gut) calc(28
 .lp-hud-n { grid-row: span 2; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font: 700 16px/1 var(--f-display); background: var(--accent); color: var(--accent-ink); }
 .lp-hud-t { font: 700 17px/1.1 var(--f-display); font-stretch: 105%; }
 .lp-hud-s { font-size: 12px; color: var(--ink-soft); }
+.lp-zoom { top: auto; }
+.lp-zoom .lp-touch { display: none; }
+@media (pointer: coarse) { .lp-zoom .lp-touch { display: grid; } .lp-hint { display: none; } }
+.lp-zoom .lp-touch[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+.lp-zoom #lp-guide { opacity: .45; } .lp3d.free .lp-zoom #lp-guide { opacity: 1; border-color: var(--accent); }
+.lp-wheel { position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); margin: 0; z-index: 3; pointer-events: none; font: 500 13px var(--f-text); color: var(--ink); background: rgba(13, 16, 20, .85); border: 1px solid var(--line-2); border-radius: var(--r-s); padding: 8px 12px; }
+:root[data-theme="sable"] .lp-wheel { background: var(--glass); }
 .lp-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; }
 .lg-dot { width: 22px; height: 10px; border-radius: 5px; display: inline-block; background: linear-gradient(90deg, var(--c1), var(--c2)); }
 .lg-air { width: 22px; height: 10px; display: inline-block; background: radial-gradient(circle, var(--c) 0 2px, transparent 2.5px) 0 50% / 7px 10px repeat-x; }
@@ -913,7 +920,14 @@ footer .team { flex-basis: 100%; color: var(--ink); }
         <canvas id="lp-canvas" role="img" aria-label="Circuit de climatisation en 3D / 3D air conditioning circuit"></canvas>
         <div class="lp-tags" id="lp-tags"></div>
         <span class="fig-no">Fig. 1</span>
-        <span class="drag-hint" aria-hidden="true"><span data-l="fr">↔ Glissez pour tourner</span><span data-l="en">↔ Drag to rotate</span></span>
+        <span class="drag-hint lp-hint" aria-hidden="true"><span data-l="fr">Glisser : tourner · clic droit : déplacer · Ctrl + molette : zoom</span><span data-l="en">Drag: rotate · right-click: pan · Ctrl + wheel: zoom</span></span>
+        <div class="lk-zoom lp-zoom" role="group" aria-label="Caméra / Camera">
+          <button type="button" id="lp-zin" aria-label="Zoom avant / Zoom in">+</button>
+          <button type="button" id="lp-zout" aria-label="Zoom arrière / Zoom out">−</button>
+          <button type="button" id="lp-touch" class="lp-touch" aria-pressed="false" aria-label="Explorer au doigt / Explore by touch" title="Explorer au doigt / Explore by touch"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1v14M1 8h14M8 1l-2 2M8 1l2 2M8 15l-2-2M8 15l2-2M1 8l2-2M1 8l2 2M15 8l-2-2M15 8l-2 2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></button>
+          <button type="button" id="lp-guide" aria-label="Revenir à la vue guidée / Back to guided view" title="Vue guidée / Guided view"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+        </div>
+        <p class="lp-wheel" id="lp-wheel" hidden><span data-l="fr">Ctrl + molette pour zoomer</span><span data-l="en">Ctrl + wheel to zoom</span></p>
         <div class="lp-hud" aria-hidden="true">
           <span class="lp-hud-n" id="lp-hud-n">1</span>
           <span class="lp-hud-t" id="lp-hud-t"></span>
@@ -923,6 +937,7 @@ footer .team { flex-basis: 100%; color: var(--ink); }
       </div>
       <div class="lp-bar">
         <button type="button" class="btn btn-ghost btn-sm" id="lp-play" aria-pressed="false">Pause</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="lp-xray" aria-pressed="true"><span data-l="fr">Moteur transparent</span><span data-l="en">See-through engine</span></button>
         <ul class="legend">
           <li><span class="lg-dot" style="--c1:#ff5a24;--c2:#ffb340"></span><span data-l="fr">Fluide haute pression</span><span data-l="en">High-pressure refrigerant</span></li>
           <li><span class="lg-dot" style="--c1:#9fe2ff;--c2:#3f7dff"></span><span data-l="fr">Fluide basse pression</span><span data-l="en">Low-pressure refrigerant</span></li>
@@ -2943,6 +2958,17 @@ const MAT = {
   blue: pbr('#2a6fd0', 0, 0.5),
 };
 const E = new THREE.Group(); rig.add(E);
+// moteur « en transparence » : les pièces qui masquent le compresseur et le circuit passent en verre fumé ;
+// poulies, galets, courroie (acier) et compresseur restent pleins pour voir l'entraînement fonctionner
+const XRAY = ['cast', 'alu', 'aluD', 'plastic', 'plasticG', 'exh', 'shield', 'battery', 'lead', 'rubber', 'filter', 'blue', 'yellow', 'red', 'tank', 'coolant', 'washer'];
+const XR0 = new Map(XRAY.map((k) => [k, { t: MAT[k].transparent, o: MAT[k].opacity, d: MAT[k].depthWrite }]));
+function setXray(on) {
+  for (const k of XRAY) {
+    const m = MAT[k], o = XR0.get(k);
+    m.transparent = on || o.t; m.opacity = on ? Math.min(o.o, k === 'cast' || k === 'alu' || k === 'aluD' ? 0.16 : 0.22) : o.o; m.depthWrite = on ? false : o.d; m.needsUpdate = true;
+  }
+}
+setXray(true);
 const LOT = {};
 const _m4 = new THREE.Matrix4(), _q4 = new THREE.Quaternion(), _e4 = new THREE.Euler(), _p4 = new THREE.Vector3(), _s4 = new THREE.Vector3();
 const flat = (geo) => {
@@ -3649,17 +3675,34 @@ const KEYS = [
 ].map((k) => ({ ...k, d: k.d.normalize(), p: k.p && k.p.normalize() }));
 const DIR_P = V(0.3, 1.5, 1.0).normalize(); // téléphone : vue plongeante depuis l'avant
 const controls = new OrbitControls(camera, canvas);
-controls.enableDamping = true; controls.dampingFactor = 0.08; controls.enablePan = false;
-controls.minPolarAngle = 0.35; controls.maxPolarAngle = 1.25; controls.rotateSpeed = 0.6;
+controls.enableDamping = true; controls.dampingFactor = 0.08; controls.enablePan = true; controls.screenSpacePanning = true;
+controls.minPolarAngle = 0.05; controls.maxPolarAngle = 1.62; controls.rotateSpeed = 0.6; controls.zoomSpeed = 0.9;
+controls.minDistance = 18; controls.maxDistance = 1100; controls.zoomToCursor = true;
 controls.target.copy(KEYS[0].t);
 const portrait = () => box.clientWidth / box.clientHeight < 1;
 camera.position.copy(KEYS[0].t).add((portrait() ? DIR_P : KEYS[0].d).clone().multiplyScalar(300));
 const fine = matchMedia('(pointer: fine)').matches;
-controls.enabled = fine; controls.enableZoom = false;
+controls.enabled = fine; controls.enableZoom = true;
 if (!fine) canvas.style.touchAction = 'pan-y';
 controls.addEventListener('change', () => (needs = true));
+let freeCam = false;
 let dirT = 0; // temps restant pour ramener la direction de vue vers celle de l'étape (annulé dès que l'utilisateur prend la main)
-controls.addEventListener('start', () => (dirT = 0));
+controls.addEventListener('start', () => { dirT = 0; setFree(true); });
+// caméra libre : dès que l'utilisateur prend la main, la caméra ne suit plus les étapes (bouton « vue guidée » pour revenir)
+function setFree(on) { freeCam = on; box.classList.toggle('free', on); if (!on) dirT = 3.2; needs = true; }
+// molette : zoom seulement avec Ctrl / Cmd (sinon la page défile normalement)
+let wheelT = 0; const wheelEl = document.getElementById('lp-wheel');
+canvas.addEventListener('wheel', (e) => {
+  if (e.ctrlKey || e.metaKey) return;
+  e.stopImmediatePropagation();
+  if (wheelEl) { wheelEl.hidden = false; clearTimeout(wheelT); wheelT = setTimeout(() => (wheelEl.hidden = true), 1400); }
+}, { capture: true });
+const dolly = (f) => { const o = camera.position.clone().sub(controls.target), d = THREE.MathUtils.clamp(o.length() * f, controls.minDistance, controls.maxDistance); camera.position.copy(controls.target).addScaledVector(o.normalize(), d); setFree(true); controls.update(); needs = true; };
+document.getElementById('lp-zin').addEventListener('click', () => dolly(0.75));
+document.getElementById('lp-zout').addEventListener('click', () => dolly(1.33));
+document.getElementById('lp-guide').addEventListener('click', () => setFree(false));
+const tbtn = document.getElementById('lp-touch');
+tbtn.addEventListener('click', () => { const on = tbtn.getAttribute('aria-pressed') !== 'true'; tbtn.setAttribute('aria-pressed', String(on)); controls.enabled = fine || on; canvas.style.touchAction = on || fine ? 'none' : 'pan-y'; });
 
 let fitA = 0.25, laidOut = false;
 // téléphone : on recentre sur l'axe de la voiture, sauf si l'étape a sa propre vue (tp, p, rp)
@@ -3690,6 +3733,8 @@ const LAP = 16; // secondes par tour pour le fluide
 const DUR = [3.6, 4.2, 3.2, 3.2, 4.8]; // secondes par étape pour la goutte suivie
 let u = 0.002, playing = !reduce, visible = false, last = 0, needs = true, step = -1, clock = 0;
 const btn = document.getElementById('lp-play');
+const xbtn = document.getElementById('lp-xray');
+if (xbtn) xbtn.addEventListener('click', () => { const on = xbtn.getAttribute('aria-pressed') !== 'true'; xbtn.setAttribute('aria-pressed', String(on)); setXray(on); poke(); });
 const label = () => { btn.innerHTML = playing ? T('Pause', 'Pause') : T('Lecture', 'Play'); btn.setAttribute('aria-pressed', String(!playing)); };
 const stepOf = (x) => STEPS.findIndex((s) => x >= s.a && x < s.b);
 function setStep(i) {
@@ -3755,7 +3800,6 @@ function update(dt) {
 }
 // la caméra glisse doucement vers la clé de l'étape active : on déplace le point visé et la distance, la direction reste celle de l'utilisateur
 const aim = new THREE.Vector3(), off = new THREE.Vector3();
-let freeCam = false;
 function steerCamera(dt) {
   if (step < 0 || freeCam) return;
   const a = 1 - Math.exp(-dt * 2.4), goal = goalT(step), gd = distFor(step);
