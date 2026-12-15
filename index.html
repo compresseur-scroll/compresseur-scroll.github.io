@@ -882,6 +882,36 @@ footer .team { flex-basis: 100%; color: var(--ink); }
 .em-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 20px; counter-reset: em; }
 .em-steps li { counter-increment: em; display: grid; gap: 4px; padding-left: 36px; position: relative; }
 .em-steps li::before { content: counter(em); position: absolute; left: 0; top: 0; font: 700 14px/1.4 var(--f-display); color: var(--mute); font-variant-numeric: tabular-nums; }
+.xp-hint { margin: 0; font-size: 13px; color: var(--mute); }
+/* Termes cliquables : explication plus détaillée dans une bulle */
+.xp { color: inherit; text-decoration: underline dotted; text-decoration-color: var(--accent); text-decoration-thickness: 1.5px; text-underline-offset: 3px; cursor: help; border-radius: 3px; }
+.xp:hover, .xp[aria-expanded="true"] { color: var(--accent); }
+.xp:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.xp-pop { position: fixed; z-index: 90; width: min(360px, calc(100vw - 24px)); padding: 14px 16px 16px; border-radius: var(--r-m, 10px); background: var(--surface-2); color: var(--ink); border: 1px solid var(--line-2); box-shadow: 0 18px 48px rgba(0, 0, 0, .45); font: 400 14px/1.55 var(--f-text); opacity: 0; transform: translateY(4px); transition: opacity .18s ease, transform .18s ease; pointer-events: none; }
+.xp-pop.on { opacity: 1; transform: none; pointer-events: auto; }
+.xp-pop h4 { margin: 0 28px 6px 0; font: 700 15px/1.3 var(--f-display); color: var(--ink); }
+.xp-pop p { margin: 0; color: var(--ink-soft); }
+.xp-pop .xp-k { display: block; margin-bottom: 4px; font: 600 11px/1 var(--f-text); letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+.xp-pop button { position: absolute; top: 8px; right: 8px; width: 28px; height: 28px; border: 0; border-radius: 6px; background: transparent; color: var(--ink-soft); font-size: 18px; line-height: 1; cursor: pointer; }
+.xp-pop button:hover { background: var(--line); color: var(--ink); }
+:root[data-theme="sable"] .xp-pop { background: #fffdf9; box-shadow: 0 18px 48px rgba(60, 40, 20, .18); }
+/* 02 · Trajet du fluide (Fig. 2) : réutilise la mise en forme de la Fig. 6 */
+.gp-fig, .gp-calc, .gp-old { grid-column: 1 / -1; }
+.gp3d { aspect-ratio: 16 / 9; }
+.gp-chap { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.gp-read { grid-template-columns: repeat(4, minmax(0, auto)); }
+.gp-read dd.gp-pbar { position: relative; width: 120px; height: 8px; margin-top: 7px; border-radius: 4px; background: var(--line-2); overflow: hidden; }
+.gp-pbar i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 4px; background: linear-gradient(90deg, #3f7dff, #9fe2ff 30%, #ffb340 70%, #ff5a24); background-size: 120px 100%; }
+.gp-legend { margin: 0; }
+.gp-chart-v { fill: none; stroke: #6fc3ff; stroke-width: 1.6; }
+.gp-chart-c { stroke: var(--ink); stroke-width: 1; stroke-dasharray: 2 2; }
+.gp-chart-d { fill: var(--accent); }
+.gp-calc-in { padding: 8px 0 24px; display: grid; gap: 16px; max-width: 860px; }
+.gp-calc-in h4 { margin: 0; font: 600 15px/1.35 var(--f-text); }
+.gp-calc-in p { margin: 0; color: var(--ink-soft); }
+.gp-old-in { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 32px; align-items: start; padding: 16px 0 8px; }
+@media (max-width: 900px) { .gp-old-in { grid-template-columns: minmax(0, 1fr); } .gp-chap { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 700px) { .gp-read { grid-template-columns: repeat(2, minmax(0, 1fr)); } .gp-read dd { white-space: normal; } }
 .em-steps h4 { margin: 0; font: 700 16px/1.3 var(--f-display); color: var(--ink); }
 .em-steps p { margin: 0; font-size: 14px; line-height: 1.55; color: var(--ink-soft); max-width: 70ch; }
 .em-steps .em-eq { font: 600 15px/1.5 var(--f-text); color: var(--ink); font-variant-numeric: tabular-nums lining-nums; }
@@ -1019,6 +1049,7 @@ footer .team { flex-basis: 100%; color: var(--ink); }
       <p class="kicker"><b>01</b><span data-l="fr">Présentation fonctionnelle</span><span data-l="en">Functional overview</span></p>
       <h2 id="loop-title"><span data-l="fr">Sa place <span class="dim">dans la voiture</span></span><span data-l="en">Its place <span class="dim">in the car</span></span></h2>
       <p class="lead"><span data-l="fr">Le compresseur fait tourner le fluide frigorigène en boucle fermée : la chaleur de l'habitacle est rejetée à l'avant de la voiture.</span><span data-l="en">The compressor circulates the refrigerant around a closed loop: heat from the cabin is released at the front of the car.</span></p>
+      <p class="xp-hint"><span data-l="fr">Les mots soulignés en pointillés s'expliquent d'un clic.</span><span data-l="en">Click any word with a dotted underline for a fuller explanation.</span></p>
     </div>
     <figure class="loop-fig">
       <div class="lp3d" id="lp3d">
@@ -1077,10 +1108,51 @@ footer .team { flex-basis: 100%; color: var(--ink); }
       <h2 id="work-title"><span data-l="fr">Comment <span class="dim">il comprime</span></span><span data-l="en">How it <span class="dim">compresses</span></span></h2>
       <p class="lead"><span data-l="fr">Deux spirales enferment le gaz dans des poches qui rétrécissent en allant vers le centre : la pression monte.</span><span data-l="en">Two spirals trap the gas in pockets that shrink as they move towards the centre: the pressure rises.</span></p>
     </div>
+    <figure class="em-fig gp-fig">
+      <div class="em3d gp3d" id="gp3d">
+        <canvas id="gp-canvas" role="img" aria-label="Trajet du fluide frigorigène dans la maquette CAO du compresseur / Path of the refrigerant through the CAD model of the compressor"></canvas>
+        <span class="fig-no">Fig. 2</span>
+        <span class="drag-hint" aria-hidden="true"><span data-l="fr">↔ Glissez pour tourner</span><span data-l="en">↔ Drag to rotate</span></span>
+        <div class="em-hud" aria-live="polite"><span class="em-hud-n" id="gp-hud-n">1</span><span class="em-hud-t" id="gp-hud-t"></span><span class="em-hud-s" id="gp-hud-s"></span></div>
+        <div class="em-tags" id="gp-tags" aria-hidden="true"></div>
+        <dl class="em-read gp-read" id="gp-read">
+          <div data-r="a" class="on"><dt><span data-l="fr">Rotation de l'arbre</span><span data-l="en">Shaft rotation</span></dt><dd id="gp-a">0°</dd></div>
+          <div data-r="s"><dt><span data-l="fr">État du fluide</span><span data-l="en">Refrigerant state</span></dt><dd id="gp-s"></dd></div>
+          <div data-r="v"><dt><span data-l="fr">Volume de la poche suivie</span><span data-l="en">Volume of the tracked pocket</span></dt><dd id="gp-v">–</dd></div>
+          <div data-r="p"><dt><span data-l="fr">Pression (échelle relative)</span><span data-l="en">Pressure (relative scale)</span></dt><dd class="gp-pbar"><i id="gp-p"></i></dd></div>
+        </dl>
+        <div class="em-chart" id="gp-chart" aria-hidden="true"></div>
+        <p class="sc-msg" id="gp-msg" hidden></p>
+      </div>
+      <div class="em-ctrl">
+        <button type="button" class="btn btn-ghost btn-sm em-play" id="gp-play" aria-pressed="false">Lecture</button>
+        <ol class="em-chap gp-chap" id="gp-chap" aria-label="Étapes / Steps"></ol>
+      </div>
+      <ul class="legend gp-legend">
+        <li><span class="lg-dot" style="--c1:#9fe2ff;--c2:#3f7dff"></span><span data-l="fr">Vapeur basse pression (froide)</span><span data-l="en">Low-pressure vapour (cold)</span></li>
+        <li><span class="lg-dot" style="--c1:#ff5a24;--c2:#ffb340"></span><span data-l="fr">Vapeur haute pression (chaude)</span><span data-l="en">High-pressure vapour (hot)</span></li>
+        <li class="lg-bar"><span data-l="fr">poche : basse pression</span><span data-l="en">pocket: low pressure</span><span class="grad"></span><span data-l="fr">haute pression</span><span data-l="en">high pressure</span></li>
+      </ul>
+      <p class="fig-note"><span class="fig-cap"><span data-l="fr">Fig. 2 · Trajet du fluide dans le compresseur</span><span data-l="en">Fig. 2 · Path of the refrigerant through the compressor</span></span><span data-l="fr">Maquette CAO réelle, couleurs des classes d'équivalence. Les poches sont calculées à partir de la coupe réelle des deux volutes. Particules et levée du clapet : représentation de principe.</span><span data-l="en">Real CAD model, in the equivalence class colours. The pockets are computed from the real cross-section of the two scrolls. Particles and valve lift: illustrative only.</span></p>
+    </figure>
+    <details class="more gp-calc"><summary><span data-l="fr">Volume des poches : calcul sur la maquette</span><span data-l="en">Pocket volume: calculation on the CAD model</span><span class="c"><span data-l="fr">≈ 77 cm³ par tour</span><span data-l="en">≈ 77 cm³ per turn</span></span></summary>
+      <div class="gp-calc-in">
+        <ol class="em-steps">
+          <li><h4><span data-l="fr">Coupe des deux volutes</span><span data-l="en">Cross-section of the two scrolls</span></h4><p><span data-l="fr">On coupe les volutes de la maquette CAO à mi-hauteur des spirales, perpendiculairement à l'arbre. On obtient les deux profils en spirale.</span><span data-l="en">The CAD scrolls are cut halfway up the spirals, at right angles to the shaft. This gives the two spiral profiles.</span></p></li>
+          <li><h4><span data-l="fr">Rayon d'orbite</span><span data-l="en">Orbit radius</span></h4><p><span data-l="fr">On cherche le plus grand cercle que peut décrire la volute mobile sans traverser la volute fixe : <strong>e ≈ 5 mm</strong>. C'est l'excentricité de l'arbre.</span><span data-l="en">We look for the largest circle the orbiting scroll can travel round without passing through the fixed scroll: <strong>e ≈ 5 mm</strong>. This is the eccentricity of the shaft.</span></p></li>
+          <li><h4><span data-l="fr">Aire des poches, tour par tour</span><span data-l="en">Pocket area, turn by turn</span></h4><p><span data-l="fr">Tous les 2° de rotation de l'arbre, on calcule l'aire de chaque poche fermée. Une poche se ferme avec <strong>≈ 1177 mm²</strong> et s'ouvre sur le centre avec <strong>≈ 620 mm²</strong>, un peu moins d'un tour plus tard.</span><span data-l="en">Every 2° of shaft rotation, the area of each closed pocket is computed. A pocket closes at <strong>≈ 1,177 mm²</strong> and opens onto the centre at <strong>≈ 620 mm²</strong>, a little less than one turn later.</span></p></li>
+          <li><h4><span data-l="fr">Volume = aire × hauteur</span><span data-l="en">Volume = area × height</span></h4><p><span data-l="fr">Hauteur des spirales entre les deux plateaux : h ≈ 32,9 mm. Une poche fermée contient donc ≈ 38,7 cm³, puis ≈ 20,4 cm³ au refoulement : le volume est divisé par <strong>≈ 1,9</strong> (rapport volumétrique).</span><span data-l="en">Height of the spirals between the two base plates: h ≈ 32.9 mm. A closed pocket therefore holds ≈ 38.7 cm³, then ≈ 20.4 cm³ at discharge: the volume is divided by <strong>≈ 1.9</strong> (built-in volume ratio).</span></p></li>
+          <li><h4><span data-l="fr">Cylindrée</span><span data-l="en">Displacement</span></h4><p><span data-l="fr">Deux poches se ferment à chaque tour (une de chaque côté) : V ≈ 2 × 38,7 ≈ <strong>77 cm³ par tour</strong>.</span><span data-l="en">Two pockets close on every turn (one on each side): V ≈ 2 × 38.7 ≈ <strong>77 cm³ per turn</strong>.</span></p></li>
+        </ol>
+        <p class="em-fn"><span data-l="fr">Estimation géométrique : jeux de fonctionnement et finesse du maillage CAO non pris en compte (quelques %). Valeur à confirmer par une mesure ou la documentation du fabricant.</span><span data-l="en">Geometric estimate: running clearances and the coarseness of the CAD mesh are not taken into account (a few %). To be confirmed by a measurement or the manufacturer's documentation.</span></p>
+      </div>
+    </details>
+    <details class="more gp-old" id="gp-old"><summary><span data-l="fr">Le principe seul, sur un modèle simplifié</span><span data-l="en">The principle on its own, on a simplified model</span><span class="c"><span data-l="fr">Volutes de principe</span><span data-l="en">Schematic scrolls</span></span></summary>
+      <div class="gp-old-in">
     <figure class="scroll-fig">
       <div class="sc3d" id="sc3d">
         <canvas id="sc-canvas" role="img" aria-label="Animation 3D des deux volutes / 3D animation of the two scrolls"></canvas>
-        <span class="fig-no">Fig. 2</span>
+        <span class="fig-no">Fig. 2b</span>
         <span class="drag-hint" aria-hidden="true"><span data-l="fr">↔ Glissez pour tourner</span><span data-l="en">↔ Drag to rotate</span></span>
         <span class="sc-lab" id="lab-suc"><span data-l="fr">Aspiration</span><span data-l="en">Suction</span></span>
         <span class="sc-lab" id="lab-dis"><span data-l="fr">Refoulement</span><span data-l="en">Discharge</span></span>
@@ -1107,7 +1179,7 @@ footer .team { flex-basis: 100%; color: var(--ink); }
         <li><span class="sw hl"></span><span data-l="fr">poche suivie</span><span data-l="en">highlighted pocket</span></li>
         <li><span class="sw ln"></span><span data-l="fr">lignes de courant</span><span data-l="en">streamlines</span></li>
       </ul>
-      <p class="fig-note"><span class="fig-cap"><span data-l="fr">Fig. 2 · Principe des volutes</span><span data-l="en">Fig. 2 · Scroll operating principle</span></span><span data-l="fr">Modèle de principe, proportions simplifiées, courbes relatives. Glissez pour tourner la vue.</span><span data-l="en">Schematic model, simplified proportions, relative curves. Drag to rotate the view.</span></p>
+      <p class="fig-note"><span class="fig-cap"><span data-l="fr">Fig. 2b · Principe des volutes</span><span data-l="en">Fig. 2b · Scroll operating principle</span></span><span data-l="fr">Modèle de principe, proportions simplifiées, courbes relatives. Glissez pour tourner la vue.</span><span data-l="en">Schematic model, simplified proportions, relative curves. Drag to rotate the view.</span></p>
     </figure>
     <div class="work-side">
       <ol class="phases" id="phases">
@@ -1122,154 +1194,22 @@ footer .team { flex-basis: 100%; color: var(--ink); }
           <input type="range" id="sc-range" min="0" max="1440" step="1" value="0"></label>
       </div>
     </div>
-  </div>
-</section>
-
-<section class="sec dm" id="demontage" aria-labelledby="dm-title">
-  <div class="in">
-    <div class="dm-head">
-      <p class="kicker"><b>03</b><span data-l="fr">Démontage</span><span data-l="en">Disassembly</span></p>
-      <h2 id="dm-title"><span data-l="fr">Pièce par pièce, <span class="dim">dans l'ordre du TP</span></span><span data-l="en">Part by part, <span class="dim">in the order used in the lab</span></span></h2>
-      <p class="lead"><span data-l="fr">L'ordre réel de notre TP. Pour le remonter, on suit les étapes à l'envers.</span><span data-l="en">The order followed in our lab session. To reassemble it, follow the steps backwards.</span></p>
-    </div>
-    <div class="dm-grid">
-      <figure class="dm-fig">
-        <div class="dm3d" id="dm3d">
-          <canvas id="dm-canvas" role="img" aria-label="Démontage du compresseur en 3D / 3D disassembly of the compressor"></canvas>
-          <span class="fig-no">Fig. 3</span>
-        <span class="drag-hint" aria-hidden="true"><span data-l="fr">↔ Glissez pour tourner</span><span data-l="en">↔ Drag to rotate</span></span>
-          <div class="dm-hud" aria-live="polite"><span class="dm-hud-n" id="dm-hud-n">0</span><span class="dm-hud-t" id="dm-hud-t"></span><span class="dm-hud-s" id="dm-hud-s"></span></div>
-          <div class="dm-tag" id="dm-tag" aria-hidden="true"></div>
-          <p class="dm-note" id="dm-note" hidden></p>
-          <p class="sc-msg" id="dm-msg" hidden></p>
-        </div>
-        <div class="dm-ctrl">
-          <button type="button" class="btn btn-ghost btn-sm" id="dm-prev" aria-label="Étape précédente / Previous step">←</button>
-          <button type="button" class="btn btn-ghost btn-sm" id="dm-play" aria-pressed="false">Pause</button>
-          <button type="button" class="btn btn-ghost btn-sm" id="dm-next" aria-label="Étape suivante / Next step">→</button>
-          <label for="dm-range"><span><span data-l="fr">Étape</span><span data-l="en">Step</span></span><input type="range" id="dm-range" min="0" max="22" step="1" value="0"><output id="dm-out" for="dm-range">0 / 22</output></label>
-        </div>
-        <p class="fig-note"><span class="fig-cap"><span data-l="fr">Fig. 3 · Ordre de démontage</span><span data-l="en">Fig. 3 · Disassembly order</span></span><span data-l="fr">Pièces de la maquette CAO, sorties dans leur vraie direction de démontage.</span><span data-l="en">Parts from the CAD model, moved out along their actual direction of removal.</span></p>
-      </figure>
-      <details class="more dm-more"><summary><span data-l="fr">Voir les 22 étapes</span><span data-l="en">See the 22 steps</span></summary><ol class="dm-list" id="dm-list" aria-label="Étapes / Steps"></ol></details>
-    </div>
-  </div>
-</section>
-
-<section class="sec lk" id="liaisons" aria-labelledby="lk-title">
-  <div class="in">
-    <div class="lk-head">
-      <p class="kicker"><b>04</b><span data-l="fr">Liaisons et schéma cinématique</span><span data-l="en">Joints and kinematic diagram</span></p>
-      <h2 id="lk-title"><span data-l="fr">Cinq liaisons. <span class="dim">Un seul mouvement utile.</span></span><span data-l="en">Five joints. <span class="dim">One useful motion.</span></span></h2>
-      <p class="lead"><span data-l="fr">Le compresseur devient fantôme et son schéma cinématique apparaît à l'intérieur, sur les vrais axes. Cliquez une liaison pour la retrouver dans la pièce.</span><span data-l="en">The compressor turns into a ghost and its kinematic diagram appears inside it, on the real axes. Click a joint to find it in the part.</span></p>
-      <p class="lk-draft"><span data-l="fr">Brouillon à valider par l'enseignant</span><span data-l="en">Draft, to be checked by the teacher</span></p>
-    </div>
-    <div class="lk-grid">
-      <div class="lk-gwrap">
-        <p class="lk-k"><span data-l="fr">Graphe des liaisons</span><span data-l="en">Joint graph</span></p>
-        <svg id="lk-graph" viewBox="0 0 400 320" role="group" aria-label="Graphe des liaisons / Joint graph"></svg>
-        <ul class="lk-legend" id="lk-legend"></ul>
       </div>
-      <figure class="lk-2d">
-        <div class="lk-2dhead"><p class="lk-k"><span data-l="fr">Schéma cinématique 2D · plan (y, z)</span><span data-l="en">2D kinematic diagram · (y, z) plane</span></p>
-          <p class="lk-norm"><span data-l="fr">Symboles de la fiche « liaisons cinématiques » (IUT GMP)</span><span data-l="en">Symbols from the course sheet (IUT GMP)</span></p></div>
-        <svg id="lk-schema" viewBox="24 52 600 236" role="group" aria-label="Schéma cinématique 2D / 2D kinematic diagram"></svg>
-        <p class="fig-note"><span class="fig-cap"><span data-l="fr">Fig. 4 · Schéma cinématique minimal</span><span data-l="en">Fig. 4 · Minimal kinematic diagram</span></span><span data-l="fr">Une couleur par classe d'équivalence ; excentricité e exagérée pour la lisibilité. Cliquez un symbole pour sa fiche.</span><span data-l="en">One colour per equivalence class; eccentricity e exaggerated for clarity. Click a symbol for its details.</span></p>
-      </figure>
-      <figure class="lk-fig">
-        <div class="lk3d" id="lk3d">
-          <canvas id="lk-canvas" role="img" aria-label="Schéma cinématique en 3D dans le compresseur / 3D kinematic diagram inside the compressor"></canvas>
-          <div class="lk-tags" id="lk-tags"></div>
-          <div class="lk-zoom" role="group" aria-label="Zoom">
-            <button type="button" id="lk-zin" aria-label="Zoom avant / Zoom in">+</button>
-            <button type="button" id="lk-zout" aria-label="Zoom arrière / Zoom out">−</button>
-            <button type="button" id="lk-all" aria-label="Vue d'ensemble / Overview" title="Vue d'ensemble / Overview"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
-          </div>
-          <span class="fig-no">Fig. 5</span>
-          <span class="drag-hint" aria-hidden="true"><span data-l="fr">↔ Glissez pour tourner · molette pour zoomer</span><span data-l="en">↔ Drag to rotate · scroll to zoom</span></span>
-          <p class="sc-msg" id="lk-msg" hidden></p>
-        </div>
-        <div class="lk-ctrl">
-          <div class="seg lk-seg" role="group" aria-label="Affichage / Display">
-            <button type="button" data-lk-mode="solid" aria-pressed="false"><span data-l="fr">Pièce</span><span data-l="en">Part</span></button>
-            <button type="button" data-lk-mode="ghost" aria-pressed="true"><span data-l="fr">Fantôme</span><span data-l="en">Ghost</span></button>
-            <button type="button" data-lk-mode="schema" aria-pressed="false"><span data-l="fr">Schéma seul</span><span data-l="en">Diagram only</span></button>
-          </div>
-          <button type="button" class="btn btn-ghost btn-sm" id="lk-clutch" aria-pressed="false">Embrayé</button>
-          <button type="button" class="btn btn-ghost btn-sm" id="lk-play" aria-pressed="true">Pause</button>
-        </div>
-        <p class="fig-note"><span class="fig-cap"><span data-l="fr">Fig. 5 · Schéma cinématique 3D dans la pièce</span><span data-l="en">Fig. 5 · 3D kinematic diagram inside the part</span></span><span data-l="fr">Symboles en perspective, placés sur les vrais axes de la maquette ; excentricité exagérée pour la lisibilité. Cliquez une liaison : la caméra vient dessus.</span><span data-l="en">Perspective symbols placed on the real axes of the CAD model; eccentricity exaggerated for clarity. Click a joint: the camera moves to it.</span></p>
-      </figure>
-      <div class="lk-card" id="lk-card" aria-live="polite"></div>
-    </div>
-  </div>
-</section>
-
-<section class="sec specs" id="specs" aria-labelledby="specs-title">
-  <div class="in">
-    <div class="specs-head">
-      <p class="kicker"><b>05</b><span data-l="fr">Caractéristiques</span><span data-l="en">Specifications</span></p>
-      <h2 id="specs-title"><span data-l="fr">L'essentiel <span class="dim">en un coup d'œil</span></span><span data-l="en">The essentials <span class="dim">at a glance</span></span></h2>
-    </div>
-    <ul class="bento">
-      <li class="card">
-        <div class="txt">
-          <span class="lbl"><span data-l="fr">Encombrement hors tout</span><span data-l="en">Overall size</span></span>
-          <span class="big num dims-big"></span>
-          <p><span data-l="fr">Remonté, raccords compris.</span><span data-l="en">Assembled, ports included.</span></p>
-        </div>
-      </li>
-      <li class="card">
-        <span class="lbl"><span data-l="fr">Composition</span><span data-l="en">Composition</span></span>
-        <span class="big num">52<small><span data-l="fr">pièces</span><span data-l="en">parts</span></small></span>
-        <p><span data-l="fr">40 références, 9 sous-ensembles.</span><span data-l="en">40 part numbers, 9 sub-assemblies.</span></p>
-      </li>
-      <li class="card">
-        <svg class="ico" viewBox="0 0 34 34" fill="none" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 21c3-7 5-7 7 0s4 7 7 0 4-7 7 0 4 7 7 0" opacity=".35"/><path d="M3 14h28"/></svg>
-        <h3><span data-l="fr">Compression continue</span><span data-l="en">Continuous compression</span></h3>
-        <p><span data-l="fr">Pas de pulsations comme avec un piston : le débit reste régulier.</span><span data-l="en">No pulsing as with a piston: the flow stays steady.</span></p>
-      </li>
-      <li class="card">
-        <svg class="ico" viewBox="0 0 34 34" fill="none" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 13h5l7-6v20l-7-6H5z"/><path d="M22 13c1.5 2 1.5 6 0 8"/></svg>
-        <h3><span data-l="fr">Plus silencieux</span><span data-l="en">Quieter</span></h3>
-        <p><span data-l="fr">Le mouvement des spirales limite les vibrations.</span><span data-l="en">The motion of the spirals keeps vibration low.</span></p>
-      </li>
-      <li class="card">
-        <svg class="ico" viewBox="0 0 34 34" fill="none" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 24a12 12 0 1 1 24 0"/><path d="M17 24l6-8"/><circle cx="17" cy="24" r="1.6"/></svg>
-        <h3><span data-l="fr">Moins de pertes</span><span data-l="en">Fewer losses</span></h3>
-        <p><span data-l="fr">Une compression régulière limite les pertes d'énergie.</span><span data-l="en">Steady compression keeps energy losses down.</span></p>
-      </li>
-    </ul>
-    <div class="ledger-head">
-      <h3><span data-l="fr">Fiche technique</span><span data-l="en">Data sheet</span></h3>
-      <p><span data-l="fr">Valeurs calculées sur la maquette CAO. Valeurs électriques : mesures du TP d'électronique (partie 06).</span><span data-l="en">Values computed from the CAD model. Electrical values: measurements from the electronics lab (section 06).</span></p>
-    </div>
-    <div>
-      <dl class="ledger">
-        <div><dt><span data-l="fr">Technologie</span><span data-l="en">Technology</span></dt><dd><span data-l="fr">Compresseur à spirales (scroll)</span><span data-l="en">Scroll (spiral) compressor</span></dd></div>
-        <div><dt><span data-l="fr">Application</span><span data-l="en">Application</span></dt><dd><span data-l="fr">Climatisation automobile</span><span data-l="en">Automotive air conditioning</span></dd></div>
-        <div><dt><span data-l="fr">Entraînement</span><span data-l="en">Drive</span></dt><dd><span data-l="fr">Poulie à courroie</span><span data-l="en">Belt pulley</span><small><span data-l="fr">avec embrayage électromagnétique</span><span data-l="en">with electromagnetic clutch</span></small></dd></div>
-        <div><dt><span data-l="fr">Encombrement</span><span data-l="en">Overall size</span></dt><dd class="dims-total num"></dd></div>
-        <div><dt><span data-l="fr">Composition</span><span data-l="en">Composition</span></dt><dd class="num"><span data-l="fr">52 pièces</span><span data-l="en">52 parts</span><small><span data-l="fr">40 références</span><span data-l="en">40 part numbers</span></small></dd></div>
-        <div><dt><span data-l="fr">Bobine d'embrayage</span><span data-l="en">Clutch coil</span></dt><dd class="num">12 V · <span data-l="fr">3,33 A</span><span data-l="en">3.33 A</span><small><span data-l="fr">R = 3,57 Ω, 40 W</span><span data-l="en">R = 3.57 Ω, 40 W</span></small></dd></div>
-        <div><dt><span data-l="fr">Couple transmissible</span><span data-l="en">Transmissible torque</span></dt><dd class="num">≈ 10 N·m<small><span data-l="fr">force de plaquage ≈ 2330 N à 12 V</span><span data-l="en">clamping force ≈ 2,330 N at 12 V</span></small></dd></div>
-        <div><dt><span data-l="fr">Volume de matière</span><span data-l="en">Material volume</span></dt><dd class="vol-total num"></dd></div>
-      </dl>
-    </div>
+    </details>
   </div>
 </section>
 
 <section class="sec em" id="embrayage" aria-labelledby="em-title">
   <div class="in">
     <div class="em-head">
-      <p class="kicker"><b>06</b><span data-l="fr">Embrayage électromagnétique</span><span data-l="en">Electromagnetic clutch</span></p>
+      <p class="kicker"><b>03</b><span data-l="fr">Embrayage électromagnétique</span><span data-l="en">Electromagnetic clutch</span></p>
       <h2 id="em-title"><span data-l="fr">40 W pour l'enclencher. <span class="dim">Le moteur fait le reste.</span></span><span data-l="en">40 W to engage it. <span class="dim">The engine does the rest.</span></span></h2>
       <p class="lead"><span data-l="fr">Ce que montre notre TP d'électronique, en cinq étapes, sur la maquette coupée en deux.</span><span data-l="en">What our electronics lab showed, in five steps, on the CAD model cut in half.</span></p>
     </div>
     <figure class="em-fig">
       <div class="em3d" id="em3d">
         <canvas id="em-canvas" role="img" aria-label="Animation de l'embrayage électromagnétique en coupe / Animated cross-section of the electromagnetic clutch"></canvas>
-        <span class="fig-no">Fig. 6</span>
+        <span class="fig-no">Fig. 3</span>
         <span class="drag-hint" aria-hidden="true"><span data-l="fr">↔ Glissez pour tourner</span><span data-l="en">↔ Drag to rotate</span></span>
         <div class="em-hud" aria-live="polite"><span class="em-hud-n" id="em-hud-n">1</span><span class="em-hud-t" id="em-hud-t"></span><span class="em-hud-s" id="em-hud-s"></span></div>
         <div class="em-tags" id="em-tags" aria-hidden="true"></div>
@@ -1288,7 +1228,7 @@ footer .team { flex-basis: 100%; color: var(--ink); }
         <button type="button" class="btn btn-ghost btn-sm em-play" id="em-play" aria-pressed="false">Lecture</button>
         <ol class="em-chap" id="em-chap" aria-label="Étapes / Steps"></ol>
       </div>
-      <p class="fig-note"><span class="fig-cap"><span data-l="fr">Fig. 6 · Embrayage en coupe</span><span data-l="en">Fig. 6 · Clutch cross-section</span></span><span data-l="fr">Maquette CAO coupée dans le plan de l'arbre, couleurs des classes d'équivalence. Jeu entre plateau et poulie exagéré pour être visible (en réalité quelques dixièmes de millimètre).</span><span data-l="en">CAD model cut through the shaft axis, in the equivalence class colours. The gap between the plate and the pulley is exaggerated so it can be seen (it is really a few tenths of a millimetre).</span></p>
+      <p class="fig-note"><span class="fig-cap"><span data-l="fr">Fig. 3 · Embrayage en coupe</span><span data-l="en">Fig. 3 · Clutch cross-section</span></span><span data-l="fr">Maquette CAO coupée dans le plan de l'arbre, couleurs des classes d'équivalence. Jeu entre plateau et poulie exagéré pour être visible (en réalité quelques dixièmes de millimètre).</span><span data-l="en">CAD model cut through the shaft axis, in the equivalence class colours. The gap between the plate and the pulley is exaggerated so it can be seen (it is really a few tenths of a millimetre).</span></p>
     </figure>
     <ul class="em-cards">
       <li class="card"><span class="lbl"><span data-l="fr">Résistance de la bobine</span><span data-l="en">Coil resistance</span></span><span class="big num"><span data-l="fr">3,57</span><span data-l="en">3.57</span><small>Ω</small></span><p><span data-l="fr">Mesurée : pente de U = f(I).</span><span data-l="en">Measured: slope of U = f(I).</span></p></li>
@@ -1327,6 +1267,142 @@ footer .team { flex-basis: 100%; color: var(--ink); }
         </ol>
       </div>
     </details>
+  </div>
+</section>
+
+<section class="sec dm" id="demontage" aria-labelledby="dm-title">
+  <div class="in">
+    <div class="dm-head">
+      <p class="kicker"><b>04</b><span data-l="fr">Démontage</span><span data-l="en">Disassembly</span></p>
+      <h2 id="dm-title"><span data-l="fr">Pièce par pièce, <span class="dim">dans l'ordre du TP</span></span><span data-l="en">Part by part, <span class="dim">in the order used in the lab</span></span></h2>
+      <p class="lead"><span data-l="fr">L'ordre réel de notre TP. Pour le remonter, on suit les étapes à l'envers.</span><span data-l="en">The order followed in our lab session. To reassemble it, follow the steps backwards.</span></p>
+    </div>
+    <div class="dm-grid">
+      <figure class="dm-fig">
+        <div class="dm3d" id="dm3d">
+          <canvas id="dm-canvas" role="img" aria-label="Démontage du compresseur en 3D / 3D disassembly of the compressor"></canvas>
+          <span class="fig-no">Fig. 4</span>
+        <span class="drag-hint" aria-hidden="true"><span data-l="fr">↔ Glissez pour tourner</span><span data-l="en">↔ Drag to rotate</span></span>
+          <div class="dm-hud" aria-live="polite"><span class="dm-hud-n" id="dm-hud-n">0</span><span class="dm-hud-t" id="dm-hud-t"></span><span class="dm-hud-s" id="dm-hud-s"></span></div>
+          <div class="dm-tag" id="dm-tag" aria-hidden="true"></div>
+          <p class="dm-note" id="dm-note" hidden></p>
+          <p class="sc-msg" id="dm-msg" hidden></p>
+        </div>
+        <div class="dm-ctrl">
+          <button type="button" class="btn btn-ghost btn-sm" id="dm-prev" aria-label="Étape précédente / Previous step">←</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="dm-play" aria-pressed="false">Pause</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="dm-next" aria-label="Étape suivante / Next step">→</button>
+          <label for="dm-range"><span><span data-l="fr">Étape</span><span data-l="en">Step</span></span><input type="range" id="dm-range" min="0" max="22" step="1" value="0"><output id="dm-out" for="dm-range">0 / 22</output></label>
+        </div>
+        <p class="fig-note"><span class="fig-cap"><span data-l="fr">Fig. 4 · Ordre de démontage</span><span data-l="en">Fig. 4 · Disassembly order</span></span><span data-l="fr">Pièces de la maquette CAO, sorties dans leur vraie direction de démontage.</span><span data-l="en">Parts from the CAD model, moved out along their actual direction of removal.</span></p>
+      </figure>
+      <details class="more dm-more"><summary><span data-l="fr">Voir les 22 étapes</span><span data-l="en">See the 22 steps</span></summary><ol class="dm-list" id="dm-list" aria-label="Étapes / Steps"></ol></details>
+    </div>
+  </div>
+</section>
+
+<section class="sec lk" id="liaisons" aria-labelledby="lk-title">
+  <div class="in">
+    <div class="lk-head">
+      <p class="kicker"><b>05</b><span data-l="fr">Liaisons et schéma cinématique</span><span data-l="en">Joints and kinematic diagram</span></p>
+      <h2 id="lk-title"><span data-l="fr">Cinq liaisons. <span class="dim">Un seul mouvement utile.</span></span><span data-l="en">Five joints. <span class="dim">One useful motion.</span></span></h2>
+      <p class="lead"><span data-l="fr">Le compresseur devient fantôme et son schéma cinématique apparaît à l'intérieur, sur les vrais axes. Cliquez une liaison pour la retrouver dans la pièce.</span><span data-l="en">The compressor turns into a ghost and its kinematic diagram appears inside it, on the real axes. Click a joint to find it in the part.</span></p>
+      <p class="lk-draft"><span data-l="fr">Brouillon à valider par l'enseignant</span><span data-l="en">Draft, to be checked by the teacher</span></p>
+    </div>
+    <div class="lk-grid">
+      <div class="lk-gwrap">
+        <p class="lk-k"><span data-l="fr">Graphe des liaisons</span><span data-l="en">Joint graph</span></p>
+        <svg id="lk-graph" viewBox="0 0 400 320" role="group" aria-label="Graphe des liaisons / Joint graph"></svg>
+        <ul class="lk-legend" id="lk-legend"></ul>
+      </div>
+      <figure class="lk-2d">
+        <div class="lk-2dhead"><p class="lk-k"><span data-l="fr">Schéma cinématique 2D · plan (y, z)</span><span data-l="en">2D kinematic diagram · (y, z) plane</span></p>
+          <p class="lk-norm"><span data-l="fr">Symboles de la fiche « liaisons cinématiques » (IUT GMP)</span><span data-l="en">Symbols from the course sheet (IUT GMP)</span></p></div>
+        <svg id="lk-schema" viewBox="24 52 600 236" role="group" aria-label="Schéma cinématique 2D / 2D kinematic diagram"></svg>
+        <p class="fig-note"><span class="fig-cap"><span data-l="fr">Fig. 5 · Schéma cinématique minimal</span><span data-l="en">Fig. 5 · Minimal kinematic diagram</span></span><span data-l="fr">Une couleur par classe d'équivalence ; excentricité e exagérée pour la lisibilité. Cliquez un symbole pour sa fiche.</span><span data-l="en">One colour per equivalence class; eccentricity e exaggerated for clarity. Click a symbol for its details.</span></p>
+      </figure>
+      <figure class="lk-fig">
+        <div class="lk3d" id="lk3d">
+          <canvas id="lk-canvas" role="img" aria-label="Schéma cinématique en 3D dans le compresseur / 3D kinematic diagram inside the compressor"></canvas>
+          <div class="lk-tags" id="lk-tags"></div>
+          <div class="lk-zoom" role="group" aria-label="Zoom">
+            <button type="button" id="lk-zin" aria-label="Zoom avant / Zoom in">+</button>
+            <button type="button" id="lk-zout" aria-label="Zoom arrière / Zoom out">−</button>
+            <button type="button" id="lk-all" aria-label="Vue d'ensemble / Overview" title="Vue d'ensemble / Overview"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+          </div>
+          <span class="fig-no">Fig. 6</span>
+          <span class="drag-hint" aria-hidden="true"><span data-l="fr">↔ Glissez pour tourner · molette pour zoomer</span><span data-l="en">↔ Drag to rotate · scroll to zoom</span></span>
+          <p class="sc-msg" id="lk-msg" hidden></p>
+        </div>
+        <div class="lk-ctrl">
+          <div class="seg lk-seg" role="group" aria-label="Affichage / Display">
+            <button type="button" data-lk-mode="solid" aria-pressed="false"><span data-l="fr">Pièce</span><span data-l="en">Part</span></button>
+            <button type="button" data-lk-mode="ghost" aria-pressed="true"><span data-l="fr">Fantôme</span><span data-l="en">Ghost</span></button>
+            <button type="button" data-lk-mode="schema" aria-pressed="false"><span data-l="fr">Schéma seul</span><span data-l="en">Diagram only</span></button>
+          </div>
+          <button type="button" class="btn btn-ghost btn-sm" id="lk-clutch" aria-pressed="false">Embrayé</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="lk-play" aria-pressed="true">Pause</button>
+        </div>
+        <p class="fig-note"><span class="fig-cap"><span data-l="fr">Fig. 6 · Schéma cinématique 3D dans la pièce</span><span data-l="en">Fig. 6 · 3D kinematic diagram inside the part</span></span><span data-l="fr">Symboles en perspective, placés sur les vrais axes de la maquette ; excentricité exagérée pour la lisibilité. Cliquez une liaison : la caméra vient dessus.</span><span data-l="en">Perspective symbols placed on the real axes of the CAD model; eccentricity exaggerated for clarity. Click a joint: the camera moves to it.</span></p>
+      </figure>
+      <div class="lk-card" id="lk-card" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec specs" id="specs" aria-labelledby="specs-title">
+  <div class="in">
+    <div class="specs-head">
+      <p class="kicker"><b>06</b><span data-l="fr">Caractéristiques</span><span data-l="en">Specifications</span></p>
+      <h2 id="specs-title"><span data-l="fr">L'essentiel <span class="dim">en un coup d'œil</span></span><span data-l="en">The essentials <span class="dim">at a glance</span></span></h2>
+    </div>
+    <ul class="bento">
+      <li class="card">
+        <div class="txt">
+          <span class="lbl"><span data-l="fr">Encombrement hors tout</span><span data-l="en">Overall size</span></span>
+          <span class="big num dims-big"></span>
+          <p><span data-l="fr">Remonté, raccords compris.</span><span data-l="en">Assembled, ports included.</span></p>
+        </div>
+      </li>
+      <li class="card">
+        <span class="lbl"><span data-l="fr">Composition</span><span data-l="en">Composition</span></span>
+        <span class="big num">52<small><span data-l="fr">pièces</span><span data-l="en">parts</span></small></span>
+        <p><span data-l="fr">40 références, 9 sous-ensembles.</span><span data-l="en">40 part numbers, 9 sub-assemblies.</span></p>
+      </li>
+      <li class="card">
+        <svg class="ico" viewBox="0 0 34 34" fill="none" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 21c3-7 5-7 7 0s4 7 7 0 4-7 7 0 4 7 7 0" opacity=".35"/><path d="M3 14h28"/></svg>
+        <h3><span data-l="fr">Compression continue</span><span data-l="en">Continuous compression</span></h3>
+        <p><span data-l="fr">Pas de pulsations comme avec un piston : le débit reste régulier.</span><span data-l="en">No pulsing as with a piston: the flow stays steady.</span></p>
+      </li>
+      <li class="card">
+        <svg class="ico" viewBox="0 0 34 34" fill="none" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 13h5l7-6v20l-7-6H5z"/><path d="M22 13c1.5 2 1.5 6 0 8"/></svg>
+        <h3><span data-l="fr">Plus silencieux</span><span data-l="en">Quieter</span></h3>
+        <p><span data-l="fr">Le mouvement des spirales limite les vibrations.</span><span data-l="en">The motion of the spirals keeps vibration low.</span></p>
+      </li>
+      <li class="card">
+        <svg class="ico" viewBox="0 0 34 34" fill="none" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 24a12 12 0 1 1 24 0"/><path d="M17 24l6-8"/><circle cx="17" cy="24" r="1.6"/></svg>
+        <h3><span data-l="fr">Moins de pertes</span><span data-l="en">Fewer losses</span></h3>
+        <p><span data-l="fr">Une compression régulière limite les pertes d'énergie.</span><span data-l="en">Steady compression keeps energy losses down.</span></p>
+      </li>
+    </ul>
+    <div class="ledger-head">
+      <h3><span data-l="fr">Fiche technique</span><span data-l="en">Data sheet</span></h3>
+      <p><span data-l="fr">Valeurs calculées sur la maquette CAO. Valeurs électriques : mesures du TP d'électronique (partie 03).</span><span data-l="en">Values computed from the CAD model. Electrical values: measurements from the electronics lab (section 03).</span></p>
+    </div>
+    <div>
+      <dl class="ledger">
+        <div><dt><span data-l="fr">Technologie</span><span data-l="en">Technology</span></dt><dd><span data-l="fr">Compresseur à spirales (scroll)</span><span data-l="en">Scroll (spiral) compressor</span></dd></div>
+        <div><dt><span data-l="fr">Application</span><span data-l="en">Application</span></dt><dd><span data-l="fr">Climatisation automobile</span><span data-l="en">Automotive air conditioning</span></dd></div>
+        <div><dt><span data-l="fr">Entraînement</span><span data-l="en">Drive</span></dt><dd><span data-l="fr">Poulie à courroie</span><span data-l="en">Belt pulley</span><small><span data-l="fr">avec embrayage électromagnétique</span><span data-l="en">with electromagnetic clutch</span></small></dd></div>
+        <div><dt><span data-l="fr">Encombrement</span><span data-l="en">Overall size</span></dt><dd class="dims-total num"></dd></div>
+        <div><dt><span data-l="fr">Composition</span><span data-l="en">Composition</span></dt><dd class="num"><span data-l="fr">52 pièces</span><span data-l="en">52 parts</span><small><span data-l="fr">40 références</span><span data-l="en">40 part numbers</span></small></dd></div>
+        <div><dt><span data-l="fr">Cylindrée (estimée)</span><span data-l="en">Displacement (estimated)</span></dt><dd class="num">≈ 77 cm³<small><span data-l="fr">par tour, calculée sur la CAO (partie 02)</span><span data-l="en">per turn, computed from the CAD model (section 02)</span></small></dd></div>
+        <div><dt><span data-l="fr">Rapport volumétrique</span><span data-l="en">Built-in volume ratio</span></dt><dd class="num">≈ <span data-l="fr">1,9</span><span data-l="en">1.9</span><small><span data-l="fr">38,7 → 20,4 cm³ par poche</span><span data-l="en">38.7 → 20.4 cm³ per pocket</span></small></dd></div>
+        <div><dt><span data-l="fr">Bobine d'embrayage</span><span data-l="en">Clutch coil</span></dt><dd class="num">12 V · <span data-l="fr">3,33 A</span><span data-l="en">3.33 A</span><small><span data-l="fr">R = 3,57 Ω, 40 W</span><span data-l="en">R = 3.57 Ω, 40 W</span></small></dd></div>
+        <div><dt><span data-l="fr">Couple transmissible</span><span data-l="en">Transmissible torque</span></dt><dd class="num">≈ 10 N·m<small><span data-l="fr">force de plaquage ≈ 2330 N à 12 V</span><span data-l="en">clamping force ≈ 2,330 N at 12 V</span></small></dd></div>
+        <div><dt><span data-l="fr">Volume de matière</span><span data-l="en">Material volume</span></dt><dd class="vol-total num"></dd></div>
+      </dl>
+    </div>
   </div>
 </section>
 
@@ -1530,6 +1606,108 @@ setLang(lang);
 window.CS = { DATA, colorFor, classOf, lookFor, CLASSES, steps, renderTexts, T, fmt, fmt2, get lang() { return lang; } };
 })();
 </script>
+<script>
+/* Performances : résolution adaptative partagée par toutes les vues 3D, préparation des vues pendant les temps morts */
+(() => {
+  const CS = window.CS; let q = 0;
+  const CAP = [1.5, 1.25, 1], BUD = [3.4e6, 2.4e6, 1.5e6]; // plafond de densité de pixels et budget de pixels par vue
+  CS.pr = (max, w, h) => { let p = Math.min(window.devicePixelRatio || 1, max || 2, CAP[q]); if (w && h) p = Math.min(p, Math.sqrt(BUD[q] / (w * h))); return Math.max(0.75, p); };
+  Object.defineProperty(CS, 'quality', { get: () => q });
+  CS.track = (r) => { if (r) { const f = r.render; r.render = function (a, b) { CS.frames++; return f.call(this, a, b); }; } return r; };
+  CS.frames = 0;
+  // si l'affichage tombe sous ~40 images/s pendant 2 s alors qu'une vue 3D s'anime, on baisse la résolution d'un cran (2 crans au plus)
+  let last = 0, ema = 16.7, slow = 0, seen = 0;
+  function tick(now) {
+    const dt = now - last; last = now;
+    const active = CS.frames !== seen; seen = CS.frames;
+    if (dt < 250 && active && !document.hidden) {
+      ema += (dt - ema) * 0.08;
+      if (ema > 25) slow += dt; else slow = Math.max(0, slow - dt * 0.5);
+      if (slow > 2000 && q < 2) { q++; slow = 0; ema = 16.7; document.dispatchEvent(new CustomEvent('cs:quality')); }
+    }
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+  const queue = []; let running = false;
+  const idle = (f) => (window.requestIdleCallback ? requestIdleCallback(f, { timeout: 2000 }) : setTimeout(f, 250));
+  function next() {
+    const j = queue.shift(); if (!j) { running = false; return; }
+    running = true;
+    idle(async () => {
+      try { if (j.r.compileAsync && j.r.extensions.has('KHR_parallel_shader_compile')) await j.r.compileAsync(j.s, j.c); else j.r.compile(j.s, j.c); } catch (e) {}
+      idle(() => { try { j.r.render(j.s, j.c); } catch (e) {} setTimeout(next, 120); });
+    });
+  }
+  CS.warm = (r, s, c) => { if (!r) return; queue.push({ r, s, c }); if (!running) next(); };
+})();
+</script>
+<script>
+/* Termes cliquables : un clic sur un mot souligné en pointillés ouvre une explication plus détaillée (FR / EN). */
+(() => {
+  const XP = [{"id":"fluide-frigorigene","sec":"circuit","tf":"fluide frigorigène","te":"refrigerant","hf":"Fluide frigorigène","he":"Refrigerant","f":"C'est le fluide qui circule dans tous les tuyaux de la climatisation. Il bout à très basse température, ce qui lui permet d'absorber beaucoup de chaleur en passant de liquide à vapeur. Il se comporte un peu comme l'eau d'une casserole, mais à des températures bien plus basses. Il n'est jamais consommé : il tourne en circuit fermé.","e":"This is the fluid that flows through all the pipes of the air conditioning. It boils at a very low temperature, so it can absorb a lot of heat when it changes from liquid to vapour. It behaves a little like water in a saucepan, but at much lower temperatures. It is never used up: it keeps circulating in a closed loop."},{"id":"volute","sec":"core","tf":"volute mobile","te":"orbiting scroll","hf":"Volute","he":"Scroll (volute)","f":"Une volute est une pièce en forme de spirale, comme l'enroulement d'un escargot, dont la paroi est fine et haute. Le compresseur en contient deux, imbriquées l'une dans l'autre. L'une reste immobile, l'autre se déplace en cercle. Entre les deux parois se forment des espaces fermés qui emprisonnent le gaz et le poussent vers le centre.","e":"A scroll is a spiral-shaped part, like the coil of a snail shell, with a thin, tall wall. The compressor contains two, fitted one inside the other. One stays still, the other moves in a circle. Closed spaces form between the two walls, trapping the gas and pushing it towards the centre."},{"id":"axe-excentrique","sec":"shaft","tf":"axe excentrique","te":"eccentric shaft","hf":"Axe excentrique","he":"Eccentric shaft","f":"Excentrique veut dire que le centre est décalé par rapport à l'axe de rotation. Pensez à la manivelle d'une chignole ou au pédalier d'un vélo : la partie qui tourne autour de l'axe déplace une autre pièce sur un cercle. Ici, ce décalage transforme la rotation de l'arbre en déplacement circulaire de la volute mobile.","e":"Eccentric means that the centre is offset from the axis of rotation. Think of the handle of a hand drill or a bicycle crank: the part turning around the axis moves another part in a circle. Here, this offset turns the rotation of the shaft into a circular movement of the orbiting scroll."},{"id":"maneton","sec":"shaft","tf":"maneton","te":"crank pin","hf":"Maneton","he":"Crank pin","f":"Le maneton est le petit tourillon cylindrique, décalé par rapport à l'axe, sur lequel vient s'accrocher la pièce à entraîner. C'est le même principe que la partie d'un vilebrequin où se fixe la bielle d'un moteur. Ici, c'est lui qui emmène la volute mobile sur son petit cercle à chaque tour de l'arbre.","e":"The crank pin is the small cylindrical journal, offset from the axis, to which the part being driven is attached. It is the same idea as the part of an engine crankshaft where the connecting rod is fitted. Here it carries the orbiting scroll round its small circle on every turn of the shaft."},{"id":"anti-rotation","sec":"shaft","tf":"anti-rotation à billes","te":"ball anti-rotation device","hf":"Anti-rotation à billes","he":"Ball anti-rotation device","f":"Sans lui, la volute mobile pivoterait en même temps qu'elle tourne en rond, et les poches de gaz ne se refermeraient pas correctement. Ce dispositif guide la pièce avec des billes roulant dans des logements : elle peut se déplacer dans toutes les directions, mais sans jamais changer d'orientation. C'est comme déplacer un plateau en cercle sans le faire pivoter.","e":"Without it, the orbiting scroll would spin on itself while moving in a circle, and the gas pockets would not close properly. This device guides the part with balls rolling in recesses: it can move in every direction, but never changes its orientation. It is like moving a tray round in a circle without turning it."},{"id":"masselotte","sec":"shaft","tf":"masselotte","te":"counterweight","hf":"Masselotte","he":"Counterweight","f":"La masselotte est une masse ajoutée du côté opposé à la volute mobile par rapport à l'axe. Elle joue le rôle de contrepoids, comme les petits plombs collés sur une roue de voiture lors de l'équilibrage. Elle compense la masse décalée pour que l'arbre tourne sans secouer le compresseur.","e":"The counterweight is a mass added on the opposite side of the axis from the orbiting scroll. It acts like the small lead weights stuck on a car wheel when it is balanced. It offsets the off-centre mass so that the shaft turns without shaking the compressor."},{"id":"balourd","sec":"shaft","tf":"balourd","te":"off-axis mass","hf":"Balourd","he":"Unbalance","f":"Le balourd apparaît quand la masse d'une pièce qui tourne n'est pas répartie régulièrement autour de l'axe. Une roue mal équilibrée en est l'exemple connu : elle vibre. Dans ce compresseur, la volute mobile est décalée par construction, donc elle crée naturellement un balourd, qu'il faut corriger pour limiter les vibrations.","e":"Unbalance appears when the mass of a rotating part is not spread evenly around the axis. A badly balanced wheel is the familiar example: it vibrates. In this compressor the orbiting scroll is offset by design, so it naturally creates unbalance, which has to be corrected to keep vibration low."},{"id":"clapet","sec":"principe","tf":"clapet anti-retour","te":"non-return valve","hf":"Clapet anti-retour","he":"Non-return valve","f":"Un clapet anti-retour est une petite soupape à sens unique. Elle s'ouvre quand la pression dans la poche dépasse celle de la chambre arrière, et se referme dès que la pression repart dans l'autre sens. Ici, c'est une fine lame d'acier posée sur le trou de la volute fixe : elle empêche le gaz déjà comprimé, dans la chambre arrière, de revenir dans les spirales.","e":"A non-return valve is a small one-way valve. It opens when the pressure in the pocket exceeds that in the rear chamber, and closes as soon as the pressure pushes the other way. Here it is a thin steel blade lying over the hole in the fixed scroll: it stops gas that has already been compressed, in the rear chamber, from flowing back into the spirals."},{"id":"refoulement","sec":"principe","tf":"refoulement","te":"discharge port","hf":"Refoulement","he":"Discharge","f":"Le refoulement est le côté de sortie du compresseur, par opposition à l'aspiration, côté entrée. C'est par là que part le fluide devenu chaud et sous haute pression, en direction du condenseur. Une pompe à vélo fonctionne de la même façon : l'air entre d'un côté et ressort comprimé de l'autre.","e":"Discharge is the outlet side of the compressor, as opposed to suction, the inlet side. This is where the fluid leaves, now hot and at high pressure, on its way to the condenser. A bicycle pump works in the same way: air goes in on one side and comes out compressed on the other."},{"id":"detendeur","sec":"circuit","tf":"détendeur","te":"expansion valve","hf":"Détendeur","he":"Expansion valve","f":"Le détendeur est un passage très étroit, parfois réglable, placé entre la bouteille déshydratante et l'évaporateur. En le franchissant, le fluide perd brutalement de la pression, ce qui le refroidit. C'est le même effet que la bombe aérosol qui devient froide quand on la vide : le liquide qui se vaporise absorbe de la chaleur.","e":"The expansion valve is a very narrow passage, sometimes adjustable, placed between the receiver-drier and the evaporator. When the fluid passes through it, it suddenly loses pressure, which cools it. It is the same effect as an aerosol can that turns cold as it empties: liquid that vaporises absorbs heat."},{"id":"bouteille","sec":"circuit","tf":"bouteille déshydratante","te":"receiver-drier","hf":"Bouteille déshydratante","he":"Receiver-drier","f":"C'est un petit réservoir cylindrique placé sur le circuit, qui contient un produit absorbant l'eau, comme les sachets que l'on trouve dans certains emballages. L'eau est très gênante dans une climatisation : elle peut geler ou abîmer les composants. Un filtre retient aussi les petites particules avant le détendeur.","e":"This is a small cylindrical tank on the circuit that contains a material absorbing water, like the sachets found in some packaging. Water is a real problem in an air-conditioning system: it can freeze or damage components. A filter also holds back small particles before the expansion valve."},{"id":"condenseur","sec":"circuit","tf":"condenseur","te":"condenser","hf":"Condenseur","he":"Condenser","f":"Le condenseur est un échangeur de chaleur : un tuyau replié et garni de fines lames métalliques, placé devant le radiateur du moteur. Le fluide chaud y circule pendant que l'air extérieur passe entre les lames. Comme la vapeur qui se transforme en gouttes sur un miroir froid, le fluide y redevient liquide.","e":"The condenser is a heat exchanger: a folded pipe fitted with thin metal fins, placed in front of the engine radiator. The hot fluid flows through it while outside air passes between the fins. Like steam turning into droplets on a cold mirror, the fluid becomes liquid again there."},{"id":"evaporateur","sec":"circuit","tf":"évaporateur","te":"evaporator","hf":"Évaporateur","he":"Evaporator","f":"L'évaporateur est le petit radiateur caché dans le tableau de bord. Le fluide froid et sous basse pression y circule et se met à bouillir en absorbant la chaleur de l'air de l'habitacle. C'est l'inverse du condenseur. C'est aussi lui qui sèche l'air, car l'humidité se condense sur ses surfaces froides.","e":"The evaporator is the small radiator hidden in the dashboard. The cold, low-pressure fluid flows through it and begins to boil as it absorbs heat from the cabin air. It is the opposite of the condenser. It also dries the air, because moisture condenses on its cold surfaces."},{"id":"classes-equivalence","sec":"explode","tf":"Classes d'équivalence","te":"Equivalence classes","hf":"Classes d'équivalence","he":"Equivalence classes","f":"Plusieurs pièces peuvent être fixées ensemble et bouger comme un seul bloc. On les regroupe alors dans une même classe d'équivalence. Par exemple, une vis et la pièce qu'elle serre n'ont aucun mouvement l'une par rapport à l'autre. Cela permet de simplifier un mécanisme de nombreuses pièces en quelques blocs, chacun représenté par une couleur.","e":"Several parts may be fixed together and move as a single block. They are then grouped into one equivalence class. For example, a screw and the part it tightens have no movement relative to each other. This simplifies a mechanism of many parts into a few blocks, each shown by one colour."},{"id":"schema-cinematique","sec":"liaisons","tf":"schéma cinématique","te":"kinematic diagram","hf":"Schéma cinématique","he":"Kinematic diagram","f":"C'est un dessin très simplifié qui ne montre que les mouvements possibles entre les blocs de pièces, avec des symboles normalisés pour chaque type de liaison. Il ressemble à un plan de métro : on ne voit pas la forme réelle des pièces, mais on comprend comment elles sont reliées et ce qui peut bouger.","e":"This is a very simplified drawing that shows only the movements possible between blocks of parts, using standard symbols for each type of joint. It is like a metro map: you do not see the real shape of the parts, but you can tell how they are connected and what can move."},{"id":"pivot","sec":"shaft","tf":"pivot L2","te":"revolute joint L2","hf":"Liaison pivot","he":"Revolute joint (pivot)","f":"Une liaison pivot laisse deux pièces tourner l'une par rapport à l'autre autour d'un seul axe et bloque tous les autres mouvements. Une charnière de porte en est l'exemple courant. Ici, le maneton de l'arbre et la volute mobile sont liés ainsi : la volute peut tourner autour du maneton, mais pas s'en éloigner.","e":"A revolute joint lets two parts turn relative to each other about one axis only and blocks every other movement. A door hinge is the everyday example. Here, the crank pin of the shaft and the orbiting scroll are linked this way: the scroll can turn about the pin but cannot move away from it."},{"id":"electro-aimant","sec":"clutch","tf":"électro-aimant","te":"electromagnet","hf":"Électro-aimant","he":"Electromagnet","f":"Un électro-aimant est une bobine de fil de cuivre qui devient un aimant seulement quand le courant la traverse. On peut donc le commander à volonté, contrairement à un aimant permanent. C'est le principe des grues de ferrailleur. Ici, il colle le plateau contre la poulie, ce qui entraîne le compresseur.","e":"An electromagnet is a coil of copper wire that becomes a magnet only while current flows through it. It can therefore be switched on and off at will, unlike a permanent magnet. This is the principle of the scrapyard crane. Here, it pulls the plate against the pulley, which drives the compressor."},{"id":"couple","sec":"embrayage","tf":"Couple transmissible","te":"Transmissible torque","hf":"Couple transmissible","he":"Transmissible torque","f":"Le couple mesure l'effort de rotation, c'est-à-dire une force appliquée à une certaine distance de l'axe, comme quand on serre un écrou avec une clé. Le couple transmissible est le maximum que l'embrayage peut transmettre avant de patiner. Au-delà, le plateau glisse sur la poulie au lieu d'entraîner le compresseur.","e":"Torque measures turning effort, that is a force applied at some distance from the axis, as when tightening a nut with a spanner. The transmissible torque is the maximum the clutch can pass on before it slips. Beyond it, the plate slides on the pulley instead of driving the compressor."},{"id":"plaquage","sec":"embrayage","tf":"Force de plaquage","te":"Clamping force","hf":"Force de plaquage","he":"Clamping force","f":"C'est la force avec laquelle le plateau est pressé contre la poulie. Plus elle est grande, plus le frottement est fort et moins le plateau risque de glisser. Elle dépend de l'électro-aimant. C'est comme appuyer sur un livre posé sur une table : plus on appuie, plus il est difficile de le faire glisser.","e":"This is the force with which the plate is pressed against the pulley. The larger it is, the stronger the friction and the less likely the plate is to slip. It depends on the electromagnet. It is like pressing on a book lying on a table: the harder you press, the harder it is to slide."},{"id":"joule","sec":"embrayage","tf":"effet Joule","te":"Joule effect","hf":"Effet Joule","he":"Joule effect","f":"Quand un courant traverse un fil, celui-ci chauffe : c'est l'effet Joule. Les grille-pain, les bouilloires et les plaques électriques fonctionnent ainsi. Dans l'embrayage, cette chaleur n'est pas utile. Elle est un effet secondaire du courant nécessaire pour créer le champ magnétique, et elle se perd dans l'air autour de la bobine.","e":"When current flows through a wire, the wire heats up: this is the Joule effect. Toasters, kettles and electric hobs work this way. In the clutch, this heat is not useful. It is a side effect of the current needed to create the magnetic field, and it is lost to the air around the coil."},{"id":"extrapolation","sec":"embrayage","tf":"extrapolation","te":"extrapolation","hf":"Extrapolation","he":"Extrapolation","f":"Extrapoler, c'est prolonger une courbe au-delà des points réellement mesurés. Ici, le banc d'essai n'a pas permis de mesurer au-dessus d'une certaine tension, donc la valeur à 12 V est une estimation. C'est comme deviner la taille d'un enfant à vingt ans d'après ses mesures de petite enfance : c'est plausible, mais pas certain.","e":"To extrapolate is to extend a curve beyond the points that were actually measured. Here, the test rig could not measure above a certain voltage, so the value at 12 V is an estimate. It is like guessing a child's adult height from early measurements: plausible, but not certain."},{"id":"fonderie","sec":"principe","tf":"fonderie","te":"cast","hf":"Fonderie","he":"Casting (foundry)","f":"En fonderie, on verse un métal fondu dans un moule, comme on fait un glaçon dans un bac. On obtient ainsi des pièces de forme complexe en une seule fois, à un coût raisonnable pour la série. La surface est ensuite souvent reprise avec précision aux endroits où les pièces doivent s'ajuster.","e":"In foundry work, molten metal is poured into a mould, much as ice cubes are made in a tray. This gives parts of complex shape in a single step, at a reasonable cost for series production. The surface is then often finished accurately where parts have to fit together."},{"id":"usine","sec":"principe","tf":"usiné","te":"machined","hf":"Usinage","he":"Machining","f":"Usiner, c'est enlever de la matière à partir d'un bloc, avec des outils de coupe sur une machine, pour obtenir la forme et la précision voulues. C'est l'inverse de la fonderie, où le métal prend la forme du moule. Une pièce usinée peut atteindre des dimensions très précises, utile pour une volute qui doit être presque au contact de sa voisine.","e":"To machine is to remove material from a block, using cutting tools on a machine, to reach the required shape and accuracy. It is the opposite of casting, where the metal takes the shape of the mould. A machined part can reach very precise dimensions, which is useful for a scroll that has to sit close against its neighbour."},{"id":"rapport-poulies","sec":"embrayage","tf":"Rapport de poulies de 1","te":"Pulley ratio of 1","hf":"Rapport de poulies","he":"Pulley ratio","f":"Le rapport de poulies compare la taille de deux poulies reliées par une courroie. Une petite poulie entraînée par une grande tourne plus vite, comme le petit pignon d'un vélo. Avec un rapport de 1, les deux poulies auraient le même diamètre et le compresseur tournerait à la vitesse du moteur. C'est une hypothèse simplificatrice de nos calculs : sur beaucoup de voitures, la poulie du compresseur est plus petite et il tourne plus vite.","e":"The pulley ratio compares the size of two pulleys linked by a belt. A small pulley driven by a large one turns faster, like the small sprocket on a bicycle. With a ratio of 1, the two pulleys would have the same diameter and the compressor would turn at engine speed. This is a simplifying assumption in our calculations: on many cars the compressor pulley is smaller, so it turns faster."},{"id":"ralenti","sec":"embrayage","tf":"ralenti","te":"idle","hf":"Ralenti","he":"Idle","f":"Le ralenti est le régime du moteur lorsqu'il tourne sans que le conducteur accélère, par exemple à l'arrêt à un feu rouge. C'est le régime le plus bas auquel le moteur reste stable. Le compresseur, entraîné par la même courroie, tourne alors lentement et consomme donc moins de puissance qu'à haut régime.","e":"Idle is the engine speed when it runs without the driver accelerating, for example when stopped at a red light. It is the lowest speed at which the engine stays stable. The compressor, driven by the same belt, then turns slowly and therefore takes less power than at high engine speed."},{"id":"excentricite","sec":"principe","tf":"excentricité","te":"eccentricity","hf":"Excentricité","he":"Eccentricity","f":"C'est la distance entre l'axe de rotation de l'arbre et le centre du maneton. C'est aussi le rayon du petit cercle que décrit la volute mobile. Plus elle est grande, plus la volute mobile balaie de surface à chaque tour, mais plus le balourd à compenser est important.","e":"It is the distance between the shaft's axis of rotation and the centre of the crank pin. It is also the radius of the small circle the orbiting scroll travels round. The larger it is, the more area the orbiting scroll sweeps on each turn, but the larger the unbalance to correct."},{"id":"rapport-vol","sec":"principe","tf":"rapport volumétrique","te":"built-in volume ratio","hf":"Rapport volumétrique","he":"Built-in volume ratio","f":"C'est le volume d'une poche au moment où elle se ferme divisé par son volume au moment où elle s'ouvre sur le centre. Il est fixé par la forme des spirales : le compresseur réduit toujours le gaz dans ce même rapport, quel que soit le régime du moteur.","e":"It is the volume of a pocket when it closes divided by its volume when it opens onto the centre. It is set by the shape of the spirals: the compressor always reduces the gas by this same ratio, whatever the engine speed."},{"id":"cylindree","sec":"principe","tf":"Cylindrée","te":"Displacement","hf":"Cylindrée","he":"Displacement","f":"C'est le volume de gaz aspiré à chaque tour d'arbre, comme la cylindrée d'un moteur. Multipliée par la vitesse de rotation, elle donne le débit de gaz que le compresseur peut faire circuler. Ici, elle est estimée à partir de la maquette CAO, pas mesurée.","e":"It is the volume of gas drawn in on each turn of the shaft, like an engine's displacement. Multiplied by the rotational speed, it gives the flow of gas the compressor can move. Here it is estimated from the CAD model, not measured."}];
+  const byId = Object.fromEntries(XP.map((x) => [x.id, x]));
+  const lang = () => (window.CS ? window.CS.lang : document.documentElement.lang);
+  function wrap(root, l, term, id) {
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode(n) {
+      const p = n.parentElement; if (!p) return NodeFilter.FILTER_REJECT;
+      const dl = p.closest('[data-l]'); if (!dl || dl.dataset.l !== l) return NodeFilter.FILTER_REJECT;
+      if (p.closest('.xp, a, script, style, svg, summary, .lang, h1, h2, label, dt, th')) return NodeFilter.FILTER_REJECT;
+      return n.nodeValue.includes(term) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+    } });
+    const n = w.nextNode(); if (!n) return false;
+    const i = n.nodeValue.indexOf(term), mid = n.splitText(i); mid.splitText(term.length);
+    const s = document.createElement('span');
+    s.className = 'xp'; s.dataset.xp = id; s.setAttribute('role', 'button'); s.tabIndex = 0; s.setAttribute('aria-expanded', 'false'); s.setAttribute('aria-haspopup', 'dialog');
+    s.textContent = term; mid.replaceWith(s); return true;
+  }
+  for (const x of XP) {
+    const sec = document.getElementById(x.sec) || document.querySelector(`[data-key="${x.sec}"]`); if (!sec) continue;
+    wrap(sec, 'fr', x.tf, x.id); wrap(sec, 'en', x.te, x.id);
+  }
+  const pop = document.createElement('div'); pop.className = 'xp-pop'; pop.setAttribute('role', 'dialog'); pop.setAttribute('aria-modal', 'false'); pop.hidden = true;
+  pop.innerHTML = '<button type="button" aria-label="Fermer / Close">×</button><span class="xp-k"></span><h4></h4><p></p>';
+  document.body.appendChild(pop);
+  let cur = null;
+  function place() {
+    if (!cur) return;
+    const r = cur.getBoundingClientRect(), pw = pop.offsetWidth, ph = pop.offsetHeight, m = 12;
+    let x = Math.min(Math.max(m, r.left + r.width / 2 - pw / 2), innerWidth - pw - m);
+    let y = r.bottom + 10; if (y + ph > innerHeight - m && r.top - ph - 10 > m) y = r.top - ph - 10;
+    pop.style.left = `${x}px`; pop.style.top = `${Math.max(m, y)}px`;
+  }
+  function fill() {
+    const x = byId[cur.dataset.xp], en = lang() === 'en';
+    pop.querySelector('.xp-k').textContent = en ? 'In more detail' : 'Pour en savoir plus';
+    pop.querySelector('h4').textContent = en ? x.he : x.hf; pop.querySelector('p').textContent = en ? x.e : x.f;
+    pop.setAttribute('aria-label', en ? x.he : x.hf);
+  }
+  function open(el) {
+    if (cur === el) { close(); return; }
+    if (cur) cur.setAttribute('aria-expanded', 'false');
+    cur = el; el.setAttribute('aria-expanded', 'true'); fill();
+    pop.hidden = false; place(); requestAnimationFrame(() => pop.classList.add('on'));
+  }
+  function close(back) {
+    if (!cur) return; const el = cur; cur = null; el.setAttribute('aria-expanded', 'false');
+    pop.classList.remove('on'); setTimeout(() => { if (!cur) pop.hidden = true; }, 200);
+    if (back) el.focus();
+  }
+  document.addEventListener('click', (e) => {
+    const t = e.target.closest('.xp');
+    if (t) { e.preventDefault(); e.stopPropagation(); open(t); return; }
+    if (cur && !pop.contains(e.target)) close();
+  }, true);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && cur) { close(true); return; }
+    const t = e.target.closest && e.target.closest('.xp'); if (t && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); open(t); }
+  });
+  pop.querySelector('button').addEventListener('click', () => close(true));
+  addEventListener('scroll', () => { if (cur) { const r = cur.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight || !cur.offsetParent) close(); else place(); } }, { passive: true });
+  addEventListener('resize', place);
+  document.addEventListener('cs:lang', () => { if (cur) { if (!cur.offsetParent) close(); else { fill(); place(); } } });
+})();
+</script>
+
 <script type="importmap">
 { "imports": {
   "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
@@ -1558,7 +1736,7 @@ const canvas = $('#stage'), poster = $('#poster'), loaderEl = $('#loader'), tags
 const exEl = $('#explorer'), exInfo = $('#ex-info'), exRange = $('#ex-e'), exOut = $('#ex-eo');
 let renderer;
 try {
-  renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+  renderer = window.CS.track(new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' }));
 } catch (e) {
   loaderEl.innerHTML = T("La 3D n'est pas disponible sur cet appareil.", '3D is not available on this device.');
   document.querySelectorAll('[data-explore]').forEach((b) => (b.disabled = true));
@@ -1566,7 +1744,7 @@ try {
 
 if (renderer) {
   const mobileQ = matchMedia('(max-width: 760px)');
-  const pr = () => Math.min(devicePixelRatio, mobileQ.matches ? 1.5 : 2);
+  const pr = () => window.CS.pr(mobileQ.matches ? 1.5 : 2, innerWidth, innerHeight);
   renderer.setPixelRatio(pr());
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -1988,7 +2166,7 @@ if (renderer) {
     const end = anchors[anchors.length - 1] || 0;
     const inView = scrollY < end + innerHeight * 0.6;
     const swinging = !reduceMotion && heroW() > 0;
-    if (ready && inView && (moving || needs || swinging)) {
+    if (ready && inView && (moving || needs || (swinging && ((frame.n = (frame.n || 0) + 1) & 1)))) {
       applyExplode(cur.e);
       placeCamera();
       renderer.render(scene, camera);
@@ -2016,6 +2194,7 @@ if (renderer) {
   }
   addEventListener('scroll', () => { if (ready && !ex.on) targetFromScroll(); }, { passive: true });
   addEventListener('resize', layout);
+  document.addEventListener('cs:quality', layout);
   if (finePointer && !reduceMotion) addEventListener('pointermove', (ev) => { mouse.x = ev.clientX / innerWidth * 2 - 1; mouse.y = ev.clientY / innerHeight * 2 - 1; }, { passive: true });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { computeAnchors(); if (ready) targetFromScroll(); });
   layout();
@@ -2115,7 +2294,7 @@ const sstep = (e0, e1, x) => { const k = clamp01((x - e0) / (e1 - e0)); return k
 const frac = (x) => x - Math.floor(x);
 
 let renderer;
-try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); }
+try { renderer = window.CS.track(new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true })); }
 catch (e) { const m = document.getElementById('sc-msg'); m.hidden = false; m.innerHTML = T("La 3D n'est pas disponible sur cet appareil.", '3D is not available on this device.'); }
 
 if (renderer) {
@@ -2591,7 +2770,8 @@ if (!fine) canvas.style.touchAction = 'pan-y';
 controls.addEventListener('change', () => (needs = true));
 function layout() {
   const w = box.clientWidth, h = box.clientHeight;
-  renderer.setPixelRatio(Math.min(devicePixelRatio, fine ? 1.75 : 1.5));
+  if (!w || !h) return;
+  renderer.setPixelRatio(window.CS.pr(fine ? 1.75 : 1.5, w, h));
   renderer.setSize(w, h, false);
   camera.aspect = w / h; camera.updateProjectionMatrix();
   const v = THREE.MathUtils.degToRad(camera.fov) / 2;
@@ -2662,6 +2842,7 @@ btn.addEventListener('click', () => { playing = !playing; label(); });
 range.addEventListener('input', () => { playing = false; label(); tau = range.value / 360; update(tau); });
 new IntersectionObserver((es) => { visible = es[0].isIntersecting; needs = true; }, { rootMargin: '120px' }).observe(box);
 new ResizeObserver(layout).observe(box);
+document.addEventListener('cs:quality', layout);
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', readTheme);
 new MutationObserver(readTheme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 document.addEventListener('cs:lang', () => { label(); leads.forEach((L) => (L.w = 0)); needs = true; });
@@ -2695,7 +2876,7 @@ const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
 
 let renderer;
-try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); }
+try { renderer = window.CS.track(new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true })); }
 catch (e) { const m = document.getElementById('lp-msg'); m.hidden = false; m.innerHTML = T("La 3D n'est pas disponible sur cet appareil.", '3D is not available on this device.'); }
 
 if (renderer) {
@@ -2865,7 +3046,7 @@ function onCar(gltf) {
   mk(grp.glass, 0.55, 1.6, -3);
   mk(grp.inter, 0.3, 0.8, -3);
   if (shell) { const e = new THREE.LineSegments(new THREE.EdgesGeometry(shell.geometry, 34), ghostEdge); e.renderOrder = -2; carRoot.add(e); }
-  scene.add(carRoot); carState = 2; poke();
+  scene.add(carRoot); carState = 2; poke(); CS.warm(renderer, scene, camera);
 }
 const carFail = () => { carState = 3; const sk = buildSketch(); scene.add(sk.car, sk.top); poke(); };
 function loadCar() {
@@ -3460,7 +3641,8 @@ function useCAD() {
   wrap.position.set(XB - s * (xp - c.x), COMP.y + s * c.y, COMP.z + s * c.z); // l'axe de l'arbre (y = z = 0 dans la maquette) passe par (COMP.y, COMP.z) ; la poulie est dans le plan de la courroie
   comp.remove(stand); comp.add(wrap); poke();
 }
-if (CS.model) useCAD(); else document.addEventListener('cs:model', useCAD, { once: true });
+const useCAD2 = () => { useCAD(); CS.warm(renderer, scene, camera); };
+if (CS.model) useCAD2(); else document.addEventListener('cs:model', useCAD2, { once: true });
 
 
 /* ----- radiateur moteur, ventilateurs, face avant, poutre de pare-chocs ----- */
@@ -3888,7 +4070,7 @@ const goalT = (i) => { const k = KEYS[Math.max(0, i)], t = k.t; return portrait(
 const gT = new THREE.Vector3();
 const distFor = (i) => { const k = KEYS[Math.max(0, i)]; return k.r * (portrait() ? (k.rp || 1.28) : 1) / Math.sin(fitA); };
 function layout() {
-  const w = box.clientWidth, h = box.clientHeight, pr = Math.min(devicePixelRatio, 2);
+  const w = box.clientWidth, h = box.clientHeight, pr = window.CS.pr(2, w, h);
   renderer.setPixelRatio(pr); renderer.setSize(w, h, false);
   camera.aspect = w / h; camera.updateProjectionMatrix();
   ptsMat.uniforms.uH.value = h * pr * 0.5;
@@ -4017,9 +4199,11 @@ stepEls.forEach((li, i) => li.querySelector('button').addEventListener('click', 
 btn.addEventListener('click', () => { playing = !playing; label(); });
 new IntersectionObserver((es) => { visible = es[0].isIntersecting; needs = true; }, { rootMargin: '120px' }).observe(box);
 new ResizeObserver(layout).observe(box);
+document.addEventListener('cs:quality', layout);
 document.addEventListener('cs:lang', () => { label(); labelTags(); step = -1; setStep(stepOf(u)); needs = true; });
 labelTags(); layout(); label(); update(0);
 new IntersectionObserver((es) => { if (es[0].isIntersecting && carState === 0) loadCar(); }, { rootMargin: '900px' }).observe(box);
+document.addEventListener('cs:model', () => setTimeout(() => { if (carState === 0) loadCar(); }, 2500), { once: true });
 // thème Sombre / Sable : traits, coupe, sol
 const applyTheme = () => { sable = document.documentElement.dataset.theme === 'sable'; for (const f of themed) f(sable); needs = true; };
 new MutationObserver(applyTheme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] }); applyTheme();
@@ -4104,7 +4288,7 @@ const items = [...list.querySelectorAll('button')];
 const hudN = $('#dm-hud-n'), hudT = $('#dm-hud-t'), hudS = $('#dm-hud-s'), note = $('#dm-note'), out = $('#dm-out'), range = $('#dm-range');
 
 let renderer;
-try { renderer = new THREE.WebGLRenderer({ canvas: $('#dm-canvas'), antialias: true, alpha: true }); }
+try { renderer = window.CS.track(new THREE.WebGLRenderer({ canvas: $('#dm-canvas'), antialias: true, alpha: true })); }
 catch (e) { const m = $('#dm-msg'); m.hidden = false; m.innerHTML = T("La 3D n'est pas disponible sur cet appareil.", '3D is not available on this device.'); }
 
 if (renderer) {
@@ -4237,11 +4421,12 @@ controls.addEventListener('start', () => { if (playing) { playing = false; label
 
 function resize() {
   const w = box.clientWidth, h = box.clientHeight;
-  renderer.setPixelRatio(Math.min(devicePixelRatio, w < 700 ? 1.5 : 2));
+  renderer.setPixelRatio(window.CS.pr(w < 700 ? 1.5 : 2, w, h));
   renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
   frameGoal(false); needs = true;
 }
 new ResizeObserver(resize).observe(box);
+document.addEventListener('cs:quality', resize);
 
 const tag = $('#dm-tag'), c3 = new THREE.Vector3();
 function placeTag() {
@@ -4278,7 +4463,8 @@ new IntersectionObserver((es) => {
   visible = es[0].isIntersecting; needs = true;
   if (visible && !started) { started = true; if (playing) { dwell = 0; } }
 }, { rootMargin: '120px', threshold: 0.25 }).observe(box);
-if (CS.model) build(); else document.addEventListener('cs:model', build, { once: true });
+const build2 = () => { build(); CS.warm(renderer, scene, camera); };
+if (CS.model) build2(); else document.addEventListener('cs:model', build2, { once: true });
 setUI();
 requestAnimationFrame(frame);
 }
@@ -4502,7 +4688,7 @@ new MutationObserver(refresh).observe(document.documentElement, { attributes: tr
 
 /* ---------- 3D ---------- */
 let renderer;
-try { renderer = new THREE.WebGLRenderer({ canvas: $('#lk-canvas'), antialias: true, alpha: true }); }
+try { renderer = window.CS.track(new THREE.WebGLRenderer({ canvas: $('#lk-canvas'), antialias: true, alpha: true })); }
 catch (e) { const m = $('#lk-msg'); m.hidden = false; m.innerHTML = T("La 3D n'est pas disponible sur cet appareil.", '3D is not available on this device.'); }
 const tagsEl = $('#lk-tags');
 onChange(() => tagsEl.querySelectorAll('button').forEach((b) => b.classList.toggle('on', b.dataset.l === st.sel)));
@@ -4837,11 +5023,12 @@ box.addEventListener('pointerdown', () => box.classList.add('used'), { once: tru
 
 function resize() {
   const w = box.clientWidth, h = box.clientHeight;
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.setSize(w, h, false);
+  renderer.setPixelRatio(window.CS.pr(2, w, h)); renderer.setSize(w, h, false);
   lineMats.forEach((m) => m.resolution.set(w, h));
   camera.aspect = w / h; camera.updateProjectionMatrix(); if (ready) fit(true);
 }
 new ResizeObserver(resize).observe(box);
+document.addEventListener('cs:quality', resize);
 let visible = false, last = 0;
 new IntersectionObserver((es) => { visible = es[0].isIntersecting; }, { rootMargin: '120px' }).observe(box);
 function frame(now) {
@@ -4853,7 +5040,8 @@ function frame(now) {
   } else last = 0;
   requestAnimationFrame(frame);
 }
-if (CS.model) build(); else document.addEventListener('cs:model', build, { once: true });
+const build2 = () => { build(); CS.warm(renderer, scene, camera); };
+if (CS.model) build2(); else document.addEventListener('cs:model', build2, { once: true });
 requestAnimationFrame(frame);
 }
 refresh();
@@ -4955,7 +5143,7 @@ function setChart(k) {
 
 /* ---------- 3D ---------- */
 let renderer;
-try { renderer = new THREE.WebGLRenderer({ canvas: $('#em-canvas'), antialias: true, alpha: true }); }
+try { renderer = window.CS.track(new THREE.WebGLRenderer({ canvas: $('#em-canvas'), antialias: true, alpha: true })); }
 catch (e) { const m = $('#em-msg'); m.hidden = false; m.innerHTML = T("La 3D n'est pas disponible sur cet appareil.", '3D is not available on this device.'); }
 
 let t = 0, playing = false, visible = false, started = false, last = 0, needs = true, userCam = false, shownCh = -1;
@@ -5173,12 +5361,13 @@ controls.addEventListener('start', () => { userCam = true; });
 
 function resize() {
   const w = box.clientWidth, h = box.clientHeight;
-  renderer.setPixelRatio(Math.min(devicePixelRatio, w < 700 ? 1.5 : 2));
+  renderer.setPixelRatio(window.CS.pr(w < 700 ? 1.5 : 2, w, h));
   renderer.setSize(w, h, false); camera.aspect = w / h;
   const asp = w / h, wide = asp > 1.2; camera.setViewOffset(w, h, asp > 1.5 ? -w * 0.1 : wide ? w * 0.05 : 0, wide ? -h * 0.02 : -h * 0.1, w, h); camera.updateProjectionMatrix();
   camGoal(chapAt(t)); if (!userCam) steer(0, true); needs = true;
 }
 new ResizeObserver(resize).observe(box);
+document.addEventListener('cs:quality', resize);
 
 const pr = new THREE.Vector3();
 function placeTags() {
@@ -5212,7 +5401,515 @@ new IntersectionObserver((es) => {
   if (visible && !started && parts.length) { started = true; if (!reduce) { playing = true; label(); } }
 }, { rootMargin: '0px', threshold: 0.45 }).observe(box);
 CS.em = { seek: (x) => seek(x), get t() { return t; } }; // pour les tests
-function ready() { build(); if (visible && !started) { started = true; if (!reduce) playing = true; } if (reduce) seek(CH[0].d - 0.05); sync(); label(); }
+function ready() { build(); CS.warm(renderer, scene, camera); if (visible && !started) { started = true; if (!reduce) playing = true; } if (reduce) seek(CH[0].d - 0.05); sync(); label(); }
+if (CS.model) ready(); else document.addEventListener('cs:model', ready, { once: true });
+sync(); label();
+requestAnimationFrame(frame);
+}
+}
+</script>
+
+<script type="module">
+/* 02 · Trajet du fluide dans la maquette CAO réelle (Fig. 2), en 6 étapes comme une vidéo.
+   Repère CAO (mm) : Z = axe de l'arbre (avant, côté poulie = -Z), X vers le haut de l'écran.
+   Orifice d'aspiration : sur le corps, axe (1, 1, 0) à z ≈ 41 (zone des spirales). Orifice de refoulement : face +X du corps, (≈ 68, 29, 99).
+   Trou de refoulement de la volute fixe : centre (5,5 ; 0,5), Ø 12. Clapet souple à x = 5,5, charnière vers y ≈ 33, z ≈ 74,9.
+   Poches : coupe des deux volutes à z = 45 (données GP), orbite de rayon E autour de C (ajustée pour que les flancs se touchent sans se traverser). */
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const box = document.getElementById('gp3d');
+if (box) {
+const CS = window.CS, $ = (s) => document.querySelector(s);
+const T = (fr, en) => (CS.lang === 'en' ? en : fr);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const sm = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+const nf = (v, d = 0) => v.toLocaleString(CS.lang === 'fr' ? 'fr-FR' : 'en-GB', { minimumFractionDigits: d, maximumFractionDigits: d });
+const DEG = Math.PI / 180;
+
+/* ---------- données de la coupe (mm, repère CAO) ---------- */
+const GP = {"F":[[-46.9,3.8,-45.6,-6.6,-42.9,-14.3,-38.9,-21.3,-33.0,-28.0,-27.1,-32.5,-20.6,-36.0,-12.2,-38.5,-4.7,-39.2,1.4,-38.8,7.4,-37.5,13.3,-35.1,18.7,-31.8,25.4,-25.5,29.3,-19.9,32.2,-13.7,33.6,-7.8,34.1,-1.8,33.6,3.7,32.4,9.0,29.7,15.1,26.9,19.2,20.2,25.6,16.7,27.9,9.4,30.6,3.4,31.4,-1.3,31.2,-8.4,29.5,-15.7,25.7,-20.1,21.6,-23.0,17.4,-25.5,12.0,-26.6,2.5,-25.9,-1.8,-23.8,-7.3,-20.7,-11.7,-17.3,-14.8,-10.0,-18.4,-5.8,-19.2,-1.4,-19.1,2.8,-17.8,6.7,-15.7,9.8,-13.1,12.1,-9.8,13.6,-5.7,14.0,-1.6,13.2,3.1,10.3,7.3,8.1,8.3,6.7,8.5,5.0,8.2,3.0,7.5,0.4,6.0,-6.5,0.5,-8.3,0.1,-9.9,0.8,-10.9,2.2,-10.8,7.2,-9.0,10.7,-5.4,13.9,-2.0,15.4,1.5,15.9,6.4,15.3,10.4,13.5,14.8,9.4,17.8,3.4,18.5,-2.8,17.7,-7.8,14.6,-14.1,10.9,-18.2,3.5,-22.4,-5.2,-23.7,-14.0,-21.9,-18.9,-19.4,-23.2,-15.8,-27.9,-9.5,-30.7,-2.1,-31.3,3.2,-31.0,8.5,-28.9,16.1,-25.7,21.9,-21.5,26.8,-15.4,31.3,-7.2,34.8,-0.4,35.9,5.5,35.9,15.5,33.4,24.5,28.1,29.4,23.4,33.3,17.8,36.1,12.3,37.9,6.4,38.7,-0.8,38.2,-8.0,35.3,-18.4,31.8,-24.8,27.1,-30.5,22.4,-34.7,17.2,-38.2,10.2,-41.4,0.6,-43.6,-6.5,-43.8,-9.8,-43.6,-14.4,-44.6,-15.1,-45.1,-16.8,-48.8,-18.1,-48.8,-25.7,-45.4,-32.5,-41.0,-33.7,-39.5,-33.4,-35.8,-40.4,-28.7,-44.2,-23.7,-46.2,-21.8,-49.2,-20.7,-51.4,-19.0,-52.2,-15.7,-51.2,-12.5,-50.7,-9.6,-51.6,-5.1,-53.8,-1.8,-55.0,0.7,-54.2,3.4,-53.0,6.3,-52.6,11.1,-51.4,17.5,-49.3,23.9,-44.6,32.0,-39.0,38.7,-30.9,45.3,-19.9,51.0,-8.2,54.1,-1.0,54.8,8.2,54.2,12.2,53.4,11.6,50.8,6.5,51.6,-2.8,51.5,-15.7,48.3,-24.0,44.3,-30.7,39.4,-36.4,33.4,-41.3,26.2,-45.4,16.1,-46.6,10.0]],"M":[[-10.6,-12.7,-16.9,-8.1,-20.7,-0.2,-20.7,8.4,-18.3,14.4,-10.5,22.4,-4.1,25.1,2.6,25.8,9.1,24.9,17.1,21.0,22.7,15.8,25.5,11.4,28.4,2.8,28.3,-7.6,24.9,-17.1,19.8,-24.0,11.1,-30.4,-2.1,-34.0,-10.2,-33.6,-20.8,-30.1,-28.2,-25.2,-35.9,-16.0,-39.3,-8.7,-41.3,5.8,-38.7,18.2,-30.8,31.4,-21.7,39.1,-15.5,42.4,-7.2,45.0,1.1,45.9,11.0,45.1,24.8,39.9,27.4,38.4,30.9,36.7,36.6,31.6,42.1,24.3,46.9,14.6,49.2,5.5,49.6,-6.1,47.4,-17.0,40.0,-30.6,34.4,-36.9,21.1,-45.9,9.9,-49.6,7.1,-50.1,6.7,-48.3,18.8,-43.7,28.4,-37.1,37.0,-27.1,42.5,-14.9,44.3,-1.6,42.7,9.9,38.9,19.1,31.9,28.8,27.0,32.9,18.0,38.1,7.4,41.0,-3.2,40.9,-11.5,39.0,-19.1,35.2,-25.9,29.8,-30.9,23.5,-35.8,11.8,-36.2,-2.1,-31.5,-14.3,-23.7,-22.8,-16.0,-27.2,-4.3,-29.4,5.9,-27.7,13.5,-23.4,20.0,-16.4,23.6,-7.5,23.6,3.0,21.0,9.9,16.3,15.7,9.5,19.8,0.1,21.1,-5.0,19.9,-9.6,17.4,-15.2,10.3,-16.5,3.2,-14.8,-2.7,-13.1,-4.4,-10.8,-6.4,-7.6,-7.4,-5.8,-7.4,-3.2,-6.8,-1.1,-5.6,6.6,0.7,7.3,0.8,8.0,0.6,8.4,0.0,8.6,-0.8,7.5,-6.9,3.7,-11.5,0.6,-13.1,-5.0,-13.9]],"C":[-0.15,0.2],"E":4.95,"curve":[[74,1177,-43.1,5.8],[76,1172,-43.2,5.8],[78,1169,-43.3,5.8],[80,1166,-43.3,5.9],[82,1163,-43.4,5.9],[84,1161,-43.5,5.9],[86,1158,-43.6,5.9],[88,1155,-43.7,5.9],[90,1152,-43.8,5.9],[92,1148,-43.9,5.9],[94,1145,-43.9,5.9],[96,1142,30.8,1.0],[98,1139,30.7,1.0],[100,1136,30.6,1.0],[102,1133,30.5,1.0],[104,1130,30.4,1.0],[106,1126,30.3,1.0],[108,1123,30.3,1.0],[110,1119,30.2,1.0],[112,1116,30.1,1.0],[114,1111,30.0,1.0],[116,1108,29.9,1.0],[118,1105,29.9,1.0],[120,1102,29.9,-2.5],[122,1098,29.8,-2.5],[124,1095,29.7,-2.5],[126,1091,29.6,-2.6],[128,1087,29.6,-2.6],[130,1084,29.5,-2.7],[132,1080,29.4,-2.8],[134,1072,29.3,-3.9],[136,1069,29.3,-2.9],[138,1065,29.2,-2.9],[140,1062,29.2,-3.0],[142,1059,29.1,-3.1],[144,1055,29.1,-3.1],[146,1052,29.0,-3.2],[148,1051,29.0,-3.3],[150,1047,28.9,-3.4],[152,1044,28.9,-3.4],[154,1041,28.8,-3.5],[156,1035,28.8,-3.6],[158,1032,28.8,-3.7],[160,1028,28.7,-3.8],[162,1025,28.7,-3.8],[164,1022,28.7,-3.9],[166,1018,28.6,-4.0],[168,1015,28.6,-4.1],[170,1011,28.6,-4.1],[172,1008,28.6,-4.1],[174,1004,28.6,-4.1],[176,997,28.6,-4.4],[178,994,28.5,-4.5],[180,991,28.5,-4.6],[182,988,28.5,-4.7],[184,985,28.5,-4.7],[186,981,28.6,-4.7],[188,977,28.6,-4.7],[190,974,28.6,-4.7],[192,971,28.6,-4.7],[194,967,28.6,-4.7],[196,963,28.6,-4.7],[198,960,28.7,-4.7],[200,956,28.7,-4.7],[202,952,28.7,-4.7],[204,950,28.8,-4.7],[206,946,28.8,-4.7],[208,942,28.8,-4.7],[210,939,28.9,-4.8],[212,936,28.9,-4.9],[214,933,29.0,-5.1],[216,929,29.0,-5.2],[218,925,29.0,-5.3],[220,922,29.1,-5.5],[222,920,29.2,-5.3],[224,917,29.2,-5.3],[226,914,29.3,-5.4],[228,911,29.3,-5.5],[230,907,29.5,-3.9],[232,904,29.5,-3.9],[234,901,29.6,-2.9],[236,897,29.7,-2.9],[238,893,29.8,-3.0],[240,890,29.9,-3.0],[242,887,29.9,-3.1],[244,883,30.0,-3.1],[246,880,30.1,-3.1],[248,876,30.2,-3.2],[250,874,30.2,-3.2],[252,870,30.3,-3.2],[254,867,30.4,-3.2],[256,863,30.5,-3.3],[258,860,30.6,-3.3],[260,857,30.7,-3.3],[262,853,30.7,-3.4],[264,850,30.8,-3.4],[266,846,30.9,-3.4],[268,842,31.0,-3.4],[270,839,31.1,-3.4],[272,835,31.2,-3.4],[274,832,31.3,-3.4],[276,829,31.3,-3.4],[278,821,-22.7,-3.4],[280,818,-22.7,-3.3],[282,815,-22.6,-3.3],[284,811,-22.5,-3.3],[286,808,-22.4,-3.2],[288,804,-22.3,-3.2],[290,799,-22.7,0.5],[292,796,-22.6,0.6],[294,793,-22.6,0.6],[296,790,-22.5,0.6],[298,787,-22.4,0.7],[300,784,-22.3,0.7],[302,781,-22.3,0.7],[304,777,-22.2,0.8],[306,774,-22.1,0.8],[308,770,-22.2,3.1],[310,767,-21.6,6.4],[312,763,-21.5,6.6],[314,760,-21.5,6.7],[316,757,-21.4,6.8],[318,753,-21.3,6.9],[320,750,-21.3,7.0],[322,746,-21.2,7.2],[324,743,-21.1,7.3],[326,739,-21.1,7.5],[328,735,-21.4,6.1],[330,733,-21.4,4.9],[332,729,-21.4,5.0],[334,726,-21.3,5.1],[336,723,-21.3,5.1],[338,720,-21.3,5.2],[340,716,-21.2,5.3],[342,713,-21.2,5.4],[344,709,-21.2,5.5],[346,706,-21.1,5.5],[348,702,-21.1,5.6],[350,698,-21.1,5.7],[352,695,-21.1,5.8],[354,691,-21.1,5.9],[356,689,-21.1,6.0],[358,685,-21.0,6.1],[360,682,-21.0,6.3],[362,679,-21.0,6.7],[364,675,-21.0,7.0],[366,671,-21.1,5.8],[368,667,-21.1,5.9],[370,664,-21.1,6.0],[372,661,-21.1,6.1],[374,658,-21.1,6.2],[376,654,-21.1,6.3],[378,651,-21.1,6.3],[380,648,-21.2,6.4],[382,644,-21.2,6.5],[384,641,-21.2,6.6],[386,637,-21.3,6.7],[388,634,-21.3,6.7],[390,631,-21.3,6.8],[392,628,-21.4,7.3],[394,624,-21.4,7.4],[396,621,-21.4,7.6]],"h":32.9};
+const ZC = 45, H = GP.h, A0 = GP.curve[0][1], AD = GP.curve[GP.curve.length - 1][1];
+const TH0 = GP.curve[0][0], TH1 = GP.curve[GP.curve.length - 1][0] + 2; // fermeture et ouverture de la poche suivie (degrés)
+const POSE = 5.425; // décalage en X de la volute mobile dans la maquette (position CAO)
+
+/* ---------- scénario ---------- */
+const CH = [
+  { d: 9, w: 120, fr: 'Le trajet du fluide', en: "The refrigerant's path",
+    sfr: "Le fluide frigorigène (un gaz, pas de l'air) entre par l'orifice d'aspiration (tuyau bleu), traverse les deux spirales et ressort par l'orifice de refoulement (tuyau orange).",
+    sen: 'The refrigerant (a gas, not air) comes in through the suction port (blue pipe), passes through the two spirals and leaves through the discharge port (orange pipe).' },
+  { d: 9, w: 120, fr: 'Aspiration', en: 'Suction',
+    sfr: "Vapeur froide à basse pression, venue de l'évaporateur. Elle remplit l'espace autour des spirales : la chambre d'aspiration.",
+    sen: 'Cold, low-pressure vapour coming from the evaporator. It fills the space around the spirals: the suction chamber.' },
+  { d: 7, w: 30, fr: 'Une poche se ferme', en: 'A pocket closes',
+    sfr: "Coupe au milieu des spirales. La volute mobile décrit un cercle d'environ 5 mm de rayon. Quand son flanc vient presque au contact de la volute fixe (il reste un jeu très faible), une poche de gaz est enfermée.",
+    sen: 'Section through the middle of the spirals. The orbiting scroll travels round a circle about 5 mm in radius. When its flank comes almost into contact with the fixed scroll (a very small clearance remains), a pocket of gas is shut in.' },
+  { d: 9, w: 30, fr: 'Compression', en: 'Compression',
+    sfr: "En un peu moins d'un tour d'arbre, la poche glisse vers le centre. Son volume est divisé par 1,9 (presque 2) : la pression et la température montent.",
+    sen: 'In a little under one turn of the shaft, the pocket slides towards the centre. Its volume is divided by 1.9 (almost 2): pressure and temperature rise.' },
+  { d: 10, w: 90, fr: 'Refoulement', en: 'Discharge',
+    sfr: "Au centre, la poche s'ouvre sur le trou de la volute fixe. La pression soulève le clapet souple, arrêté par le clapet rigide. Il se referme seul : le gaz ne peut pas revenir.",
+    sen: 'At the centre, the pocket opens onto the hole in the fixed scroll. The pressure lifts the reed valve, stopped by the valve retainer. It closes on its own: the gas cannot flow back.' },
+  { d: 8, w: 90, fr: 'Vers le condenseur', en: 'To the condenser',
+    sfr: "Le gaz chaud, à haute pression, traverse la chambre arrière du corps et sort par l'orifice de refoulement, vers le condenseur à l'avant de la voiture.",
+    sen: 'The hot, high-pressure gas crosses the rear chamber of the housing and leaves through the discharge port, towards the condenser at the front of the car.' },
+];
+const S = []; let TOTAL = 0; CH.forEach((c) => { S.push(TOTAL); TOTAL += c.d; });
+const chapAt = (t) => { let i = 0; while (i < CH.length - 1 && t >= S[i + 1]) i++; return i; };
+// angle de l'arbre (degrés), continu ; réglé pour qu'une poche se ferme 2,5 s après le début de l'étape 3
+const THS = [0]; for (let i = 0; i < CH.length - 1; i++) THS.push(THS[i] + CH[i].w * CH[i].d);
+const THOFF = (TH0 - CH[2].w * 2.5) - THS[2];
+const thetaAt = (t) => { const i = chapAt(t); return THS[i] + CH[i].w * (t - S[i]) + THOFF; };
+
+/* ---------- commandes ---------- */
+const chap = $('#gp-chap');
+chap.innerHTML = CH.map((c, i) => `<li><button type="button" data-i="${i}"><span class="bar"><i></i></span><span class="t"><b>${i + 1}</b><span></span></span></button></li>`).join('');
+const chapLi = [...chap.children], chapBar = chapLi.map((li) => li.querySelector('.bar i')), chapT = chapLi.map((li) => li.querySelector('.t > span'));
+const hudN = $('#gp-hud-n'), hudT = $('#gp-hud-t'), hudS = $('#gp-hud-s'), btn = $('#gp-play'), chartBox = $('#gp-chart');
+const R = { a: $('#gp-a'), s: $('#gp-s'), v: $('#gp-v'), p: $('#gp-p') };
+const rowEl = Object.fromEntries([...document.querySelectorAll('#gp-read > div')].map((d) => [d.dataset.r, d]));
+
+/* petit graphe : volume de la poche suivie en fonction de l'angle de l'arbre */
+function chartSvg() {
+  const W = 236, Hh = 120, L = 30, B = 20, Tp = 6, Rt = 8, pw = W - L - Rt, ph = Hh - B - Tp;
+  const x0 = TH0, x1 = TH1, ymax = 45;
+  const xs = (v) => L + (v - x0) / (x1 - x0) * pw, ys = (v) => Tp + ph - v / ymax * ph;
+  const vol = (a) => a * H / 1000;
+  const d = GP.curve.map((c, k) => (k ? 'L' : 'M') + xs(c[0]).toFixed(1) + ' ' + ys(vol(c[1])).toFixed(1)).join('');
+  const yt = [0, 20, 40], xt = [90, 180, 270, 360];
+  const grid = yt.map((v) => `<line class="gr" x1="${L}" x2="${L + pw}" y1="${ys(v)}" y2="${ys(v)}"/><text x="${L - 4}" y="${ys(v) + 3}" text-anchor="end">${v}</text>`).join('')
+    + xt.map((v) => `<text x="${xs(v)}" y="${Tp + ph + 13}" text-anchor="middle">${v}°</text>`).join('');
+  const axes = `<line class="ax" x1="${L}" y1="${Tp}" x2="${L}" y2="${Tp + ph}"/><line class="ax" x1="${L}" y1="${Tp + ph}" x2="${L + pw}" y2="${Tp + ph}"/>`
+    + `<text x="${L + 4}" y="${Tp + 8}">V [cm³]</text><text x="${L + pw}" y="${Tp + ph - 4}" text-anchor="end">${T("rotation de l'arbre", 'shaft rotation')}</text>`;
+  return `<p>${T('Volume de la poche suivie', 'Volume of the tracked pocket')}</p><svg viewBox="0 0 ${W} ${Hh}">${grid}${axes}<path class="gp-chart-v" d="${d}"/>`
+    + `<line id="gp-cur" class="gp-chart-c" y1="${Tp}" y2="${Tp + ph}" x1="${L}" x2="${L}"/><circle id="gp-dot" class="gp-chart-d" r="3" cx="${L}" cy="${Tp}"/></svg>`
+    + `<div class="lg"><span>${T('fermeture', 'closes')} ${nf(A0 * H / 1000, 1)} cm³</span><span>${T('ouverture', 'opens')} ${nf(AD * H / 1000, 1)} cm³</span></div>`;
+}
+let chartOn = false, chartXs = null;
+function setChart(on) {
+  if (on && !chartOn) { chartBox.innerHTML = chartSvg(); }
+  chartOn = on; chartBox.classList.toggle('on', on);
+}
+
+/* ---------- 3D ---------- */
+let renderer;
+try { renderer = CS.track(new THREE.WebGLRenderer({ canvas: $('#gp-canvas'), antialias: true, alpha: true })); }
+catch (e) { const m = $('#gp-msg'); m.hidden = false; m.innerHTML = T("La 3D n'est pas disponible sur cet appareil.", '3D is not available on this device.'); }
+
+let t = 0, playing = false, visible = false, started = false, last = 0, needs = true, userCam = false, shownCh = -1;
+
+if (renderer) {
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.15;
+renderer.localClippingEnabled = true;
+const scene = new THREE.Scene();
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(renderer), 0.04).texture;
+scene.add(new THREE.HemisphereLight(0xdfe8ff, 0x0a0c0f, 0.4));
+const key = new THREE.DirectionalLight(0xffffff, 2), rim = new THREE.DirectionalLight(0x8fb8ff, 2.2);
+scene.add(key, rim);
+const camera = new THREE.PerspectiveCamera(28, 1, 5, 20000);
+const controls = new OrbitControls(camera, renderer.domElement);
+Object.assign(controls, { enableDamping: true, dampingFactor: 0.09, enablePan: false, enableZoom: false });
+const g = new THREE.Group(); scene.add(g);
+// repère CAO -> repère du modèle (le même que la vitrine)
+const RM = new THREE.Matrix4().set(0, 0, -1, 0, 1, 0, 0, 0, 0, -1, 0, 0, 0, 0, 0, 1), RMi = RM.clone().invert();
+const cad = new THREE.Group(); cad.matrixAutoUpdate = false; cad.matrix.copy(RM); g.add(cad);
+
+// une seule coupe à la fois, définie dans le repère CAO puis passée dans le repère du monde
+const clipW = new THREE.Plane(new THREE.Vector3(0, 0, -1), 1e5), clipC = new THREE.Plane();
+function setClip(nx, ny, nz, c) { clipC.normal.set(nx, ny, nz); clipC.constant = c; clipW.copy(clipC).applyMatrix4(cad.matrixWorld); }
+
+function capMat(m, hex) {
+  const c = new THREE.Color(hex), o = {}; c.getRGB(o, THREE.SRGBColorSpace);
+  const cap = new THREE.Vector3(o.r * 0.62, o.g * 0.62, o.b * 0.62);
+  m.side = THREE.DoubleSide; m.clippingPlanes = [clipW];
+  m.onBeforeCompile = (sh) => {
+    sh.uniforms.capCol = { value: cap };
+    sh.fragmentShader = 'uniform vec3 capCol;\n' + sh.fragmentShader.replace('#include <dithering_fragment>',
+      '#include <dithering_fragment>\n  if (!gl_FrontFacing) { float h = step(0.62, fract((gl_FragCoord.x + gl_FragCoord.y) / 9.0)); gl_FragColor = vec4(capCol * (1.0 - 0.28 * h), gl_FragColor.a); }');
+  };
+  m.customProgramCacheKey = () => 'gpcap';
+}
+
+/* groupes de pièces */
+const GR = [
+  ['H', /Corps|Vis-M8x32|VisM20x10|Gicleur|Capteur|Grand-Joint-Torique/],
+  ['FR', /Couvercle|Joint-Metal|Joint-SPI|Roulement-12-28|Vis_M6x22|Electro|Poulie|Embrayage|Roulmt-35-52|Circlips-Ext33|Circlips-Ext-46|Ecrou-M8/],
+  ['FX', /Volute-Fixe|Feuille-Metal-VF|Patin-VF/],
+  ['OR', /Volute-Mobile|Feuille-Metal-VM|Patin-VM|Roulmt-35-47|Circlips-Int-45/],
+  ['V', /Clapet|VIS-M6x16/],
+  ['SH', /.*/],
+];
+const ROT = /Axe-Excentrique|Masse-Inertie|Masselotte|Vis-CHC-M4x16/;
+// opacité de chaque groupe à chaque étape (1 = plein, coupé avec la coupe en cours)
+const OP = {
+  H: [0.13, 0.11, 1, 1, 1, 0.13], FR: [0.08, 0.04, 1, 1, 0, 0], FX: [1, 1, 1, 1, 1, 1],
+  OR: [1, 1, 1, 1, 1, 1], V: [1, 1, 1, 1, 1, 1], SH: [1, 0.6, 1, 1, 0, 1],
+};
+const parts = []; let reed = null;
+
+/* ---------- poches : coupe réelle rastérisée et coloriée à chaque image ---------- */
+const N = 384, SPAN = 114, SC = N / SPAN; // pixels par mm
+const raw = document.createElement('canvas'); raw.width = raw.height = N;
+const rc = raw.getContext('2d', { willReadFrequently: true });
+const out = document.createElement('canvas'); out.width = out.height = N;
+const oc = out.getContext('2d'); const img = oc.createImageData(N, N);
+const lab = new Int32Array(N * N), par = new Int32Array(N * N / 2 + 8), area = new Int32Array(N * N / 2 + 8), ring = new Uint8Array(N * N / 2 + 8);
+const toPath = (rings, dx, dy) => { const p = new Path2D(); for (const r of rings) { p.moveTo(r[0] + dx, r[1] + dy); for (let k = 2; k < r.length; k += 2) p.lineTo(r[k] + dx, r[k + 1] + dy); p.closePath(); } return p; };
+const pathF = toPath(GP.F, 0, 0);
+const RIM2 = (55 * SC) ** 2;
+const px = (x, y) => [Math.round(N / 2 + x * SC), Math.round(N / 2 - y * SC)];
+const holePx = px(5.5, 0.5);
+const find = (a) => { while (par[a] !== a) { par[a] = par[par[a]]; a = par[a]; } return a; };
+const COLD = [79, 170, 255], HOT = [255, 90, 36], MID = [255, 179, 64];
+function pcol(p) { // 0 = basse pression, 1 = haute pression
+  if (p < 0.5) { const u = p / 0.5; return COLD.map((c, i) => c + (MID[i] - c) * u); }
+  const u = (p - 0.5) / 0.5; return MID.map((c, i) => c + (HOT[i] - c) * u);
+}
+let pocketInfo = { vol: null, p: 0 };
+function orbit(th) { return [POSE + GP.C[0] + GP.E * Math.cos(th * DEG), GP.C[1] + GP.E * Math.sin(th * DEG)]; }
+function tracked(th) { // poche suivie : [aire, x, y] si elle existe à cet angle
+  let a = ((th - TH0) % 360 + 360) % 360 + TH0; if (a > TH1) return null;
+  const k = clamp(Math.round((a - TH0) / 2), 0, GP.curve.length - 1); return GP.curve[k];
+}
+function drawPockets(th) {
+  const [dx, dy] = orbit(th);
+  rc.setTransform(1, 0, 0, 1, 0, 0); rc.clearRect(0, 0, N, N);
+  rc.setTransform(SC, 0, 0, -SC, N / 2, N / 2);
+  rc.fillStyle = '#fff'; rc.beginPath(); rc.arc(0, 0, 56, 0, Math.PI * 2); rc.fill();
+  const pm = toPath(GP.M, dx - POSE, dy);
+  rc.fillStyle = '#000'; rc.strokeStyle = '#000'; rc.lineWidth = 0.7; rc.lineJoin = 'round';
+  rc.fill(pathF, 'evenodd'); rc.stroke(pathF); rc.fill(pm, 'evenodd'); rc.stroke(pm);
+  const d = rc.getImageData(0, 0, N, N).data;
+  // étiquetage des zones libres (connexité 4, union-find)
+  let n = 1; par[0] = 0;
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+    const i = y * N + x;
+    if (d[i * 4] < 128) { lab[i] = 0; continue; }
+    const l = x ? lab[i - 1] : 0, u = y ? lab[i - N] : 0;
+    if (l && u) { const a = find(l), b = find(u); lab[i] = a; if (a !== b) par[Math.max(a, b)] = Math.min(a, b); }
+    else if (l || u) lab[i] = l || u;
+    else { if (n >= par.length - 1) { lab[i] = 0; continue; } par[n] = n; lab[i] = n++; }
+  }
+  area.fill(0, 0, n); ring.fill(0, 0, n);
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+    const i = y * N + x; if (!lab[i]) continue;
+    const r = find(lab[i]); lab[i] = r; area[r]++;
+    const ddx = x - N / 2, ddy = y - N / 2; if (ddx * ddx + ddy * ddy > RIM2) ring[r] = 1;
+  }
+  const hole = lab[holePx[1] * N + holePx[0]];
+  const tk = tracked(th); let tl = 0;
+  if (tk) { const [qx, qy] = px(tk[2], tk[3]); tl = lab[qy * N + qx]; if (tl && (ring[tl] || tl === hole)) tl = 0; }
+  const o = img.data, mm2 = 1 / (SC * SC);
+  const col = new Map();
+  for (let i = 0; i < N * N; i++) {
+    const l = lab[i], j = i * 4;
+    if (!l) { o[j + 3] = 0; continue; }
+    let c = col.get(l);
+    if (!c) {
+      let p, a;
+      if (ring[l]) { p = 0; a = 0.42; }
+      else if (l === hole) { p = 1; a = 0.86; }
+      else { p = clamp((A0 / (area[l] * mm2) - 1) / (A0 / AD - 1), 0, 1); a = l === tl ? 0.95 : 0.7; }
+      c = [...pcol(p), a * 255]; col.set(l, c);
+    }
+    o[j] = c[0]; o[j + 1] = c[1]; o[j + 2] = c[2]; o[j + 3] = c[3];
+    // contour clair de la poche suivie
+    if (l === tl) { const x = i % N; if ((x && lab[i - 1] !== l) || lab[i + 1] !== l || lab[i - N] !== l || lab[i + N] !== l) { o[j] = o[j + 1] = o[j + 2] = 255; o[j + 3] = 255; } }
+  }
+  oc.putImageData(img, 0, 0); pocketTex.needsUpdate = true;
+  pocketInfo = tk && tl ? { vol: tk[1] * H / 1000, p: clamp((A0 / tk[1] - 1) / (A0 / AD - 1), 0, 1), x: tk[2], y: tk[3] } : { vol: null, p: 0 };
+}
+const pocketTex = new THREE.CanvasTexture(out); pocketTex.colorSpace = THREE.SRGBColorSpace; pocketTex.minFilter = THREE.LinearFilter;
+const pocketMat = new THREE.MeshBasicMaterial({ map: pocketTex, transparent: true, opacity: 0, depthWrite: false, toneMapped: false, side: THREE.DoubleSide });
+const pocket = new THREE.Mesh(new THREE.PlaneGeometry(SPAN, SPAN), pocketMat); pocket.position.z = ZC - 0.25; pocket.renderOrder = 2; cad.add(pocket);
+
+/* ---------- particules : vapeur froide (aspiration) et chaude (refoulement) ---------- */
+const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
+const rnd = (() => { let s = 7; return () => ((s = (s * 16807) % 2147483647) / 2147483647); })();
+function inletCurve(k) {
+  const span = (k % 2 ? 1 : -1) * (40 + rnd() * 150), z = 31 + rnd() * 26, r = 57;
+  const pts = [V3(112, 112, 41 + (rnd() - 0.5) * 6), V3(90, 90, 41 + (rnd() - 0.5) * 7), V3(72, 72, 41 + (rnd() - 0.5) * 8), V3(52, 52, 41 + (rnd() - 0.5) * 6), V3(43, 43, (41 + z) / 2)];
+  for (let s = 1; s <= 6; s++) { const a = (45 + span * s / 6) * DEG; pts.push(V3(r * Math.cos(a), r * Math.sin(a), z)); }
+  const a = (45 + span) * DEG; pts.push(V3(47 * Math.cos(a + Math.sign(span) * 0.2), 47 * Math.sin(a + Math.sign(span) * 0.2), z));
+  return new THREE.CatmullRomCurve3(pts);
+}
+function outletCurve(k) {
+  const sx = (rnd() - 0.5) * 16, j = () => (rnd() - 0.5) * 6;
+  const pts = [V3(5.5 + j() * 0.6, 0.5 + j() * 0.6, 47), V3(5.5 + j() * 0.5, 0.5, 64), V3(5.5 + sx * 0.4, -1, 76),
+    V3(5.5 + sx, -9 + j(), 80), V3(12 + sx + j(), 6 + j(), 90), V3(24 + j(), 22 + j(), 96 + j() * 0.6), V3(44, 28 + j() * 0.5, 99 + j() * 0.5),
+    V3(62, 29 + j() * 0.3, 99 + j() * 0.3), V3(84, 29 + j() * 0.4, 99 + j() * 0.4), V3(112, 29 + j() * 0.6, 99 + j() * 0.6), V3(146, 29 + j(), 99 + j())];
+  return new THREE.CatmullRomCurve3(pts);
+}
+function flow(n, curves, c1, c2, size, speed) {
+  const geo = new THREE.SphereGeometry(size, 10, 8);
+  const mat = new THREE.MeshBasicMaterial({ color: '#fff', transparent: true, opacity: 0.95, depthWrite: false, toneMapped: false });
+  const m = new THREE.InstancedMesh(geo, mat, n); m.frustumCulled = false; m.renderOrder = 3; cad.add(m);
+  const A = new THREE.Color(c1), B = new THREE.Color(c2), cc = new THREE.Color();
+  const P = []; for (let i = 0; i < n; i++) { P.push({ c: curves[i % curves.length], u: rnd(), v: speed * (0.75 + rnd() * 0.5) }); cc.copy(A).lerp(B, rnd()); m.setColorAt(i, cc); }
+  m.instanceColor.needsUpdate = true;
+  return { m, mat, P, on: 0, umax: 1 };
+}
+const FIN = flow(170, Array.from({ length: 14 }, (_, k) => inletCurve(k)), '#9fe2ff', '#3f7dff', 1.05, 0.11);
+const FOUT = flow(150, Array.from({ length: 12 }, (_, k) => outletCurve(k)), '#ffb340', '#ff5a24', 1.05, 0.16);
+// tuyaux (représentés en transparence) : arrivée depuis l'évaporateur, départ vers le condenseur
+function hose(pts, col) {
+  const mat = new THREE.MeshStandardMaterial({ color: col, metalness: 0.1, roughness: 0.5, transparent: true, opacity: 0, depthWrite: false });
+  const m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 40, 7, 20, false), mat); m.renderOrder = 1; cad.add(m); return { m, mat, on: 0 };
+}
+const HIN = hose([V3(160, 160, 41), V3(120, 120, 41), V3(74, 74, 41)], '#3f7dff');
+const HOUT = hose([V3(74, 29, 99), V3(110, 29, 99), V3(160, 29, 99)], '#ff5a24');
+const M4 = new THREE.Matrix4(), PV = new THREE.Vector3();
+const U_REED = 0.27; // jusqu'au clapet sur la courbe de refoulement
+function stepFlow(F, dt, gate) {
+  F.m.visible = F.on > 0.01; F.mat.opacity = 0.95 * F.on; if (!F.m.visible) return;
+  F.P.forEach((p, i) => {
+    if (gate !== undefined && p.u < U_REED && gate < 0.25) { p.u = Math.min(p.u, 0.02); }
+    else { p.u += p.v * dt * (gate !== undefined && p.u < U_REED ? 0.6 + gate : 1); }
+    if (p.u >= F.umax) p.u -= F.umax;
+    const u = p.u, fade = Math.min(1, u / 0.06, (F.umax - u) / 0.08);
+    const sc = gate !== undefined && u < 0.03 && gate < 0.25 ? 0 : fade;
+    p.c.getPointAt(u, PV); M4.makeScale(sc, sc, sc).setPosition(PV); F.m.setMatrixAt(i, M4);
+  });
+  F.m.instanceMatrix.needsUpdate = true;
+}
+
+/* ---------- étiquettes ---------- */
+const TAGS = [
+  { fr: 'Entrée · aspiration', en: 'Inlet · suction', c: '#57a8ff', p: [104, 104, 41], on: (i) => i <= 1 },
+  { fr: 'Sortie · refoulement', en: 'Outlet · discharge', c: '#ff6a2e', p: [124, 29, 99], on: (i) => i === 0 },
+  { fr: "Chambre d'aspiration", en: 'Suction chamber', c: '#57a8ff', p: [-6, 57, 36], on: (i) => i === 1 },
+  { fr: 'Volute fixe', en: 'Fixed scroll', c: '#8fa3ba', p: [0, 0, ZC], dyn: 'fx', on: (i) => i === 2 },
+  { fr: 'Volute mobile', en: 'Orbiting scroll', c: '#25b0a0', p: [0, 0, ZC], dyn: 'mob', on: (i) => i === 2 },
+  { fr: 'Poche suivie', en: 'Tracked pocket', c: '#ffffff', p: [0, 0, ZC], dyn: 'pk', on: (i) => i === 2 || i === 3 },
+  { fr: 'Trou de refoulement', en: 'Discharge hole', c: '#ff6a2e', p: [5.5, -6, 61], on: (i) => i === 4 },
+  { fr: 'Clapet souple', en: 'Reed valve', c: '#8fa3ba', p: [5.5, 22, 75.5], on: (i) => i === 4 },
+  { fr: 'Clapet rigide (butée)', en: 'Valve retainer (stop)', c: '#8fa3ba', p: [5.5, 30, 82], on: (i) => i === 4 },
+  { fr: 'Chambre de refoulement', en: 'Discharge chamber', c: '#ff6a2e', p: [36, 38, 106], on: (i) => i === 4 },
+  { fr: 'Vers le condenseur', en: 'To the condenser', c: '#ff6a2e', p: [118, 29, 99], on: (i) => i === 5 },
+];
+const tagBox = $('#gp-tags');
+TAGS.forEach((tg) => { tg.el = document.createElement('span'); tg.el.style.opacity = 0; tagBox.appendChild(tg.el); tg.v = new THREE.Vector3(...tg.p); });
+const labelTags = () => TAGS.forEach((tg) => (tg.el.innerHTML = `<i style="background:${tg.c}"></i>${T(tg.fr, tg.en)}`));
+labelTags();
+// points d'accroche sur les parois de la coupe (repère CAO)
+const fxPt = (() => { const r = GP.F[0]; let b = 0, bd = 1e9; for (let k = 0; k < r.length; k += 2) { const d = Math.abs(Math.hypot(r[k], r[k + 1]) - 44) + Math.abs(Math.atan2(r[k + 1], r[k]) - 1.4) * 8; if (d < bd) { bd = d; b = k; } } return [r[b], r[b + 1]]; })();
+const mobPt = (() => { const r = GP.M[0]; let b = 0, bd = 1e9; for (let k = 0; k < r.length; k += 2) { const d = Math.abs(Math.hypot(r[k] - POSE, r[k + 1]) - 30) + Math.abs(Math.atan2(r[k + 1], r[k] - POSE) + 0.9) * 8; if (d < bd) { bd = d; b = k; } } return [r[b] - POSE, r[b + 1]]; })();
+
+/* ---------- caméra : une clé par étape (repère CAO : cible, direction, distance) ---------- */
+const KEYS = [
+  { tg: [40, 34, 56], dir: [0.85, 0.95, 0.75], dist: 500 },
+  { tg: [34, 34, 42], dir: [0.95, 0.8, 0.42], dist: 300 },
+  { tg: [0, 0, ZC], dir: [0.16, 0.24, 1], dist: 340 },
+  { tg: [0, 0, ZC], dir: [0.1, 0.16, 1], dist: 280 },
+  { tg: [5.5, 10, 78], dir: [1, 0.9, 0.25], dist: 130 },
+  { tg: [78, 22, 84], dir: [0.8, 0.6, 0.9], dist: 440 },
+];
+const aim = new THREE.Vector3(), want = new THREE.Vector3(), tv = new THREE.Vector3();
+function camGoal(i) {
+  const k = KEYS[i], asp = box.clientWidth / Math.max(1, box.clientHeight);
+  aim.set(...k.tg).applyMatrix4(cad.matrixWorld);
+  tv.set(...k.dir).normalize().transformDirection(cad.matrixWorld);
+  want.copy(tv).multiplyScalar(k.dist * (asp < 1 ? clamp(2.3 / asp, 1, 3) : clamp(1.75 / asp, 1, 2.3))).add(aim);
+}
+function steer(dt, instant) {
+  if (userCam && !instant) return;
+  const a = instant || reduce ? 1 : 1 - Math.exp(-dt * 1.6);
+  if (controls.target.distanceTo(aim) < 0.05 && camera.position.distanceTo(want) < 0.05) return;
+  controls.target.lerp(aim, a); camera.position.lerp(want, a); needs = true;
+}
+function lights() {
+  const right = tv.setFromMatrixColumn(camera.matrixWorld, 0).clone();
+  const d = camera.position.distanceTo(controls.target);
+  key.position.copy(camera.position).addScaledVector(right, -d * 0.5).add(new THREE.Vector3(0, d * 0.8, 0)); key.target.position.copy(controls.target);
+  const back = controls.target.clone().sub(camera.position).normalize();
+  rim.position.copy(controls.target).addScaledVector(back, d * 0.9).addScaledVector(right, d * 0.6).add(new THREE.Vector3(0, d * 0.5, 0)); rim.target.position.copy(controls.target);
+  key.target.updateMatrixWorld(); rim.target.updateMatrixWorld();
+}
+
+function build() {
+  const M = CS.model; if (!M || !M.length) return;
+  for (const it of M) {
+    const mat = new THREE.MeshStandardMaterial({ color: it.color, metalness: it.metalness, roughness: it.roughness });
+    capMat(mat, '#' + new THREE.Color(it.color).getHexString());
+    const m = new THREE.Mesh(it.geo, mat); m.matrixAutoUpdate = false; m.matrix.copy(it.matrix); g.add(m);
+    const grp = GR.find(([, re]) => re.test(it.base))[0];
+    const p = { m, mat, m0: it.matrix.clone(), grp, op: 1, rot: ROT.test(it.base), orb: grp === 'OR', reed: /Clapet-souple/.test(it.base) };
+    parts.push(p); if (p.reed) reed = p;
+  }
+  const all = new THREE.Box3(); parts.forEach((p) => { if (!p.m.geometry.boundingBox) p.m.geometry.computeBoundingBox(); all.union(p.m.geometry.boundingBox.clone().applyMatrix4(p.m0)); });
+  const c = all.getCenter(new THREE.Vector3()); g.position.copy(c).negate();
+  g.updateMatrixWorld(true);
+  camGoal(0); steer(0, true);
+  apply(0); needs = true;
+}
+
+/* ---------- état à l'instant t ---------- */
+const MA = new THREE.Matrix4(), MB = new THREE.Matrix4(), MC = new THREE.Matrix4();
+let reedLift = 0, lastTh = null;
+function reedAt(th) { // ouverture du clapet : après l'ouverture des poches sur le centre (≈ 38° modulo 360)
+  const a = ((th - (TH1 - 360)) % 360 + 360) % 360;
+  return sm(0, 25, a) * (1 - sm(190, 240, a));
+}
+function setOpacity(p, op) {
+  if (Math.abs(p.op - op) < 1e-3) return;
+  p.op = op; const tr = op < 0.99;
+  if (p.mat.transparent !== tr) { p.mat.transparent = tr; p.mat.depthWrite = !tr; p.mat.needsUpdate = true; }
+  p.mat.opacity = op; p.m.visible = op > 0.02;
+}
+function apply(dt) {
+  const i = chapAt(t), u = t - S[i], th = thetaAt(t);
+  // coupe : axiale (étapes 3-4), longitudinale (étape 5), aucune sinon
+  if (i === 2) setClip(0, 0, -1, 150 - (150 - ZC) * sm(0.2, 2.2, u));
+  else if (i === 3) setClip(0, 0, -1, ZC);
+  else if (i === 4) { if (u < 1) setClip(0, 0, -1, ZC + (150 - ZC) * sm(0, 1, u)); else setClip(-1, 0, 0, 120 - (120 - 5.5) * sm(1, 2.8, u)); }
+  else if (i === 5) setClip(-1, 0, 0, 5.5 + 115 * sm(0, 1.4, u));
+  else setClip(0, 0, -1, 1e5);
+  // opacités (fondu vers la valeur de l'étape ; plein tant qu'une coupe est active)
+  const k = dt ? 1 - Math.exp(-dt * 3) : 1;
+  for (const p of parts) {
+    let target = OP[p.grp][i];
+    if (i === 5 && u < 1.4) target = 1;
+    setOpacity(p, dt ? p.op + (target - p.op) * k : target);
+  }
+  // mouvements : arbre (rotation autour de Z CAO), volute mobile (orbite), clapet (levée)
+  const [dx, dy] = orbit(th);
+  const rotA = (th - 182.2) * DEG;
+  reedLift = i >= 4 ? reedAt(th) : i === 0 ? 0.6 : 0;
+  for (const p of parts) {
+    if (p.rot) { MA.makeRotationZ(rotA); MB.multiplyMatrices(RM, MA).multiply(RMi); p.m.matrix.multiplyMatrices(MB, p.m0); }
+    else if (p.orb) { MA.makeTranslation(dx, dy, 0); MB.multiplyMatrices(RM, MA).multiply(RMi); p.m.matrix.multiplyMatrices(MB, p.m0); }
+    else if (p.reed) {
+      MA.makeTranslation(0, 33, 74.9).multiply(MC.makeRotationX(-0.17 * reedLift)).multiply(MB.makeTranslation(0, -33, -74.9));
+      MB.multiplyMatrices(RM, MA).multiply(RMi); p.m.matrix.multiplyMatrices(MB, p.m0);
+    }
+  }
+  // clapets mis en valeur pendant le refoulement
+  const hv = i === 4 ? sm(1.2, 2.2, u) : 0;
+  for (const p of parts) if (p.grp === 'V') p.mat.emissive.setRGB(0.95 * hv, 0.62 * hv, 0.18 * hv);
+  // poches
+  const pk = i === 2 ? sm(0.8, 2.2, u) : i === 3 ? 1 : i === 4 ? 1 - sm(0, 0.8, u) : 0;
+  pocketMat.opacity = pk; pocket.visible = pk > 0.01;
+  if (pocket.visible && th !== lastTh) { drawPockets(th); lastTh = th; }
+  if (!pocket.visible) pocketInfo = { vol: null, p: 0 };
+  // flux
+  const on = (a, b) => (dt ? a + (b - a) * k : b);
+  FIN.on = on(FIN.on, i <= 1 ? 1 : 0); FOUT.on = on(FOUT.on, i === 0 || i >= 4 ? (i === 4 && u < 1.6 ? 0 : 1) : 0);
+  HIN.on = on(HIN.on, i <= 1 ? 1 : 0); HOUT.on = on(HOUT.on, i === 0 || i === 5 ? 1 : 0);
+  for (const h of [HIN, HOUT]) { h.mat.opacity = 0.22 * h.on; h.m.visible = h.on > 0.01; }
+  FOUT.umax = i === 4 ? 0.6 : 1;
+  stepFlow(FIN, dt * (i === 1 ? 1 : 0.8)); stepFlow(FOUT, dt, i >= 4 ? reedLift : 1);
+}
+
+/* ---------- textes et lectures ---------- */
+function setText(i) {
+  const c = CH[i];
+  hudN.textContent = i + 1; hudT.innerHTML = T(c.fr, c.en); hudS.innerHTML = T(c.sfr, c.sen);
+  chapLi.forEach((li, k) => { li.classList.toggle('on', k === i); const b = li.querySelector('button'); if (k === i) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
+}
+function readouts() {
+  const i = chapAt(t), th = thetaAt(t);
+  R.a.textContent = `${nf(((Math.round(th) % 360) + 360) % 360)}°`;
+  const hp = i >= 4 || (i === 3 && pocketInfo.p > 0.6);
+  R.s.textContent = i <= 2 ? T('vapeur basse pression', 'low-pressure vapour') : hp ? T('vapeur haute pression', 'high-pressure vapour') : T('vapeur en compression', 'vapour being compressed');
+  rowEl.s.classList.add('on'); rowEl.s.classList.toggle('hot', hp);
+  const pv = pocketInfo.vol;
+  R.v.textContent = pv ? `${nf(pv, 1)} cm³` : '–';
+  rowEl.v.classList.toggle('on', !!pv); rowEl.p.classList.toggle('on', i >= 2);
+  const p = i <= 1 ? 0 : i >= 4 ? 1 : pv ? pocketInfo.p : (i === 2 ? 0 : 1);
+  R.p.style.width = `${(8 + p * 92).toFixed(1)}%`;
+  setChart(i === 3 || (i === 2 && t - S[2] > 2.6));
+  if (chartOn) {
+    const c = chartBox.querySelector('#gp-cur'), dot = chartBox.querySelector('#gp-dot');
+    let a = ((th - TH0) % 360 + 360) % 360 + TH0;
+    const L = 30, pw = 198, Tp = 6, ph = 94;
+    const x = L + clamp((a - TH0) / (TH1 - TH0), 0, 1) * pw;
+    c.setAttribute('x1', x); c.setAttribute('x2', x);
+    dot.setAttribute('cx', x); dot.setAttribute('cy', pv ? Tp + ph - pv / 45 * ph : Tp + ph); dot.style.opacity = pv ? 1 : 0;
+  }
+  chapBar.forEach((b, k) => (b.style.width = `${clamp((t - S[k]) / CH[k].d, 0, 1) * 100}%`));
+}
+function label() {
+  btn.textContent = playing ? T('Pause', 'Pause') : t >= TOTAL - 0.05 ? T('Rejouer', 'Replay') : T('Lecture', 'Play');
+  btn.setAttribute('aria-pressed', String(playing));
+  chapLi.forEach((li, k) => (chapT[k].textContent = T(CH[k].fr, CH[k].en)));
+}
+function sync() {
+  const i = chapAt(t);
+  if (i !== shownCh) { shownCh = i; setText(i); camGoal(i); userCam = false; }
+  readouts();
+}
+function seek(nt, keep) {
+  t = clamp(nt, 0, TOTAL);
+  if (!keep) playing = false;
+  shownCh = -1; apply(0); sync(); label(); needs = true;
+}
+chap.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  const i = +b.dataset.i;
+  seek(reduce ? S[i] + CH[i].d - 0.05 : S[i], !reduce && playing);
+  if (!reduce && !playing) { playing = true; label(); }
+});
+btn.addEventListener('click', () => {
+  if (playing) { playing = false; label(); return; }
+  if (t >= TOTAL - 0.05) seek(0, true);
+  if (reduce) { const i = chapAt(t); seek(i < CH.length - 1 && t > 0 ? S[i + 1] + CH[i + 1].d - 0.05 : CH[0].d - 0.05); return; }
+  playing = true; label();
+});
+document.addEventListener('cs:lang', () => { labelTags(); shownCh = -1; if (chartOn) { chartOn = false; setChart(true); } sync(); label(); needs = true; });
+controls.addEventListener('change', () => (needs = true));
+controls.addEventListener('start', () => { userCam = true; });
+
+function resize() {
+  const w = box.clientWidth, h = box.clientHeight; if (!w || !h) return;
+  renderer.setPixelRatio(CS.pr(w < 700 ? 1.5 : 2, w, h));
+  renderer.setSize(w, h, false); camera.aspect = w / h;
+  const asp = w / h, wide = asp > 1.2; camera.setViewOffset(w, h, asp > 1.5 ? -w * 0.1 : wide ? w * 0.05 : 0, wide ? -h * 0.02 : -h * 0.1, w, h); camera.updateProjectionMatrix();
+  camGoal(chapAt(t)); if (!userCam) steer(0, true); needs = true;
+}
+new ResizeObserver(resize).observe(box);
+document.addEventListener('cs:quality', resize);
+
+const pr = new THREE.Vector3();
+function placeTags() {
+  const i = chapAt(t);
+  for (const tg of TAGS) {
+    let on = parts.length && tg.on(i);
+    if (on && tg.dyn === 'pk') { if (pocketInfo.vol) tg.v.set(pocketInfo.x, pocketInfo.y, ZC); else on = false; }
+    if (on && tg.dyn === 'fx') tg.v.set(fxPt[0], fxPt[1], ZC);
+    if (on && tg.dyn === 'mob') { const [dx, dy] = orbit(thetaAt(t)); tg.v.set(mobPt[0] + dx, mobPt[1] + dy, ZC); }
+    if (on && i === 2 && t - S[2] < 2) on = false;
+    const op = on ? 1 : 0;
+    if (tg.el.style.opacity !== String(op)) tg.el.style.opacity = op;
+    if (!on) continue;
+    pr.copy(tg.v).applyMatrix4(cad.matrixWorld).project(camera);
+    tg.el.style.transform = `translate(${(pr.x * 0.5 + 0.5) * box.clientWidth}px, ${(-pr.y * 0.5 + 0.5) * box.clientHeight}px) translate(-50%, -50%)`;
+  }
+}
+
+function frame(now) {
+  if (visible && parts.length) {
+    const dt = last ? Math.min(0.05, (now - last) / 1000) : 0; last = now;
+    if (playing) {
+      t += dt;
+      if (t >= TOTAL) { t = TOTAL; playing = false; label(); }
+      apply(dt); sync(); needs = true;
+    }
+    steer(dt);
+    if (controls.update()) needs = true;
+    if (needs) { lights(); renderer.render(scene, camera); placeTags(); needs = false; }
+  } else last = 0;
+  requestAnimationFrame(frame);
+}
+new IntersectionObserver((es) => {
+  visible = es[0].isIntersecting; needs = true;
+  if (visible && !started && parts.length) { started = true; if (!reduce) { playing = true; label(); } }
+}, { rootMargin: '0px', threshold: 0.45 }).observe(box);
+CS.gp = { KEYS, seek: (x) => seek(x), get t() { return t; }, step: (dt) => { t += dt; apply(dt); sync(); needs = true; } }; // pour les tests
+function ready() { build(); CS.warm(renderer, scene, camera); if (visible && !started) { started = true; if (!reduce) playing = true; } if (reduce) seek(CH[0].d - 0.05); sync(); label(); }
 if (CS.model) ready(); else document.addEventListener('cs:model', ready, { once: true });
 sync(); label();
 requestAnimationFrame(frame);
