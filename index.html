@@ -3194,7 +3194,9 @@ const press = new THREE.Group(); press.position.set(33, 64, 5);
   for (const dz of [-0.7, 0.7]) { const pin = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 1.2, 6), BRASS); pin.rotation.z = Math.PI / 2; pin.position.set(5.5, 7.6, dz); press.add(pin); }
 }
 rig.add(press);
-const COMP = { z: 23, y: 34, len: 34, xs: 37.5, xd: 23.5, top: 47.6 }; // axe de l'arbre (z, y), orifices d'aspiration (xs) et de refoulement (xd), dessus du corps
+const COMP = { z: 23, y: 34, len: 34, xs: 37.5, xd: 23.5, top: 47.6 }; // axe de l'arbre (z, y), dessus du corps
+// orifices réels de la maquette CAO (repère CAO -> scène, échelle 34 / 223,6) : aspiration (59, 59, 41), axe (1, 1, 0) ; refoulement (68, 29, 99), axe +X
+const PS = { x: 26.75, y: 42.97, z: 14.03 }, PD = { x: 17.93, y: 44.34, z: 18.59 };
 
 /* ---------- compartiment moteur ----------
    4 cylindres en ligne transversal (~1,6 L), cylindres verticaux : admission à l'avant (+z), échappement à l'arrière (−z) côté pare-feu,
@@ -3657,15 +3659,15 @@ const C = { vapLo: new THREE.Color('#3f7dff'), vapHi: new THREE.Color('#ff3d14')
 const SZ = { vap: 1.5, liq: 2.5, mix: 2.0 };
 // segments : points, étape, tube visible ?, pression, [couleur début, fin], [taille début, fin], k = échelle des billes, tr = rayon du tube
 const SEG = [
-  { k: 'comp', step: 0, tube: false, pts: [V(COMP.xs, COMP.top, COMP.z), V(COMP.xs, COMP.y, COMP.z), V(COMP.xd, COMP.y, COMP.z), V(COMP.xd, COMP.top, COMP.z)], c: [C.vapLo, C.vapHi], s: [SZ.vap, SZ.vap] },
-  { k: 'hp1', step: 0, tube: true, hp: true, pts: [V(COMP.xd, COMP.top, COMP.z), V(COMP.xd, 64, COMP.z), V(COMP.xd, 64, 5), V(52, 64, 5), V(52, 64, 102), V(47, 64, CZC), V(47, 42, CZC), V(39, 42, CZC)], c: [C.vapHi, C.vapHi], s: [SZ.vap, SZ.vap] },
+  { k: 'comp', step: 0, tube: false, pts: [V(PS.x, PS.y, PS.z), V(PS.x, 38, 19), V(21, 36, 22), V(PD.x, 38, PD.z), V(PD.x, PD.y, PD.z)], c: [C.vapLo, C.vapHi], s: [SZ.vap, SZ.vap] },
+  { k: 'hp1', step: 0, tube: true, hp: true, pts: [V(PD.x, PD.y, PD.z), V(PD.x, 64, PD.z), V(PD.x, 64, 5), V(52, 64, 5), V(52, 64, 102), V(47, 64, CZC), V(47, 42, CZC), V(39, 42, CZC)], c: [C.vapHi, C.vapHi], s: [SZ.vap, SZ.vap] },
   { k: 'cond', step: 1, tube: true, hp: true, pts: serp(39, -39, [42, 31, 20, 9], CZC).concat([V(49, 9, CZC)]), c: [C.vapHi, C.liqHi], s: [SZ.vap, SZ.liq], r: 3, bk: 0.8, tr: 1.05 },
   { k: 'drier', step: 2, tube: true, hp: true, pts: [V(49, 9, CZC), V(52, 9, CZC), V(52, 34, CZC)], c: [C.liqHi, C.liqHi], s: [SZ.liq, SZ.liq], hide: [0.2, 1] },
   { k: 'hp2', step: 2, tube: true, hp: true, pts: [V(52, 34, CZC), V(52, 40, CZC), V(55, 40, CZC - 10), V(55, 40, -26), V(40, 40, -26)], c: [C.liqHi, C.liqHi], s: [SZ.liq, SZ.liq] },
   { k: 'valve', step: 3, tube: false, pts: [V(40, 40, -26), V(46, 40, -26)], c: [C.liqHi, C.mixLo], s: [SZ.liq, SZ.mix] },
   { k: 'lp1', step: 3, tube: true, pts: [V(46, 40, -26), V(52, 40, -26), V(52, 40, -55)], c: [C.mixLo, C.mixLo], s: [SZ.mix, SZ.mix] },
   { k: 'evap', step: 4, tube: true, pts: serp(52, 8, [40, 31, 22, 13], -55).concat([V(58, 13, -55)]), c: [C.mixLo, C.vapLo], s: [SZ.mix, SZ.vap], r: 3, bk: 0.8, tr: 1.05 },
-  { k: 'ret', step: 4, tube: true, pts: [V(58, 13, -55), V(58, 28, -55), V(55, 28, -40), V(55, 28, 0), V(55, 56, 0), V(COMP.xs, 56, 0), V(COMP.xs, 56, COMP.z), V(COMP.xs, COMP.top, COMP.z)], c: [C.vapLo, C.vapLo], s: [SZ.vap, SZ.vap] },
+  { k: 'ret', step: 4, tube: true, pts: [V(58, 13, -55), V(58, 28, -55), V(55, 28, -40), V(55, 28, 0), V(55, 56, 0), V(PS.x, 56, 0), V(PS.x, 47.2, 9.8), V(PS.x, PS.y, PS.z)], c: [C.vapLo, C.vapLo], s: [SZ.vap, SZ.vap] },
 ];
 const loop = new THREE.CurvePath();
 let total = 0;
