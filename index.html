@@ -5448,7 +5448,7 @@ function capMat(m, hex) {
   m.onBeforeCompile = (sh) => {
     sh.uniforms.capCol = { value: cap };
     sh.fragmentShader = 'uniform vec3 capCol;\n' + sh.fragmentShader.replace('#include <dithering_fragment>',
-      '#include <dithering_fragment>\n  if (!gl_FrontFacing) { float h = step(0.62, fract((gl_FragCoord.x + gl_FragCoord.y) / 9.0)); gl_FragColor = vec4(capCol * (1.0 - 0.28 * h), gl_FragColor.a); }');
+      '#include <dithering_fragment>\n  if (!gl_FrontFacing) { float h = step(0.62, fract((gl_FragCoord.x + gl_FragCoord.y) / 9.0)); gl_FragColor = vec4(capCol * (1.0 - 0.1 * h), gl_FragColor.a); }');
   };
   m.customProgramCacheKey = () => 'gpcap';
 }
@@ -5470,12 +5470,15 @@ const OP = {
 };
 const parts = []; let reed = null;
 
-/* ---------- poches : coupe réelle rastérisée et coloriée à chaque image ---------- */
-const N = 384, SPAN = 114, SC = N / SPAN; // pixels par mm
+/* ---------- poches : coupe réelle rastérisée (classement des zones) puis rendu net (bords vectoriels) ---------- */
+const N = 384, SPAN = 114, SC = N / SPAN; // grille de calcul : pixels par mm
+const HI = 1536, SH = HI / SPAN;          // image affichée, bords tracés en vectoriel
 const raw = document.createElement('canvas'); raw.width = raw.height = N;
 const rc = raw.getContext('2d', { willReadFrequently: true });
-const out = document.createElement('canvas'); out.width = out.height = N;
-const oc = out.getContext('2d'); const img = oc.createImageData(N, N);
+const low = document.createElement('canvas'); low.width = low.height = N;
+const lc = low.getContext('2d'); const img = lc.createImageData(N, N);
+const out = document.createElement('canvas'); out.width = out.height = HI;
+const oc = out.getContext('2d');
 const lab = new Int32Array(N * N), par = new Int32Array(N * N / 2 + 8), area = new Int32Array(N * N / 2 + 8), ring = new Uint8Array(N * N / 2 + 8);
 const toPath = (rings, dx, dy) => { const p = new Path2D(); for (const r of rings) { p.moveTo(r[0] + dx, r[1] + dy); for (let k = 2; k < r.length; k += 2) p.lineTo(r[k] + dx, r[k + 1] + dy); p.closePath(); } return p; };
 const pathF = toPath(GP.F, 0, 0);
@@ -5489,6 +5492,7 @@ function pcol(p) { // 0 = basse pression, 1 = haute pression
   const u = (p - 0.5) / 0.5; return MID.map((c, i) => c + (HOT[i] - c) * u);
 }
 let pocketInfo = { vol: null, p: 0 };
+let regP = new Float32Array(N * N / 2 + 8), tlab = 0; // pression relative de chaque zone, zone suivie
 function orbit(th) { return [POSE + GP.C[0] + GP.E * Math.cos(th * DEG), GP.C[1] + GP.E * Math.sin(th * DEG)]; }
 function tracked(th) { // poche suivie : [aire, x, y] si elle existe à cet angle
   let a = ((th - TH0) % 360 + 360) % 360 + TH0; if (a > TH1) return null;
@@ -5522,6 +5526,7 @@ function drawPockets(th) {
   const hole = lab[holePx[1] * N + holePx[0]];
   const tk = tracked(th); let tl = 0;
   if (tk) { const [qx, qy] = px(tk[2], tk[3]); tl = lab[qy * N + qx]; if (tl && (ring[tl] || tl === hole)) tl = 0; }
+  tlab = tl;
   const o = img.data, mm2 = 1 / (SC * SC);
   const col = new Map();
   for (let i = 0; i < N * N; i++) {
@@ -5530,21 +5535,80 @@ function drawPockets(th) {
     let c = col.get(l);
     if (!c) {
       let p, a;
-      if (ring[l]) { p = 0; a = 0.42; }
-      else if (l === hole) { p = 1; a = 0.86; }
-      else { p = clamp((A0 / (area[l] * mm2) - 1) / (A0 / AD - 1), 0, 1); a = l === tl ? 0.95 : 0.7; }
-      c = [...pcol(p), a * 255]; col.set(l, c);
+      if (ring[l]) { p = 0; a = 0.3; }
+      else if (l === hole) { p = 1; a = 0.62; }
+      else { p = clamp((A0 / (area[l] * mm2) - 1) / (A0 / AD - 1), 0, 1); a = l === tl ? 0.72 : 0.5; }
+      regP[l] = p; c = [...pcol(p), a * 255]; col.set(l, c);
     }
     o[j] = c[0]; o[j + 1] = c[1]; o[j + 2] = c[2]; o[j + 3] = c[3];
-    // contour clair de la poche suivie
-    if (l === tl) { const x = i % N; if ((x && lab[i - 1] !== l) || lab[i + 1] !== l || lab[i - N] !== l || lab[i + N] !== l) { o[j] = o[j + 1] = o[j + 2] = 255; o[j + 3] = 255; } }
   }
-  oc.putImageData(img, 0, 0); pocketTex.needsUpdate = true;
+  // les couleurs débordent un peu sous les parois (2 passes) : l'agrandissement lissé ne fait pas de liseré sombre
+  for (let pass = 0; pass < 2; pass++) {
+    for (let i = N; i < N * N - N; i++) {
+      if (o[i * 4 + 3]) continue;
+      const nb = o[(i - 1) * 4 + 3] ? i - 1 : o[(i + 1) * 4 + 3] ? i + 1 : o[(i - N) * 4 + 3] ? i - N : o[(i + N) * 4 + 3] ? i + N : -1;
+      if (nb < 0) continue;
+      const a = i * 4, b = nb * 4; o[a] = o[b]; o[a + 1] = o[b + 1]; o[a + 2] = o[b + 2]; o[a + 3] = o[b + 3] - 1;
+    }
+  }
+  lc.putImageData(img, 0, 0);
+  // image affichée : agrandissement lissé, puis parois et bord découpés en vectoriel (net à toute distance)
+  oc.setTransform(1, 0, 0, 1, 0, 0); oc.globalCompositeOperation = 'source-over'; oc.clearRect(0, 0, HI, HI);
+  oc.imageSmoothingEnabled = true; oc.imageSmoothingQuality = 'high'; oc.drawImage(low, 0, 0, HI, HI);
+  oc.globalCompositeOperation = 'destination-out';
+  oc.setTransform(SH, 0, 0, -SH, HI / 2, HI / 2);
+  oc.lineWidth = 0.3; oc.lineJoin = 'round';
+  oc.fill(pathF, 'evenodd'); oc.stroke(pathF); oc.fill(pm, 'evenodd'); oc.stroke(pm);
+  const rim = new Path2D(); rim.rect(-60, -60, 120, 120); rim.arc(0, 0, 56, 0, Math.PI * 2); oc.fill(rim, 'evenodd');
+  oc.globalCompositeOperation = 'source-over';
+  pocketTex.needsUpdate = true;
   pocketInfo = tk && tl ? { vol: tk[1] * H / 1000, p: clamp((A0 / tk[1] - 1) / (A0 / AD - 1), 0, 1), x: tk[2], y: tk[3] } : { vol: null, p: 0 };
 }
-const pocketTex = new THREE.CanvasTexture(out); pocketTex.colorSpace = THREE.SRGBColorSpace; pocketTex.minFilter = THREE.LinearFilter;
+const pocketTex = new THREE.CanvasTexture(out); pocketTex.colorSpace = THREE.SRGBColorSpace; pocketTex.minFilter = THREE.LinearMipmapLinearFilter; pocketTex.generateMipmaps = true; pocketTex.anisotropy = 8;
 const pocketMat = new THREE.MeshBasicMaterial({ map: pocketTex, transparent: true, opacity: 0, depthWrite: false, toneMapped: false, side: THREE.DoubleSide });
 const pocket = new THREE.Mesh(new THREE.PlaneGeometry(SPAN, SPAN), pocketMat); pocket.position.z = ZC - 0.25; pocket.renderOrder = 2; cad.add(pocket);
+
+/* ---------- billes de gaz dans la coupe : elles tournent avec les poches, sont poussées par les parois,
+   prennent la couleur de la pression de leur poche et ressortent par le trou central ---------- */
+const NB = 900, PITCH = 18; // pas radial approximatif des spirales (mm par tour)
+const bGeo = new THREE.SphereGeometry(0.62, 12, 8);
+const bMat = new THREE.MeshBasicMaterial({ color: '#fff', transparent: true, opacity: 0, toneMapped: false, depthWrite: false });
+const balls = new THREE.InstancedMesh(bGeo, bMat, NB); balls.frustumCulled = false; balls.renderOrder = 4; cad.add(balls);
+const B = []; const bc = new THREE.Color();
+const brnd = (() => { let s = 11; return () => ((s = (s * 16807) % 2147483647) / 2147483647); })();
+function spawn(b, outer) { b.r = outer ? 52 + brnd() * 3.5 : Math.sqrt(36 + brnd() * (55 * 55 - 36)); b.a = brnd() * Math.PI * 2; b.s = 0; b.c = [...COLD]; b.out = 0; }
+for (let k = 0; k < NB; k++) { const b = {}; spawn(b, false); B.push(b); balls.setColorAt(k, bc.setRGB(0.3, 0.6, 1)); }
+const labAt = (x, y) => { const i = Math.round(N / 2 + x * SC), j = Math.round(N / 2 - y * SC); return i < 0 || j < 0 || i >= N || j >= N ? 0 : lab[j * N + i]; };
+const OFF = []; for (let rr = 1; rr <= 14; rr++) for (let k = 0; k < 8 + rr * 4; k++) { const a = k / (8 + rr * 4) * Math.PI * 2; OFF.push([Math.cos(a) * rr / SC, Math.sin(a) * rr / SC]); }
+let ballTh = null;
+function stepBalls(th, show) {
+  bMat.opacity = show; balls.visible = show > 0.01; if (!balls.visible) { ballTh = th; return; }
+  const dth = ballTh === null ? 0 : clamp(th - ballTh, -40, 40); ballTh = th;
+  for (let k = 0; k < NB; k++) {
+    const b = B[k];
+    if (b.out > 0) { b.out -= 1; if (b.out <= 0) spawn(b, true); }
+    // transport : rotation avec les poches et avancée vers le centre
+    b.a += dth * DEG; b.r -= PITCH * dth / 360;
+    let x = b.r * Math.cos(b.a), y = b.r * Math.sin(b.a);
+    // petite agitation : le gaz remplit toute la poche au lieu de s'entasser contre les parois
+    if (dth) { const jx = (brnd() - 0.5) * 0.5, jy = (brnd() - 0.5) * 0.5; if (labAt(x + jx, y + jy)) { x += jx; y += jy; } }
+    if (b.r < 5.2 && b.out <= 0) b.out = 14; // sort par le trou de refoulement
+    let l = labAt(x, y);
+    if (!l) { // poussée par une paroi : on la replace dans le gaz le plus proche
+      for (const [ox, oy] of OFF) { const m = labAt(x + ox, y + oy); if (m) { const f = labAt(x + ox * 1.8, y + oy * 1.8) === m ? 1.8 : 1; x += ox * f; y += oy * f; l = m; break; } }
+      b.r = Math.hypot(x, y); b.a = Math.atan2(y, x);
+    } else { b.r = Math.hypot(x, y); b.a = Math.atan2(y, x); }
+    const p = l ? (ring[l] ? 0 : regP[l]) : 0, tc = pcol(p);
+    for (let q = 0; q < 3; q++) b.c[q] += (tc[q] - b.c[q]) * 0.18;
+    const big = l && l === tlab ? 1.3 : 1;
+    b.s += ((l ? 1 : 0) * big - b.s) * 0.3;
+    const sc = b.out > 0 ? b.s * (b.out / 14) : b.s;
+    M4b.makeScale(sc, sc, sc).setPosition(x, y, ZC + 0.7); balls.setMatrixAt(k, M4b);
+    balls.setColorAt(k, bc.setRGB(b.c[0] / 255, b.c[1] / 255, b.c[2] / 255, THREE.SRGBColorSpace));
+  }
+  balls.instanceMatrix.needsUpdate = true; balls.instanceColor.needsUpdate = true;
+}
+const M4b = new THREE.Matrix4();
 
 /* ---------- particules : vapeur froide (aspiration) et chaude (refoulement) ---------- */
 const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
@@ -5623,7 +5687,7 @@ const KEYS = [
   { tg: [40, 34, 56], dir: [0.85, 0.95, 0.75], dist: 500 },
   { tg: [34, 34, 42], dir: [0.95, 0.8, 0.42], dist: 300 },
   { tg: [0, 0, ZC], dir: [0.16, 0.24, 1], dist: 340 },
-  { tg: [0, 0, ZC], dir: [0.1, 0.16, 1], dist: 280 },
+  { tg: [0, 0, ZC], dir: [0.08, 0.14, 1], dist: 265 },
   { tg: [5.5, 10, 78], dir: [1, 0.9, 0.25], dist: 130 },
   { tg: [78, 22, 84], dir: [0.8, 0.6, 0.9], dist: 440 },
 ];
@@ -5713,6 +5777,7 @@ function apply(dt) {
   const pk = i === 2 ? sm(0.8, 2.2, u) : i === 3 ? 1 : i === 4 ? 1 - sm(0, 0.8, u) : 0;
   pocketMat.opacity = pk; pocket.visible = pk > 0.01;
   if (pocket.visible && th !== lastTh) { drawPockets(th); lastTh = th; }
+  stepBalls(th, pk);
   if (!pocket.visible) pocketInfo = { vol: null, p: 0 };
   // flux
   const on = (a, b) => (dt ? a + (b - a) * k : b);
