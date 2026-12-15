@@ -817,6 +817,89 @@ footer .team { flex-basis: 100%; color: var(--ink); }
 @media (max-width: 760px) { .lk3d { aspect-ratio: 4 / 5; } }
 @media (max-width: 600px) { .lk-2d { overflow-x: auto; } #lk-schema { min-width: 560px; } #lk-graph { max-width: 260px; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; } }
+/* ---------- 06 Embrayage électromagnétique (TP d'électronique) ---------- */
+.em { border-top: 1px solid var(--line); }
+.em .in { display: grid; gap: 32px; }
+.em-head { display: grid; gap: 16px; }
+.em-fig { margin: 0; display: grid; gap: 16px; min-width: 0; }
+.em3d { position: relative; width: 100%; aspect-ratio: 16 / 9; max-height: 76vh; border-radius: var(--r-l); overflow: hidden;
+  background: radial-gradient(70% 60% at 50% 45%, #1b232c, var(--surface) 70%); border: 1px solid var(--line); }
+.em3d canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; touch-action: pan-y; }
+.em3d canvas:active { cursor: grabbing; }
+.em-hud { position: absolute; left: 16px; top: 16px; right: 200px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 12px; align-items: center; pointer-events: none; max-width: 640px; }
+.em-hud-n { grid-row: span 2; min-width: 40px; height: 40px; padding: 0 8px; border-radius: var(--r-m); display: grid; place-items: center; font: 700 18px/1 var(--f-display); background: var(--accent); color: var(--accent-ink); font-variant-numeric: tabular-nums lining-nums; }
+.em-hud-t { font: 700 20px/1.15 var(--f-display); font-stretch: 105%; }
+.em-hud-s { font-size: 15px; line-height: 1.45; color: var(--ink-soft); transition: opacity .35s var(--ease); }
+.em-tags { position: absolute; inset: 0; pointer-events: none; }
+.em-tags span { position: absolute; left: 0; top: 0; white-space: nowrap; font: 600 12px/1 var(--f-text); color: var(--ink); padding: 6px 8px; border-radius: var(--r-s);
+  background: rgba(13, 16, 20, .85); border: 1px solid var(--line-2); transition: opacity .3s var(--ease); }
+.em-tags span i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; vertical-align: 0; }
+.em3d::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(180deg, rgba(10, 12, 15, .82) 0, rgba(10, 12, 15, 0) 22%, rgba(10, 12, 15, 0) 78%, rgba(10, 12, 15, .7) 100%); }
+.em-hud, .em-read, .em-chart, .em-tags { z-index: 2; }
+.em-read { position: absolute; left: 16px; bottom: 16px; right: 16px; max-width: 820px; margin: 0; display: grid; grid-template-columns: repeat(6, minmax(0, auto)); justify-content: start; gap: 4px 0;
+  border-radius: var(--r-m); background: rgba(13, 16, 20, .88); border: 1px solid var(--line); pointer-events: none; overflow: hidden; }
+.em-read div { display: grid; gap: 2px; padding: 8px 14px; border-left: 1px solid var(--line); opacity: .3; transition: opacity .4s var(--ease); }
+.em-read div:first-child { border-left: 0; }
+.em-read div.on { opacity: 1; }
+.em-read dt { font-size: 11px; line-height: 1.2; color: var(--ink-soft); white-space: nowrap; }
+.em-read dd { margin: 0; font: 700 15px/1.25 var(--f-display); font-variant-numeric: tabular-nums lining-nums; color: var(--ink); white-space: nowrap; }
+.em-read div.hot dd { color: var(--accent); }
+.em-chart { position: absolute; right: 16px; top: 76px; width: 260px; padding: 10px 12px 8px; border-radius: var(--r-m); background: rgba(13, 16, 20, .88); border: 1px solid var(--line);
+  pointer-events: none; opacity: 0; transform: translateY(8px); transition: opacity .45s var(--ease), transform .45s var(--ease); }
+.em-chart.on { opacity: 1; transform: none; }
+.em-chart p { margin: 0 0 4px; font: 600 12px/1.3 var(--f-text); color: var(--ink); }
+.em-chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.em-chart .ax { stroke: var(--line-2); stroke-width: 1; }
+.em-chart .gr { stroke: var(--line); stroke-width: 1; }
+.em-chart text { font: 500 10px var(--f-text); fill: var(--ink-soft); }
+.em-chart .pt { fill: var(--accent); }
+.em-chart .fit { fill: none; stroke: var(--accent); stroke-width: 1.5; }
+.em-chart .ext { fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 4 3; opacity: .8; }
+.em-chart .lg { display: flex; gap: 12px; margin-top: 4px; font-size: 11px; color: var(--ink-soft); }
+.em-chart .lg i { display: inline-block; width: 14px; height: 0; border-top: 2px solid var(--accent); vertical-align: 3px; margin-right: 4px; }
+.em-chart .lg i.d { border-top-style: dashed; }
+.em-chart .lg b { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); margin-right: 4px; }
+.em-ctrl { display: flex; align-items: center; gap: 12px; }
+.em-play { flex: none; min-width: 112px; justify-content: center; }
+.em-chap { flex: 1; min-width: 0; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.em-chap button { position: relative; width: 100%; display: grid; gap: 8px; padding: 0 0 2px; border: 0; background: transparent; color: var(--ink-soft); font: inherit; text-align: left; cursor: pointer; }
+.em-chap .bar { display: block; height: 3px; border-radius: 2px; background: var(--line-2); overflow: hidden; }
+.em-chap .bar i { display: block; height: 100%; width: 0; background: var(--accent); }
+.em-chap .t { font: 600 13px/1.25 var(--f-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.em-chap .t b { font-weight: 700; color: var(--mute); margin-right: 6px; font-variant-numeric: tabular-nums; }
+.em-chap li.on .t { color: var(--ink); }
+.em-chap li.on .t b { color: var(--accent); }
+.em-chap button:hover .t { color: var(--ink); }
+.em-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.em-more { margin-top: -8px; }
+.em-calc { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 32px; padding: 8px 0 24px; align-items: start; }
+.em-k { font: 600 12px/1.3 var(--f-text); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-soft); margin: 0 0 8px; }
+.em-tab td, .em-tab th { text-align: right; font-variant-numeric: tabular-nums lining-nums; }
+.em-tab td:first-child, .em-tab th:first-child { text-align: left; }
+.em-na { color: var(--mute); }
+.em-fn { font-size: 13px; color: var(--ink-soft); margin: 8px 0 0; }
+.em-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 20px; counter-reset: em; }
+.em-steps li { counter-increment: em; display: grid; gap: 4px; padding-left: 36px; position: relative; }
+.em-steps li::before { content: counter(em); position: absolute; left: 0; top: 0; font: 700 14px/1.4 var(--f-display); color: var(--mute); font-variant-numeric: tabular-nums; }
+.em-steps h4 { margin: 0; font: 700 16px/1.3 var(--f-display); color: var(--ink); }
+.em-steps p { margin: 0; font-size: 14px; line-height: 1.55; color: var(--ink-soft); max-width: 70ch; }
+.em-steps .em-eq { font: 600 15px/1.5 var(--f-text); color: var(--ink); font-variant-numeric: tabular-nums lining-nums; }
+@media (max-width: 1100px) { .em-read { grid-template-columns: repeat(3, minmax(0, auto)); } .em-read div:nth-child(4) { border-left: 0; } }
+@media (max-width: 1000px) { .em-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } .em-calc { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 900px) { .em-hud { right: 16px; top: 52px; } .em3d .drag-hint { top: 12px; right: auto; left: 16px; } .em3d .fig-no { top: 16px; } }
+@media (max-width: 760px) {
+  .em3d { aspect-ratio: 4 / 5; } .em-hud-t { font-size: 16px; } .em-hud-s { font-size: 13px; }
+  .em-read { left: 12px; right: 12px; bottom: 12px; grid-template-columns: repeat(3, minmax(0, 1fr)); } .em-read div { padding: 6px 10px; } .em-read div:nth-child(4) { border-left: 0; } .em-read dd { font-size: 13px; }
+  .em-chart { width: 200px; right: 12px; top: auto; bottom: 128px; }
+  .em-chap .t span { display: none; } .em-ctrl { flex-wrap: wrap; } .em-play { min-width: 96px; }
+}
+@media (max-width: 520px) { .em-chart { display: none; } .em-cards { grid-template-columns: minmax(0, 1fr); } }
+:root[data-theme="sable"] .em3d { background: radial-gradient(70% 60% at 50% 45%, #fbf8f3, #e9e2d7 75%); }
+:root[data-theme="sable"] .em3d::before { background: linear-gradient(180deg, rgba(245, 240, 232, .85) 0, rgba(245, 240, 232, 0) 22%, rgba(245, 240, 232, 0) 78%, rgba(245, 240, 232, .7) 100%); }
+:root[data-theme="sable"] .em-read, :root[data-theme="sable"] .em-chart, :root[data-theme="sable"] .em-tags span { background: var(--glass); border-color: var(--line-2); color: var(--ink); }
+.em-link { color: var(--accent); font-weight: 600; text-decoration: none; white-space: nowrap; }
+.em-link:hover { text-decoration: underline; }
 </style>
 </head>
 <body>
@@ -898,7 +981,7 @@ footer .team { flex-basis: 100%; color: var(--ink); }
   <section class="act trail" data-key="clutch">
     <div class="copy">
       <h2><span data-l="fr">Il ne tourne <span class="dim">que quand il le faut.</span></span><span data-l="en">It only turns <span class="dim">when it has to.</span></span></h2>
-      <p><span data-l="fr">La <strong>poulie</strong> est entraînée par la courroie du moteur. L'<strong>électro-aimant</strong> attire le plateau d'<strong>embrayage</strong> pour lier le compresseur à la poulie, ou le libère quand la climatisation est coupée.</span><span data-l="en">The <strong>pulley</strong> is driven by the drive belt. The <strong>electromagnet</strong> pulls the <strong>clutch</strong> plate against the pulley to lock the compressor to it, and releases the plate when the air conditioning is off.</span></p>
+      <p><span data-l="fr">La <strong>poulie</strong> est entraînée par la courroie du moteur. L'<strong>électro-aimant</strong> attire le plateau d'<strong>embrayage</strong> pour lier le compresseur à la poulie, ou le libère quand la climatisation est coupée. <a class="em-link" href="#embrayage">Voir l'étude de l'embrayage →</a></span><span data-l="en">The <strong>pulley</strong> is driven by the drive belt. The <strong>electromagnet</strong> pulls the <strong>clutch</strong> plate against the pulley to lock the compressor to it, and releases the plate when the air conditioning is off. <a class="em-link" href="#embrayage">See the clutch study →</a></span></p>
     </div>
   </section>
 
@@ -1139,7 +1222,7 @@ footer .team { flex-basis: 100%; color: var(--ink); }
     </ul>
     <div class="ledger-head">
       <h3><span data-l="fr">Fiche technique</span><span data-l="en">Data sheet</span></h3>
-      <p><span data-l="fr">Valeurs calculées sur la maquette CAO. Les caractéristiques électriques de l'électro-aimant figurent dans la documentation technique.</span><span data-l="en">Values computed from the CAD model. The electrical characteristics of the electromagnet are given in the technical documentation.</span></p>
+      <p><span data-l="fr">Valeurs calculées sur la maquette CAO. Valeurs électriques : mesures du TP d'électronique (partie 06).</span><span data-l="en">Values computed from the CAD model. Electrical values: measurements from the electronics lab (section 06).</span></p>
     </div>
     <div>
       <dl class="ledger">
@@ -1148,16 +1231,89 @@ footer .team { flex-basis: 100%; color: var(--ink); }
         <div><dt><span data-l="fr">Entraînement</span><span data-l="en">Drive</span></dt><dd><span data-l="fr">Poulie à courroie</span><span data-l="en">Belt pulley</span><small><span data-l="fr">avec embrayage électromagnétique</span><span data-l="en">with electromagnetic clutch</span></small></dd></div>
         <div><dt><span data-l="fr">Encombrement</span><span data-l="en">Overall size</span></dt><dd class="dims-total num"></dd></div>
         <div><dt><span data-l="fr">Composition</span><span data-l="en">Composition</span></dt><dd class="num"><span data-l="fr">52 pièces</span><span data-l="en">52 parts</span><small><span data-l="fr">40 références</span><span data-l="en">40 part numbers</span></small></dd></div>
+        <div><dt><span data-l="fr">Bobine d'embrayage</span><span data-l="en">Clutch coil</span></dt><dd class="num">12 V · <span data-l="fr">3,33 A</span><span data-l="en">3.33 A</span><small><span data-l="fr">R = 3,57 Ω, 40 W</span><span data-l="en">R = 3.57 Ω, 40 W</span></small></dd></div>
+        <div><dt><span data-l="fr">Couple transmissible</span><span data-l="en">Transmissible torque</span></dt><dd class="num">≈ 10 N·m<small><span data-l="fr">force de plaquage ≈ 2330 N à 12 V</span><span data-l="en">clamping force ≈ 2,330 N at 12 V</span></small></dd></div>
         <div><dt><span data-l="fr">Volume de matière</span><span data-l="en">Material volume</span></dt><dd class="vol-total num"></dd></div>
       </dl>
     </div>
   </div>
 </section>
 
+<section class="sec em" id="embrayage" aria-labelledby="em-title">
+  <div class="in">
+    <div class="em-head">
+      <p class="kicker"><b>06</b><span data-l="fr">Embrayage électromagnétique</span><span data-l="en">Electromagnetic clutch</span></p>
+      <h2 id="em-title"><span data-l="fr">40 W pour l'enclencher. <span class="dim">Le moteur fait le reste.</span></span><span data-l="en">40 W to engage it. <span class="dim">The engine does the rest.</span></span></h2>
+      <p class="lead"><span data-l="fr">Ce que montre notre TP d'électronique, en cinq étapes, sur la maquette coupée en deux.</span><span data-l="en">What our electronics lab showed, in five steps, on the CAD model cut in half.</span></p>
+    </div>
+    <figure class="em-fig">
+      <div class="em3d" id="em3d">
+        <canvas id="em-canvas" role="img" aria-label="Animation de l'embrayage électromagnétique en coupe / Animated cross-section of the electromagnetic clutch"></canvas>
+        <span class="fig-no">Fig. 6</span>
+        <span class="drag-hint" aria-hidden="true"><span data-l="fr">↔ Glissez pour tourner</span><span data-l="en">↔ Drag to rotate</span></span>
+        <div class="em-hud" aria-live="polite"><span class="em-hud-n" id="em-hud-n">1</span><span class="em-hud-t" id="em-hud-t"></span><span class="em-hud-s" id="em-hud-s"></span></div>
+        <div class="em-tags" id="em-tags" aria-hidden="true"></div>
+        <dl class="em-read" id="em-read">
+          <div data-r="u"><dt><span data-l="fr">Tension</span><span data-l="en">Voltage</span></dt><dd id="em-u">0 V</dd></div>
+          <div data-r="i"><dt><span data-l="fr">Courant</span><span data-l="en">Current</span></dt><dd id="em-i">0 A</dd></div>
+          <div data-r="p"><dt><span data-l="fr">Puissance bobine</span><span data-l="en">Coil power</span></dt><dd id="em-p">0 W</dd></div>
+          <div data-r="f"><dt><span data-l="fr">Force de plaquage</span><span data-l="en">Clamping force</span></dt><dd id="em-f">0 N</dd></div>
+          <div data-r="c"><dt><span data-l="fr">Couple transmissible</span><span data-l="en">Transmissible torque</span></dt><dd id="em-c">0 N·m</dd></div>
+          <div data-r="w"><dt><span data-l="fr">Arbre / poulie</span><span data-l="en">Shaft / pulley</span></dt><dd id="em-w">0 tr/min</dd></div>
+        </dl>
+        <div class="em-chart" id="em-chart" aria-hidden="true"></div>
+        <p class="sc-msg" id="em-msg" hidden></p>
+      </div>
+      <div class="em-ctrl">
+        <button type="button" class="btn btn-ghost btn-sm em-play" id="em-play" aria-pressed="false">Lecture</button>
+        <ol class="em-chap" id="em-chap" aria-label="Étapes / Steps"></ol>
+      </div>
+      <p class="fig-note"><span class="fig-cap"><span data-l="fr">Fig. 6 · Embrayage en coupe</span><span data-l="en">Fig. 6 · Clutch cross-section</span></span><span data-l="fr">Maquette CAO coupée dans le plan de l'arbre, couleurs des classes d'équivalence. Jeu entre plateau et poulie exagéré pour être visible (en réalité quelques dixièmes de millimètre).</span><span data-l="en">CAD model cut through the shaft axis, in the equivalence class colours. The gap between the plate and the pulley is exaggerated so it can be seen (it is really a few tenths of a millimetre).</span></p>
+    </figure>
+    <ul class="em-cards">
+      <li class="card"><span class="lbl"><span data-l="fr">Résistance de la bobine</span><span data-l="en">Coil resistance</span></span><span class="big num"><span data-l="fr">3,57</span><span data-l="en">3.57</span><small>Ω</small></span><p><span data-l="fr">Mesurée : pente de U = f(I).</span><span data-l="en">Measured: slope of U = f(I).</span></p></li>
+      <li class="card"><span class="lbl"><span data-l="fr">Puissance consommée</span><span data-l="en">Power drawn</span></span><span class="big num">40<small>W</small></span><p><span data-l="fr">12 V × 3,33 A, en continu.</span><span data-l="en">12 V × 3.33 A, continuously.</span></p></li>
+      <li class="card"><span class="lbl"><span data-l="fr">Force de plaquage à 12 V</span><span data-l="en">Clamping force at 12 V</span></span><span class="big num"><span data-l="fr">≈ 2330</span><span data-l="en">≈ 2,330</span><small>N</small></span><p><span data-l="fr">Extrapolée des mesures de 0 à 4 V.</span><span data-l="en">Extrapolated from measurements at 0 to 4 V.</span></p></li>
+      <li class="card"><span class="lbl"><span data-l="fr">Couple transmissible</span><span data-l="en">Transmissible torque</span></span><span class="big num">≈ 10<small>N·m</small></span><p><span data-l="fr">Environ 1 kW au ralenti, 3 kW à 3000 tr/min.</span><span data-l="en">About 1 kW at idle, 3 kW at 3,000 rpm.</span></p></li>
+    </ul>
+    <details class="more em-more"><summary><span data-l="fr">Mesures, calculs et hypothèses</span><span data-l="en">Measurements, calculations and assumptions</span><span class="c"><span data-l="fr">TP d'électronique</span><span data-l="en">Electronics lab</span></span></summary>
+      <div class="em-calc">
+        <div class="em-mes">
+          <p class="em-k"><span data-l="fr">Relevés du TP</span><span data-l="en">Lab readings</span></p>
+          <div class="tablewrap"><table class="cart em-tab"><thead><tr><th>U [V]</th><th>I [A]</th><th>F [N]</th></tr></thead><tbody><tr><td>0</td><td><span data-l="fr">0</span><span data-l="en">0</span></td><td><span data-l="fr">0</span><span data-l="en">0</span></td></tr><tr><td>1</td><td><span data-l="fr">0,293</span><span data-l="en">0.293</span></td><td><span data-l="fr">19,6</span><span data-l="en">19.6</span></td></tr><tr><td>2</td><td><span data-l="fr">0,584</span><span data-l="en">0.584</span></td><td><span data-l="fr">78,5</span><span data-l="en">78.5</span></td></tr><tr><td>3</td><td><span data-l="fr">0,87</span><span data-l="en">0.87</span></td><td><span data-l="fr">171,7</span><span data-l="en">171.7</span></td></tr><tr><td>4</td><td><span data-l="fr">1,157</span><span data-l="en">1.157</span></td><td><span data-l="fr">279,6</span><span data-l="en">279.6</span></td></tr><tr><td>5</td><td><span data-l="fr">1,416</span><span data-l="en">1.416</span></td><td><span class="em-na">—</span></td></tr><tr><td>6</td><td><span data-l="fr">1,698</span><span data-l="en">1.698</span></td><td><span class="em-na">—</span></td></tr><tr><td>7</td><td><span data-l="fr">1,978</span><span data-l="en">1.978</span></td><td><span class="em-na">—</span></td></tr><tr><td>8</td><td><span data-l="fr">2,25</span><span data-l="en">2.25</span></td><td><span class="em-na">—</span></td></tr><tr><td>9</td><td><span data-l="fr">2,52</span><span data-l="en">2.52</span></td><td><span class="em-na">—</span></td></tr><tr><td>10</td><td><span data-l="fr">2,8</span><span data-l="en">2.8</span></td><td><span class="em-na">—</span></td></tr><tr><td>11</td><td><span data-l="fr">3,06</span><span data-l="en">3.06</span></td><td><span class="em-na">—</span></td></tr><tr><td>12</td><td><span data-l="fr">3,33</span><span data-l="en">3.33</span></td><td><span class="em-na">—</span></td></tr></tbody></table></div>
+          <p class="em-fn"><span data-l="fr">Force mesurée en suspendant des masses (F = m·g, g = 9,81 m/s²), limitée à 500 N par le banc : pas de mesure au-delà de 4 V.</span><span data-l="en">Force measured by hanging masses (F = m·g, g = 9.81 m/s²), limited to 500 N by the test rig: no reading above 4 V.</span></p>
+        </div>
+        <ol class="em-steps">
+          <li><h4><span data-l="fr">Résistance de la bobine</span><span data-l="en">Coil resistance</span></h4>
+            <p class="em-eq"><span data-l="fr">U = R · I &nbsp;→&nbsp; R ≈ 3,57 Ω</span><span data-l="en">U = R · I &nbsp;→&nbsp; R ≈ 3.57 Ω</span></p>
+            <p><span data-l="fr">Les 13 points sont alignés sur une droite qui passe par l'origine : en courant continu, la bobine se comporte comme une simple résistance. R vient du fil de cuivre lui-même (R = ρ·L / S).</span><span data-l="en">The 13 points lie on a straight line through the origin: on direct current, the coil behaves like a plain resistor. R comes from the copper wire itself (R = ρ·L / S).</span></p></li>
+          <li><h4><span data-l="fr">Le fil de la bobine</span><span data-l="en">The coil wire</span></h4>
+            <p class="em-eq">L = R · S / ρ ≈ 107 m</p>
+            <p><span data-l="fr">Avec un fil de Ø 0,8 mm (S = π·d²/4 = 0,503 mm²) et ρ = 1,68 × 10⁻⁸ Ω·m. Ce fil occupe environ 81 % du volume de la bobine (Ø 62 / 85 mm, hauteur 25 mm) : le reste, ce sont les vides entre fils ronds, le vernis isolant et le support.</span><span data-l="en">With a Ø 0.8 mm wire (S = π·d²/4 = 0.503 mm²) and ρ = 1.68 × 10⁻⁸ Ω·m. The wire fills about 81 % of the coil volume (Ø 62 / 85 mm, 25 mm high): the rest is the gaps between round wires, the insulating varnish and the former.</span></p></li>
+          <li><h4><span data-l="fr">Puissance consommée</span><span data-l="en">Power drawn</span></h4>
+            <p class="em-eq"><span data-l="fr">P = U · I = 12 × 3,33 ≈ 40 W</span><span data-l="en">P = U · I = 12 × 3.33 ≈ 40 W</span></p>
+            <p><span data-l="fr">Dissipée en chaleur par effet Joule tant que la clim est en marche.</span><span data-l="en">Turned into heat (Joule effect) for as long as the air conditioning runs.</span></p></li>
+          <li><h4><span data-l="fr">Force de plaquage</span><span data-l="en">Clamping force</span></h4>
+            <p class="em-eq"><span data-l="fr">F = 15,43 · U² + 8,91 · U &nbsp;→&nbsp; F(12 V) ≈ 2330 N</span><span data-l="en">F = 15.43 · U² + 8.91 · U &nbsp;→&nbsp; F(12 V) ≈ 2,330 N</span></p>
+            <p><span data-l="fr">La force magnétique varie comme le carré du champ, donc comme U² : courbe de tendance d'ordre 2 sur les points de 0 à 4 V (F en N, U en V). C'est une extrapolation : la saturation du fer peut donner un peu moins en réalité.</span><span data-l="en">Magnetic force varies with the square of the field, so with U²: second-order trend line through the 0 to 4 V points (F in N, U in V). This is an extrapolation: iron saturation may give a little less in reality.</span></p></li>
+          <li><h4><span data-l="fr">Couple transmissible</span><span data-l="en">Transmissible torque</span></h4>
+            <p class="em-eq"><span data-l="fr">C = μ · F · r<sub>eq</sub> = 0,1 × 2330 × 0,043 ≈ 10 N·m</span><span data-l="en">C = μ · F · r<sub>eq</sub> = 0.1 × 2,330 × 0.043 ≈ 10 N·m</span></p>
+            <p><span data-l="fr">μ = 0,1 (frottement acier sur acier). Le plateau frotte sur une couronne de r = 31 mm (bobine) à R = 53 mm (poulie, CAO) : rayon équivalent r<sub>eq</sub> = ⅔ · (R³ − r³) / (R² − r²) ≈ 43 mm. Avec le rayon extérieur (≈ 52 mm), on obtient un maximum de 12 N·m.</span><span data-l="en">μ = 0.1 (steel on steel). The plate rubs on a ring from r = 31 mm (coil) to R = 53 mm (pulley, CAD): equivalent radius r<sub>eq</sub> = ⅔ · (R³ − r³) / (R² − r²) ≈ 43 mm. Using the outer radius (≈ 52 mm) gives a maximum of 12 N·m.</span></p></li>
+          <li><h4><span data-l="fr">Puissance transmissible</span><span data-l="en">Transmissible power</span></h4>
+            <p class="em-eq">P = C · ω, &nbsp;ω = 2π · N / 60</p>
+            <p><span data-l="fr">Rapport de poulies de 1 : le compresseur tourne à la vitesse du moteur. Environ 1,05 kW à 1000 tr/min (proche du ralenti), 3,1 kW à 3000 tr/min.</span><span data-l="en">Pulley ratio of 1: the compressor turns at engine speed. About 1.05 kW at 1,000 rpm (close to idle), 3.1 kW at 3,000 rpm.</span></p></li>
+          <li><h4><span data-l="fr">Limites</span><span data-l="en">Limits</span></h4>
+            <p><span data-l="fr">Ne pas dépasser 12 V : le courant et la chaleur augmentent, le vernis du fil peut fondre et mettre des spires en court-circuit. À chaud, R augmente, donc I et la force baissent : l'embrayage peut patiner.</span><span data-l="en">Do not exceed 12 V: current and heat rise, and the wire varnish can melt and short turns together. When hot, R rises, so I and the force drop: the clutch can slip.</span></p></li>
+        </ol>
+      </div>
+    </details>
+  </div>
+</section>
+
 <section class="sec doc" id="doc" aria-labelledby="doc-title">
   <div class="in">
     <div class="doc-head">
-      <p class="kicker"><b>06</b><span data-l="fr">Dossier technique</span><span data-l="en">Technical file</span></p>
+      <p class="kicker"><b>07</b><span data-l="fr">Dossier technique</span><span data-l="en">Technical file</span></p>
       <h2 id="doc-title"><span data-l="fr">Documentation <span class="dim">technique</span></span><span data-l="en">Technical <span class="dim">documentation</span></span></h2>
       <p class="lead"><span data-l="fr">Dossier technique bilingue du compresseur : fonctionnement, pièces et matériaux, montage, cinématique et étude électrique.</span><span data-l="en">Bilingual technical documentation on the compressor: operation, parts and materials, assembly, kinematics and electrical analysis.</span></p>
     </div>
@@ -1167,8 +1323,8 @@ footer .team { flex-basis: 100%; color: var(--ink); }
     <details class="more panel" id="nomenclature"><summary><span data-l="fr">Nomenclature par groupe</span><span data-l="en">Parts list by group</span><span class="c"><span data-l="fr">52 pièces, 9 groupes</span><span data-l="en">52 parts, 9 groups</span></span></summary>
       <div class="groups" id="groups"></div>
     </details>
-    <details class="more panel" id="glossaire"><summary><span data-l="fr">Glossaire français / anglais</span><span data-l="en">French / English glossary</span><span class="c"><span data-l="fr">32 termes</span><span data-l="en">32 terms</span></span></summary>
-      <div class="tablewrap"><table class="cart gloss"><thead><tr><th>Français</th><th>English</th></tr></thead><tbody><tr><td>Compresseur scroll (compresseur à spirale)</td><td lang="en">Scroll compressor</td></tr><tr><td>Volute fixe</td><td lang="en">Fixed scroll (stationary scroll)</td></tr><tr><td>Volute mobile</td><td lang="en">Orbiting scroll</td></tr><tr><td>Poche de compression</td><td lang="en">Compression chamber (pocket)</td></tr><tr><td>Développante de cercle</td><td lang="en">Involute (of a circle)</td></tr><tr><td>Axe excentrique (arbre à maneton)</td><td lang="en">Eccentric shaft (with eccentric pin)</td></tr><tr><td>Masselotte (contrepoids)</td><td lang="en">Counterweight (balance weight)</td></tr><tr><td>Anti-rotation à billes</td><td lang="en">Ball coupling (anti-rotation mechanism)</td></tr><tr><td>Poulie</td><td lang="en">Pulley</td></tr><tr><td>Embrayage électromagnétique</td><td lang="en">Electromagnetic clutch</td></tr><tr><td>Plateau d'embrayage</td><td lang="en">Armature plate (clutch plate)</td></tr><tr><td>Électro-aimant</td><td lang="en">Electromagnet</td></tr><tr><td>Bobine de l'électro-aimant</td><td lang="en">Field coil (clutch coil)</td></tr><tr><td>Roulement</td><td lang="en">Rolling-element bearing (ball bearing, needle roller bearing)</td></tr><tr><td>Circlips</td><td lang="en">Circlip (UK), snap ring (US)</td></tr><tr><td>Joint torique</td><td lang="en">O-ring</td></tr><tr><td>Joint à lèvres (joint d'arbre)</td><td lang="en">Shaft seal (lip seal)</td></tr><tr><td>Clapet de refoulement</td><td lang="en">Discharge valve (reed valve)</td></tr><tr><td>Aspiration</td><td lang="en">Suction</td></tr><tr><td>Refoulement</td><td lang="en">Discharge</td></tr><tr><td>Cylindrée</td><td lang="en">Displacement</td></tr><tr><td>Fluide frigorigène</td><td lang="en">Refrigerant</td></tr><tr><td>Condenseur</td><td lang="en">Condenser</td></tr><tr><td>Évaporateur</td><td lang="en">Evaporator</td></tr><tr><td>Détendeur (thermostatique)</td><td lang="en">Thermostatic expansion valve (TXV)</td></tr><tr><td>Bouteille déshydratante</td><td lang="en">Receiver-drier</td></tr><tr><td>Liaison pivot</td><td lang="en">Revolute joint</td></tr><tr><td>Liaison pivot glissant</td><td lang="en">Cylindrical joint</td></tr><tr><td>Liaison appui plan</td><td lang="en">Planar joint</td></tr><tr><td>Schéma cinématique</td><td lang="en">Kinematic diagram</td></tr><tr><td>Vue éclatée</td><td lang="en">Exploded view</td></tr><tr><td>Nomenclature</td><td lang="en">Parts list</td></tr></tbody></table></div>
+    <details class="more panel" id="glossaire"><summary><span data-l="fr">Glossaire français / anglais</span><span data-l="en">French / English glossary</span><span class="c"><span data-l="fr">35 termes</span><span data-l="en">35 terms</span></span></summary>
+      <div class="tablewrap"><table class="cart gloss"><thead><tr><th>Français</th><th>English</th></tr></thead><tbody><tr><td>Compresseur scroll (compresseur à spirale)</td><td lang="en">Scroll compressor</td></tr><tr><td>Volute fixe</td><td lang="en">Fixed scroll (stationary scroll)</td></tr><tr><td>Volute mobile</td><td lang="en">Orbiting scroll</td></tr><tr><td>Poche de compression</td><td lang="en">Compression chamber (pocket)</td></tr><tr><td>Développante de cercle</td><td lang="en">Involute (of a circle)</td></tr><tr><td>Axe excentrique (arbre à maneton)</td><td lang="en">Eccentric shaft (with eccentric pin)</td></tr><tr><td>Masselotte (contrepoids)</td><td lang="en">Counterweight (balance weight)</td></tr><tr><td>Anti-rotation à billes</td><td lang="en">Ball coupling (anti-rotation mechanism)</td></tr><tr><td>Poulie</td><td lang="en">Pulley</td></tr><tr><td>Embrayage électromagnétique</td><td lang="en">Electromagnetic clutch</td></tr><tr><td>Plateau d'embrayage</td><td lang="en">Armature plate (clutch plate)</td></tr><tr><td>Entrefer (jeu plateau / poulie)</td><td lang="en">Air gap</td></tr><tr><td>Force d'arrachement</td><td lang="en">Pull-off force</td></tr><tr><td>Couple transmissible</td><td lang="en">Transmissible torque</td></tr><tr><td>Électro-aimant</td><td lang="en">Electromagnet</td></tr><tr><td>Bobine de l'électro-aimant</td><td lang="en">Field coil (clutch coil)</td></tr><tr><td>Roulement</td><td lang="en">Rolling-element bearing (ball bearing, needle roller bearing)</td></tr><tr><td>Circlips</td><td lang="en">Circlip (UK), snap ring (US)</td></tr><tr><td>Joint torique</td><td lang="en">O-ring</td></tr><tr><td>Joint à lèvres (joint d'arbre)</td><td lang="en">Shaft seal (lip seal)</td></tr><tr><td>Clapet de refoulement</td><td lang="en">Discharge valve (reed valve)</td></tr><tr><td>Aspiration</td><td lang="en">Suction</td></tr><tr><td>Refoulement</td><td lang="en">Discharge</td></tr><tr><td>Cylindrée</td><td lang="en">Displacement</td></tr><tr><td>Fluide frigorigène</td><td lang="en">Refrigerant</td></tr><tr><td>Condenseur</td><td lang="en">Condenser</td></tr><tr><td>Évaporateur</td><td lang="en">Evaporator</td></tr><tr><td>Détendeur (thermostatique)</td><td lang="en">Thermostatic expansion valve (TXV)</td></tr><tr><td>Bouteille déshydratante</td><td lang="en">Receiver-drier</td></tr><tr><td>Liaison pivot</td><td lang="en">Revolute joint</td></tr><tr><td>Liaison pivot glissant</td><td lang="en">Cylindrical joint</td></tr><tr><td>Liaison appui plan</td><td lang="en">Planar joint</td></tr><tr><td>Schéma cinématique</td><td lang="en">Kinematic diagram</td></tr><tr><td>Vue éclatée</td><td lang="en">Exploded view</td></tr><tr><td>Nomenclature</td><td lang="en">Parts list</td></tr></tbody></table></div>
     </details>
 <p class="credit-car" style="margin:0;font-size:13px;line-height:1.5;color:var(--ink-soft)"><span data-l="fr">Voiture : « Sport Sedan » par vinish.dev (<a href="https://vinish.dev/free-3d-models/" target="_blank" rel="noopener">https://vinish.dev/free-3d-models/</a>), licence CC BY 4.0 — modifiée : carrosserie avant rendue transparente, compartiment moteur ajouté.</span><span data-l="en">Car: “Sport Sedan” by vinish.dev (<a href="https://vinish.dev/free-3d-models/" target="_blank" rel="noopener">https://vinish.dev/free-3d-models/</a>), CC BY 4.0 licence — modified: front bodywork made transparent, engine bay added.</span></p>
   </div>
@@ -1254,11 +1410,11 @@ const plus = '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-lin
 const OUTLINE = [
   ['Présentation fonctionnelle', 'Functional overview', '#circuit', 'Circuit animé en ligne', 'Animated circuit online'],
   ['Fonctionnement du compresseur', 'How the compressor works', '#principe', 'Principe animé en ligne', 'Animated principle online'],
-  ['Rôle de la poulie débrayable', 'Role of the clutch pulley'],
+  ['Rôle de la poulie débrayable', 'Role of the clutch pulley', '#embrayage', 'Animation en ligne', 'Animation online'],
   ['Pièces, matériaux et procédés', 'Parts, materials and processes', '#nomenclature', 'Nomenclature en ligne', 'Parts list online'],
   ['Graphe de montage', 'Assembly graph', null, null, null, 'Brouillon à valider', 'Draft to be checked'],
   ['Schéma cinématique', 'Kinematic diagram', '#liaisons', 'Brouillon en 3D en ligne', '3D draft online'],
-  ["Étude électrique de l'électro-aimant", 'Electrical study of the electromagnet'],
+  ["Étude électrique de l'électro-aimant", 'Electrical study of the electromagnet', '#embrayage', 'Mesures et calculs en ligne', 'Readings and calculations online'],
   ['Justification des choix techniques', 'Justification of technical choices'],
 ];
 $('#outline').innerHTML = OUTLINE.map(([fr, en, href, sfr, sen, dfr, den]) => `<li><span class="t">${T(fr, en)}</span>${href
@@ -4681,6 +4837,366 @@ if (CS.model) build(); else document.addEventListener('cs:model', build, { once:
 requestAnimationFrame(frame);
 }
 refresh();
+}
+</script>
+
+<script type="module">
+/* 06 · Embrayage électromagnétique : animation « vidéo » en 5 étapes sur la maquette CAO coupée dans le plan de l'arbre.
+   Valeurs = TP d'électronique SAÉ 1.1 (bobine 12 V, R = 3,57 Ω, F ≈ 2330 N extrapolée, C ≈ 10 N·m avec r_eq = 43 mm).
+   Repère du modèle (mm) : arbre = axe X, avant (côté poulie) = +X. Coupe : on garde z ≤ 0, la caméra regarde depuis +z. */
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const box = document.getElementById('em3d');
+if (box) {
+const CS = window.CS, $ = (s) => document.querySelector(s);
+const T = (fr, en) => (CS.lang === 'en' ? en : fr); // texte simple (SVG, textContent)
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const sm = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+const nf = (v, d = 0) => v.toLocaleString(CS.lang === 'fr' ? 'fr-FR' : 'en-GB', { minimumFractionDigits: d, maximumFractionDigits: d });
+
+/* ---------- scénario ---------- */
+const CH = [
+  { d: 8, fr: 'Débrayé', en: 'Disengaged',
+    sfr: "La courroie fait tourner la poulie en permanence. Le plateau, fixé sur l'arbre, ne la touche pas : le compresseur reste à l'arrêt.",
+    sen: 'The belt keeps the pulley spinning all the time. The plate, fixed to the shaft, does not touch it: the compressor stays still.' },
+  { d: 10, fr: 'On alimente la bobine', en: 'The coil is switched on',
+    sfr: "12 V aux bornes de la bobine, 3,33 A la traversent. Le courant crée un champ magnétique qui se referme à travers la poulie et le plateau.",
+    sen: '12 V across the coil, 3.33 A flowing through it. The current creates a magnetic field that loops through the pulley and the plate.' },
+  { d: 10, fr: 'Le plateau est attiré', en: 'The plate is pulled in',
+    sfr: "Le champ plaque le plateau contre la face de la poulie. À 12 V, la force atteint environ 2330 N : la force croît comme le carré de la tension.",
+    sen: 'The field clamps the plate against the face of the pulley. At 12 V the force reaches about 2,330 N: it grows with the square of the voltage.' },
+  { d: 10, fr: "L'arbre est entraîné", en: 'The shaft is driven',
+    sfr: "Le frottement entre plateau et poulie transmet jusqu'à environ 10 N·m. L'arbre tourne avec la poulie et le compresseur comprime : environ 1 kW au ralenti.",
+    sen: 'Friction between the plate and the pulley passes on up to about 10 N·m. The shaft turns with the pulley and the compressor compresses: about 1 kW at idle.' },
+  { d: 9, fr: 'On coupe', en: 'Switched off',
+    sfr: "Plus de courant, plus de champ : le plateau se décolle, l'arbre ralentit puis s'arrête. La poulie, elle, continue de tourner.",
+    sen: 'No current, no field: the plate lets go, the shaft slows down and stops. The pulley keeps turning.' },
+];
+const S = []; let TOTAL = 0; CH.forEach((c) => { S.push(TOTAL); TOTAL += c.d; });
+const chapAt = (t) => { let i = 0; while (i < CH.length - 1 && t >= S[i + 1]) i++; return i; };
+// grandeurs en fonction du temps (0..1)
+const cutF = (t) => sm(1.2, 3.6, t);
+const curF = (t) => sm(S[1] + 0.8, S[1] + 2.2, t) * (1 - sm(S[4] + 0.6, S[4] + 1.6, t));
+const gapF = (t) => 1 - sm(S[2] + 1.6, S[2] + 3.4, t) + sm(S[4] + 1.4, S[4] + 2.6, t);
+const spdF = (t) => sm(S[3] + 0.6, S[3] + 3.2, t) * (1 - sm(S[4] + 1.6, S[4] + 6.2, t));
+const forceF = (t) => (t >= S[2] + 1.6 ? curF(t) * (1 - gapF(t) * 0.55) : curF(t) * 0.45 * sm(S[1] + 1, S[2] + 1.6, t));
+const GAP = 7;              // jeu affiché (mm), exagéré
+const RPM = 1000;           // poulie : moteur au ralenti, rapport 1
+const SPIN = Math.PI * 2 / 1.6; // vitesse de rotation affichée (rad/s)
+
+/* ---------- commandes ---------- */
+const chap = $('#em-chap');
+chap.innerHTML = CH.map((c, i) => `<li><button type="button" data-i="${i}"><span class="bar"><i></i></span><span class="t"><b>${i + 1}</b><span></span></span></button></li>`).join('');
+const chapLi = [...chap.children], chapBar = chapLi.map((li) => li.querySelector('.bar i')), chapT = chapLi.map((li) => li.querySelector('.t > span'));
+const hudN = $('#em-hud-n'), hudT = $('#em-hud-t'), hudS = $('#em-hud-s'), btn = $('#em-play'), chartBox = $('#em-chart');
+const R = { u: $('#em-u'), i: $('#em-i'), p: $('#em-p'), f: $('#em-f'), c: $('#em-c'), w: $('#em-w') };
+const rowEl = Object.fromEntries([...document.querySelectorAll('#em-read > div')].map((d) => [d.dataset.r, d]));
+
+/* ---------- petits graphes (SVG) ---------- */
+const UI = [[0, 0], [0.293, 1], [0.584, 2], [0.87, 3], [1.157, 4], [1.416, 5], [1.698, 6], [1.978, 7], [2.25, 8], [2.52, 9], [2.8, 10], [3.06, 11], [3.33, 12]];
+const FU = [[0, 0], [1, 19.62], [2, 78.48], [3, 171.68], [4, 279.59]];
+const fit = (u) => 15.427 * u * u + 8.9081 * u;
+function svgChart(kind) {
+  const W = 236, H = 132, L = 30, B = 20, Tp = 6, Rt = 8;
+  const pw = W - L - Rt, ph = H - B - Tp;
+  let xs, ys, xmax, ymax, xt, yt, xl, yl, body = '';
+  if (kind === 'ui') {
+    xmax = 3.5; ymax = 14; xt = [0, 1, 2, 3]; yt = [0, 4, 8, 12]; xl = 'I [A]'; yl = 'U [V]';
+    xs = (v) => L + v / xmax * pw; ys = (v) => Tp + ph - v / ymax * ph;
+    body += `<line class="fit" x1="${xs(0)}" y1="${ys(0)}" x2="${xs(3.45)}" y2="${ys(3.45 * 3.5688)}"/>`;
+    body += UI.map(([i, u]) => `<circle class="pt" cx="${xs(i).toFixed(1)}" cy="${ys(u).toFixed(1)}" r="2.6"/>`).join('');
+    body += `<text x="${xs(1.2)}" y="${ys(12.6)}">${T('pente R ≈ 3,57 Ω', 'slope R ≈ 3.57 Ω')}</text>`;
+  } else {
+    xmax = 12.5; ymax = 2600; xt = [0, 4, 8, 12]; yt = [0, 1000, 2000]; xl = 'U [V]'; yl = 'F [N]';
+    xs = (v) => L + v / xmax * pw; ys = (v) => Tp + ph - v / ymax * ph;
+    const path = (a, b) => { let d = ''; for (let k = 0; k <= 40; k++) { const u = a + (b - a) * k / 40; d += (k ? 'L' : 'M') + xs(u).toFixed(1) + ' ' + ys(fit(u)).toFixed(1); } return d; };
+    body += `<path class="fit" d="${path(0, 4)}"/><path class="ext" d="${path(4, 12)}"/>`;
+    body += FU.map(([u, f]) => `<circle class="pt" cx="${xs(u).toFixed(1)}" cy="${ys(f).toFixed(1)}" r="2.6"/>`).join('');
+    body += `<text x="${xs(12) - 4}" y="${ys(fit(12)) + 2}" text-anchor="end">≈ ${nf(2330)} N</text>`;
+  }
+  const grid = yt.map((v) => `<line class="gr" x1="${L}" x2="${L + pw}" y1="${ys(v)}" y2="${ys(v)}"/><text x="${L - 4}" y="${ys(v) + 3}" text-anchor="end">${nf(v)}</text>`).join('')
+    + xt.map((v) => `<text x="${xs(v)}" y="${Tp + ph + 13}" text-anchor="middle">${nf(v)}</text>`).join('');
+  const axes = `<line class="ax" x1="${L}" y1="${Tp}" x2="${L}" y2="${Tp + ph}"/><line class="ax" x1="${L}" y1="${Tp + ph}" x2="${L + pw}" y2="${Tp + ph}"/>`
+    + `<text x="${L + pw}" y="${Tp + ph - 4}" text-anchor="end">${xl}</text><text x="${L + 4}" y="${Tp + 8}">${yl}</text>`;
+  const title = kind === 'ui' ? T('Caractéristique U = f(I) mesurée', 'Measured U = f(I) curve') : T("Force d'arrachement F = f(U)", 'Pull-off force F = f(U)');
+  const lg = kind === 'ui' ? `<div class="lg"><span><b></b>${T('mesures', 'readings')}</span><span><i></i>U = R · I</span></div>`
+    : `<div class="lg"><span><b></b>${T('mesures (0 à 4 V)', 'readings (0 to 4 V)')}</span><span><i class="d"></i>${T('extrapolation', 'extrapolation')}</span></div>`;
+  return `<p>${title}</p><svg viewBox="0 0 ${W} ${H}">${grid}${axes}${body}</svg>${lg}`;
+}
+let chartKind = '';
+function setChart(k) {
+  if (k === chartKind) return; chartKind = k;
+  if (k) chartBox.innerHTML = svgChart(k);
+  chartBox.classList.toggle('on', !!k);
+}
+
+/* ---------- 3D ---------- */
+let renderer;
+try { renderer = new THREE.WebGLRenderer({ canvas: $('#em-canvas'), antialias: true, alpha: true }); }
+catch (e) { const m = $('#em-msg'); m.hidden = false; m.innerHTML = T("La 3D n'est pas disponible sur cet appareil.", '3D is not available on this device.'); }
+
+let t = 0, playing = false, visible = false, started = false, last = 0, needs = true, userCam = false, shownCh = -1;
+let angP = 0, angS = 0;
+
+if (renderer) {
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.15;
+renderer.localClippingEnabled = true;
+const scene = new THREE.Scene();
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(renderer), 0.04).texture;
+scene.add(new THREE.HemisphereLight(0xdfe8ff, 0x0a0c0f, 0.4));
+const key = new THREE.DirectionalLight(0xffffff, 2), rim = new THREE.DirectionalLight(0x8fb8ff, 2.2);
+scene.add(key, rim);
+const camera = new THREE.PerspectiveCamera(28, 1, 5, 20000);
+const controls = new OrbitControls(camera, renderer.domElement);
+Object.assign(controls, { enableDamping: true, dampingFactor: 0.09, enablePan: false, enableZoom: false });
+const g = new THREE.Group(); scene.add(g);
+const clip = new THREE.Plane(new THREE.Vector3(0, 0, -1), 1000);
+const parts = []; let coil = null, plate = null;
+const HOT = new THREE.Color('#ff6a1a');
+
+// section : faces arrière peintes en aplat hachuré (effet de coupe pleine)
+function capMat(m, hex) {
+  const c = new THREE.Color(hex), o = {}; c.getRGB(o, THREE.SRGBColorSpace);
+  const cap = new THREE.Vector3(o.r * 0.62, o.g * 0.62, o.b * 0.62);
+  m.side = THREE.DoubleSide; m.clippingPlanes = [clip];
+  m.onBeforeCompile = (sh) => {
+    sh.uniforms.capCol = { value: cap };
+    sh.fragmentShader = 'uniform vec3 capCol;\n' + sh.fragmentShader.replace('#include <dithering_fragment>',
+      '#include <dithering_fragment>\n  if (!gl_FrontFacing) { float h = step(0.62, fract((gl_FragCoord.x + gl_FragCoord.y) / 9.0)); gl_FragColor = vec4(capCol * (1.0 - 0.28 * h), gl_FragColor.a); }');
+  };
+  m.customProgramCacheKey = () => 'emcap';
+}
+
+/* lignes de champ : billes qui circulent le long de boucles autour de la section de la bobine, dans le plan de coupe */
+const LOOPS = [];
+[1, -1].forEach((sgn) => [0, 1, 2].forEach((k) => LOOPS.push({ sgn, k })));
+const BEADS = 22, beadGeo = new THREE.SphereGeometry(0.85, 10, 8);
+const beadMat = new THREE.MeshBasicMaterial({ color: '#57c6ff', transparent: true, opacity: 0, depthWrite: false });
+const beads = new THREE.InstancedMesh(beadGeo, beadMat, LOOPS.length * BEADS); beads.frustumCulled = false; g.add(beads);
+const pathMat = new THREE.LineBasicMaterial({ color: '#57c6ff', transparent: true, opacity: 0, depthWrite: false });
+const paths = LOOPS.map(() => { const l = new THREE.Line(new THREE.BufferGeometry().setFromPoints(new Array(97).fill(0).map(() => new THREE.Vector3())), pathMat); l.frustumCulled = false; g.add(l); return l; });
+// boucle = rectangle arrondi dans le plan (x, r) : du fond du boîtier (x0) jusqu'au plateau (x1), entre pôle intérieur (r0) et extérieur (r1)
+function loopPt(L, gap, u, v) {
+  const x0 = 37 + L.k * 2.6, x1 = 76.5 - L.k * 1.6 + GAP * gap, r0 = 27.5 + L.k * 2.2, r1 = 47.5 - L.k * 2.2, rad = 5;
+  const w = x1 - x0 - 2 * rad, h = r1 - r0 - 2 * rad, arc = Math.PI * rad / 2, P = 2 * w + 2 * h + 4 * arc;
+  let s = ((u % 1) + 1) % 1 * P, x, r;
+  // sens : vers l'avant par le pôle extérieur, retour par le pôle intérieur
+  const seg = [[w, (q) => [x0 + rad + q, r1]], [arc, (q) => { const a = q / rad; return [x1 - rad + Math.sin(a) * rad, r1 - rad + Math.cos(a) * rad]; }],
+    [h, (q) => [x1, r1 - rad - q]], [arc, (q) => { const a = q / rad; return [x1 - rad + Math.cos(a) * rad, r0 + rad - Math.sin(a) * rad]; }],
+    [w, (q) => [x1 - rad - q, r0]], [arc, (q) => { const a = q / rad; return [x0 + rad - Math.sin(a) * rad, r0 + rad - Math.cos(a) * rad]; }],
+    [h, (q) => [x0, r0 + rad + q]], [arc, (q) => { const a = q / rad; return [x0 + rad - Math.cos(a) * rad, r1 - rad + Math.sin(a) * rad]; }]];
+  for (const [len, f] of seg) { if (s <= len) { [x, r] = f(s); break; } s -= len; }
+  if (x === undefined) [x, r] = [x0 + rad, r1];
+  return v.set(x, L.sgn * r, 0.9);
+}
+const mtx = new THREE.Matrix4(), pv = new THREE.Vector3();
+function updField(field, gap, flow) {
+  beadMat.opacity = 0.95 * field; pathMat.opacity = 0.32 * field;
+  beads.visible = field > 0.01; paths.forEach((l) => (l.visible = field > 0.01));
+  if (!beads.visible) return;
+  LOOPS.forEach((L, li) => {
+    for (let b = 0; b < BEADS; b++) { loopPt(L, gap, b / BEADS + flow * (L.sgn > 0 ? 1 : 1), pv); mtx.makeTranslation(pv.x, pv.y, pv.z); beads.setMatrixAt(li * BEADS + b, mtx); }
+    const pos = paths[li].geometry.attributes.position;
+    for (let k = 0; k <= 96; k++) { loopPt(L, gap, k / 96, pv); pos.setXYZ(k, pv.x, pv.y, pv.z); }
+    pos.needsUpdate = true;
+  });
+  beads.instanceMatrix.needsUpdate = true;
+}
+
+/* flèches de force sur le plateau */
+const arrows = new THREE.Group(); g.add(arrows);
+const arMat = new THREE.MeshBasicMaterial({ color: '#ff7a2e', transparent: true, opacity: 0, depthWrite: false });
+[[36, 1], [48, 1], [36, -1], [48, -1]].forEach(([r, s]) => {
+  const a = new THREE.Group();
+  const sh = new THREE.Mesh(new THREE.CylinderGeometry(0.9, 0.9, 11, 12), arMat); sh.rotation.z = Math.PI / 2; sh.position.x = 6.5;
+  const hd = new THREE.Mesh(new THREE.ConeGeometry(2.6, 5, 16), arMat); hd.rotation.z = Math.PI / 2; hd.position.x = 0;
+  a.add(sh, hd); a.position.set(86, s * r, 0.9); a.userData.x = 86; arrows.add(a);
+});
+
+/* étiquettes 3D */
+const TAGS = [
+  { fr: 'Poulie', en: 'Pulley', c: '#f2b134', p: [57, 55, 0], on: (t) => t > 3.4 && t < S[1] + 1 },
+  { fr: 'Bobine (électro-aimant)', en: 'Coil (electromagnet)', c: '#8fa3ba', p: [47, 37, 0], on: (t) => t > 3.4 && t < S[1] + 1 },
+  { fr: "Plateau d'embrayage", en: 'Clutch plate', c: '#e4572e', p: [80, -52, 0], on: (t) => t > 3.4 && t < S[1] + 1 },
+  { fr: 'Arbre', en: 'Shaft', c: '#e4572e', p: [10, -16, 0], on: (t) => t > 3.4 && t < S[1] + 1 },
+  { fr: 'Champ magnétique', en: 'Magnetic field', c: '#57c6ff', p: [57, 49.5, 0.9], on: (t) => t > S[1] + 2.4 && t < S[2] + 1 },
+  { fr: 'Jeu (exagéré)', en: 'Gap (exaggerated)', c: '#ff7a2e', p: [77, 30, 0.9], on: (t) => t > S[2] && t < S[2] + 1.8 },
+];
+const tagBox = $('#em-tags');
+TAGS.forEach((tg) => { tg.el = document.createElement('span'); tg.el.style.opacity = 0; tagBox.appendChild(tg.el); tg.v = new THREE.Vector3(...tg.p); });
+const labelTags = () => TAGS.forEach((tg) => (tg.el.innerHTML = `<i style="background:${tg.c}"></i>${T(tg.fr, tg.en)}`));
+labelTags();
+
+/* caméra : une clé par étape (repère du modèle) */
+const KEYS = [
+  { tg: [36, 2, 0], dir: [0.62, 0.34, 1], dist: 470 },
+  { tg: [52, 4, 0], dir: [0.42, 0.24, 1], dist: 330 },
+  { tg: [58, 8, 0], dir: [0.36, 0.2, 1], dist: 285 },
+  { tg: [42, 2, 0], dir: [0.7, 0.36, 1], dist: 410 },
+  { tg: [38, 2, 0], dir: [0.62, 0.34, 1], dist: 450 },
+];
+const aim = new THREE.Vector3(), want = new THREE.Vector3(), tv = new THREE.Vector3();
+function camGoal(i) {
+  const k = KEYS[i], asp = box.clientWidth / Math.max(1, box.clientHeight);
+  aim.set(...k.tg).add(g.position);
+  want.set(...k.dir).normalize().multiplyScalar(k.dist * clamp(1.75 / asp, 1, 2.3)).add(aim);
+}
+function steer(dt, instant) {
+  if (userCam && !instant) return;
+  const a = instant || reduce ? 1 : 1 - Math.exp(-dt * 1.8);
+  if (controls.target.distanceTo(aim) < 0.05 && camera.position.distanceTo(want) < 0.05) return;
+  controls.target.lerp(aim, a); camera.position.lerp(want, a); needs = true;
+}
+function lights() {
+  const right = tv.setFromMatrixColumn(camera.matrixWorld, 0).clone();
+  const d = camera.position.distanceTo(controls.target);
+  key.position.copy(camera.position).addScaledVector(right, -d * 0.5).add(new THREE.Vector3(0, d * 0.8, 0)); key.target.position.copy(controls.target);
+  const back = controls.target.clone().sub(camera.position).normalize();
+  rim.position.copy(controls.target).addScaledVector(back, d * 0.9).addScaledVector(right, d * 0.6).add(new THREE.Vector3(0, d * 0.5, 0)); rim.target.position.copy(controls.target);
+  key.target.updateMatrixWorld(); rim.target.updateMatrixWorld();
+}
+
+function build() {
+  const M = CS.model; if (!M || !M.length) return;
+  for (const it of M) {
+    const mat = new THREE.MeshStandardMaterial({ color: it.color, metalness: it.metalness, roughness: it.roughness });
+    const hex = '#' + new THREE.Color(it.color).getHexString();
+    capMat(mat, hex);
+    const m = new THREE.Mesh(it.geo, mat); m.matrixAutoUpdate = false; m.matrix.copy(it.matrix); g.add(m);
+    const cls = CS.classOf(it.base).id;
+    const p = { m, mat, m0: it.matrix.clone(), rot: it.base === 'CS-Poulie-Friction' ? 'P' : cls === 'CE2' ? 'S' : '', slide: it.base === 'CS-Embrayage' };
+    parts.push(p);
+    if (it.base === 'CS-Electro-Aimant') coil = p;
+    if (p.slide) plate = p;
+  }
+  const all = new THREE.Box3(); parts.forEach((p) => { if (!p.m.geometry.boundingBox) p.m.geometry.computeBoundingBox(); all.union(p.m.geometry.boundingBox.clone().applyMatrix4(p.m0)); });
+  const c = all.getCenter(new THREE.Vector3()); g.position.copy(c).negate();
+  g.updateMatrixWorld(true);
+  camGoal(0); steer(0, true);
+  apply(); needs = true;
+}
+
+const R4 = new THREE.Matrix4(), T4 = new THREE.Matrix4();
+function apply() {
+  const cut = cutF(t), cur = curF(t), gap = gapF(t);
+  clip.constant = g.position.z + (1 - cut) * 400; // z_monde ≤ constante : coupe dans le plan de l'arbre
+  for (const p of parts) {
+    if (!p.rot && !p.slide) continue;
+    R4.makeRotationX(p.rot === 'P' ? angP : angS);
+    p.m.matrix.multiplyMatrices(R4, p.m0);
+    if (p.slide) { T4.makeTranslation(GAP * gap, 0, 0); p.m.matrix.premultiply(T4); }
+  }
+  if (coil) coil.mat.emissive.copy(HOT).multiplyScalar(0.55 * cur);
+  updField(cur * cut, gap, -t * 0.22);
+  const fa = (t > S[2] + 0.6 && t < S[3] + 2.5) ? curF(t) * (1 - sm(S[3] + 1.5, S[3] + 2.5, t)) * sm(S[2] + 0.6, S[2] + 1.4, t) : 0;
+  arMat.opacity = fa; arrows.visible = fa > 0.01;
+  arrows.children.forEach((a) => (a.position.x = a.userData.x + GAP * gap + Math.sin(t * 5) * 0.6));
+}
+
+/* ---------- textes et lectures ---------- */
+function setText(i) {
+  const c = CH[i];
+  hudN.textContent = i + 1; hudT.innerHTML = T(c.fr, c.en); hudS.innerHTML = T(c.sfr, c.sen);
+  chapLi.forEach((li, k) => { li.classList.toggle('on', k === i); const b = li.querySelector('button'); if (k === i) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
+}
+function readouts() {
+  const cur = curF(t), gap = gapF(t), s = spdF(t);
+  const U = 12 * cur, I = 3.33 * cur, P = U * I, F = 2330 * forceF(t), C = 10 * cur * (1 - clamp(gap * 3, 0, 1));
+  R.u.textContent = `${nf(U, 1)} V`; R.i.textContent = `${nf(I, 2)} A`; R.p.textContent = `${nf(P, 0)} W`;
+  R.f.textContent = `${F > 5 ? '≈ ' : ''}${nf(Math.round(F / 10) * 10)} N`; R.c.textContent = C > 9.95 ? '≈ 10 N·m' : `${nf(C, 1)} N·m`;
+  R.w.textContent = `${nf(Math.round(RPM * s / 10) * 10)} / ${nf(RPM)} ${T('tr/min', 'rpm')}`;
+  rowEl.u.classList.toggle('on', t >= S[1]); rowEl.i.classList.toggle('on', t >= S[1]); rowEl.p.classList.toggle('on', t >= S[1]);
+  rowEl.p.classList.toggle('hot', cur > 0.5);
+  rowEl.f.classList.toggle('on', t >= S[2]); rowEl.c.classList.toggle('on', t >= S[3]); rowEl.w.classList.add('on');
+  const i = chapAt(t), u = t - S[i];
+  setChart(i === 1 && u > 2 ? 'ui' : (i === 2 && u > 1.4) || (i === 3 && u < 1.5) ? 'fu' : '');
+  chapBar.forEach((b, k) => (b.style.width = `${clamp((t - S[k]) / CH[k].d, 0, 1) * 100}%`));
+}
+function label() {
+  btn.textContent = playing ? T('Pause', 'Pause') : t >= TOTAL - 0.05 ? T('Rejouer', 'Replay') : T('Lecture', 'Play');
+  btn.setAttribute('aria-pressed', String(playing));
+  chapLi.forEach((li, k) => (chapT[k].textContent = T(CH[k].fr, CH[k].en)));
+}
+const camera_ = { set(i) { userCam = false; camGoal(i); } };
+function seek(nt, keep) {
+  t = clamp(nt, 0, TOTAL);
+  angS = 0; // l'arbre repart de sa position
+  if (!keep) playing = false;
+  const i = chapAt(t); camera_.set(i); shownCh = -1;
+  apply(); sync(); label(); needs = true;
+}
+function sync() {
+  const i = chapAt(t);
+  if (i !== shownCh) { shownCh = i; setText(i); camGoal(i); userCam = false; }
+  readouts();
+}
+chap.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  const i = +b.dataset.i;
+  seek(reduce ? S[i] + CH[i].d - 0.05 : S[i], !reduce && playing);
+  if (!reduce && !playing) { playing = true; label(); }
+});
+btn.addEventListener('click', () => {
+  if (playing) { playing = false; label(); return; }
+  if (t >= TOTAL - 0.05) seek(0, true);
+  if (reduce) { const i = chapAt(t); seek(i < CH.length - 1 && t > 0 ? S[i + 1] + CH[i + 1].d - 0.05 : CH[0].d - 0.05); return; }
+  playing = true; label();
+});
+document.addEventListener('cs:lang', () => { labelTags(); shownCh = -1; const k = chartKind; chartKind = ''; setChart(k); sync(); label(); needs = true; });
+controls.addEventListener('change', () => (needs = true));
+controls.addEventListener('start', () => { userCam = true; });
+
+function resize() {
+  const w = box.clientWidth, h = box.clientHeight;
+  renderer.setPixelRatio(Math.min(devicePixelRatio, w < 700 ? 1.5 : 2));
+  renderer.setSize(w, h, false); camera.aspect = w / h;
+  const wide = w / h > 1.2; camera.setViewOffset(w, h, wide ? -w * 0.1 : 0, wide ? -h * 0.02 : -h * 0.1, w, h); camera.updateProjectionMatrix();
+  camGoal(chapAt(t)); if (!userCam) steer(0, true); needs = true;
+}
+new ResizeObserver(resize).observe(box);
+
+const pr = new THREE.Vector3();
+function placeTags() {
+  for (const tg of TAGS) {
+    const on = parts.length && tg.on(t);
+    const op = on ? 1 : 0;
+    if (tg.el.style.opacity !== String(op)) tg.el.style.opacity = op;
+    if (!on) continue;
+    pr.copy(tg.v).add(g.position).project(camera);
+    tg.el.style.transform = `translate(${(pr.x * 0.5 + 0.5) * box.clientWidth}px, ${(-pr.y * 0.5 + 0.5) * box.clientHeight}px) translate(-50%, -50%)`;
+  }
+}
+
+function frame(now) {
+  if (visible && parts.length) {
+    const dt = last ? Math.min(0.05, (now - last) / 1000) : 0; last = now;
+    if (playing) {
+      t += dt;
+      angP += SPIN * dt; angS += SPIN * spdF(t) * dt;
+      if (t >= TOTAL) { t = TOTAL; playing = false; label(); }
+      apply(); sync(); needs = true;
+    }
+    steer(dt);
+    if (controls.update()) needs = true;
+    if (needs) { lights(); renderer.render(scene, camera); placeTags(); needs = false; }
+  } else last = 0;
+  requestAnimationFrame(frame);
+}
+new IntersectionObserver((es) => {
+  visible = es[0].isIntersecting; needs = true;
+  if (visible && !started && parts.length) { started = true; if (!reduce) { playing = true; label(); } }
+}, { rootMargin: '0px', threshold: 0.45 }).observe(box);
+CS.em = { seek: (x) => seek(x), get t() { return t; } }; // pour les tests
+function ready() { build(); if (visible && !started) { started = true; if (!reduce) playing = true; } if (reduce) seek(CH[0].d - 0.05); sync(); label(); }
+if (CS.model) ready(); else document.addEventListener('cs:model', ready, { once: true });
+sync(); label();
+requestAnimationFrame(frame);
+}
 }
 </script>
 
