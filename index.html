@@ -900,6 +900,26 @@ footer .team { flex-basis: 100%; color: var(--ink); }
 :root[data-theme="sable"] .em-read, :root[data-theme="sable"] .em-chart, :root[data-theme="sable"] .em-tags span { background: var(--glass); border-color: var(--line-2); color: var(--ink); }
 .em-link { color: var(--accent); font-weight: 600; text-decoration: none; white-space: nowrap; }
 .em-link:hover { text-decoration: underline; }
+/* ---------- toutes tailles d'écran (15/12) ---------- */
+.sec .in, footer .in { max-width: var(--wrap); }
+/* grands écrans : le contenu s'élargit au lieu de rester une colonne étroite au milieu */
+@media (min-width: 1800px) { :root { --wrap: 1480px; } }
+@media (min-width: 2300px) { :root { --wrap: 1760px; } .lead { font-size: 22px; } .card p, .fig-note { font-size: 15px; } }
+/* schéma cinématique 2D : sur une colonne, il prend la largeur au lieu d'être coupé à droite */
+@media (max-width: 900px) { .lk-2d #lk-schema { flex: 0 0 auto; margin: 0; } }
+/* sur téléphone le schéma garde une taille lisible et défile : on le signale */
+@media (max-width: 600px) { .lk-2dhead::after { content: "↔ Faites glisser le schéma"; flex-basis: 100%; font: 500 12px/1.3 var(--f-text); color: var(--accent); }
+  :root[lang="en"] .lk-2dhead::after { content: "↔ Swipe the diagram"; } .lk-2dhead { position: sticky; left: 0; } }
+/* figure 6 sur tablette et écran bas : plus haute, graphe au-dessus du bandeau de valeurs, étapes numérotées */
+@media (max-width: 1000px) {
+  .em3d { aspect-ratio: 4 / 3; }
+  .em-chart { top: auto; bottom: 132px; width: 230px; }
+  .em-chap .t span { display: none; }
+  .em-chap li.on .t span { display: inline; }
+  .em-chap li.on { grid-column: span 2; }
+  .em-chap { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) { .em3d { aspect-ratio: 4 / 5; } .em-chart { width: 200px; bottom: 128px; } }
 </style>
 </head>
 <body>
@@ -5044,7 +5064,7 @@ const aim = new THREE.Vector3(), want = new THREE.Vector3(), tv = new THREE.Vect
 function camGoal(i) {
   const k = KEYS[i], asp = box.clientWidth / Math.max(1, box.clientHeight);
   aim.set(...k.tg).add(g.position);
-  want.set(...k.dir).normalize().multiplyScalar(k.dist * clamp(1.75 / asp, 1, 2.3)).add(aim);
+  want.set(...k.dir).normalize().multiplyScalar(k.dist * (asp < 1 ? clamp(2.3 / asp, 1, 3) : clamp(1.75 / asp, 1, 2.3))).add(aim);
 }
 function steer(dt, instant) {
   if (userCam && !instant) return;
@@ -5155,7 +5175,7 @@ function resize() {
   const w = box.clientWidth, h = box.clientHeight;
   renderer.setPixelRatio(Math.min(devicePixelRatio, w < 700 ? 1.5 : 2));
   renderer.setSize(w, h, false); camera.aspect = w / h;
-  const wide = w / h > 1.2; camera.setViewOffset(w, h, wide ? -w * 0.1 : 0, wide ? -h * 0.02 : -h * 0.1, w, h); camera.updateProjectionMatrix();
+  const asp = w / h, wide = asp > 1.2; camera.setViewOffset(w, h, asp > 1.5 ? -w * 0.1 : wide ? w * 0.05 : 0, wide ? -h * 0.02 : -h * 0.1, w, h); camera.updateProjectionMatrix();
   camGoal(chapAt(t)); if (!userCam) steer(0, true); needs = true;
 }
 new ResizeObserver(resize).observe(box);
