@@ -1044,6 +1044,27 @@ footer .team { flex-basis: 100%; color: var(--ink); }
 .pc-method b { color: var(--ink); }
 .pc-src { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; font-size: 13px; }
 .pc-src a { color: var(--ink-soft); text-underline-offset: 3px; }
+/* ---------- 07 justification des choix techniques ---------- */
+.jt { border-top: 1px solid var(--line); }
+.jt .in { display: grid; gap: 28px; }
+.jt-head { display: grid; gap: 16px; }
+.jt-cols, .jt-list li { display: grid; grid-template-columns: 2.4em minmax(0, 1fr) minmax(0, 1.1fr) minmax(0, 1.7fr); gap: 24px; }
+.jt-cols { padding: 0 0 10px; border-bottom: 1px solid var(--line-2); font: 500 12px/1.2 var(--f-text); letter-spacing: .06em; text-transform: uppercase; color: var(--mute); }
+.jt-cols > span:first-child { grid-column: 2; }
+.jt-list { margin: -28px 0 0; padding: 0; list-style: none; counter-reset: jt; }
+.jt-list li { counter-increment: jt; padding: 22px 0; border-bottom: 1px solid var(--line); align-items: start; }
+.jt-list li::before { content: counter(jt, decimal-leading-zero); font: 700 13px/1.6 var(--f-display); color: var(--mute); }
+.jt-list .need { font: 700 18px/1.3 var(--f-display); font-stretch: 104%; color: var(--ink); }
+.jt-list .sol { font-size: 16px; line-height: 1.5; color: var(--ink); }
+.jt-list .why { font-size: 15px; line-height: 1.55; color: var(--ink-soft); }
+.jt-list .why b { color: var(--ink); font-weight: 600; white-space: nowrap; }
+.jt-list .why a { color: var(--ink-soft); text-underline-offset: 3px; }
+@media (max-width: 900px) {
+  .jt-cols { display: none; }
+  .jt-list { margin-top: 0; }
+  .jt-list li { grid-template-columns: 2.4em minmax(0, 1fr); gap: 8px 16px; }
+  .jt-list li > :not(:first-child) { grid-column: 2; }
+}
 </style>
 </head>
 <body>
@@ -1481,10 +1502,22 @@ footer .team { flex-basis: 100%; color: var(--ink); }
   </div>
 </section>
 
+<section class="sec jt" id="choix" aria-labelledby="jt-title">
+  <div class="in">
+    <div class="jt-head">
+      <p class="kicker"><b>07</b><span data-l="fr">Justification des choix techniques</span><span data-l="en">Justification of technical choices</span></p>
+      <h2 id="jt-title"><span data-l="fr">Un besoin, une solution. <span class="dim">Et la raison.</span></span><span data-l="en">One need, one solution. <span class="dim">And the reason.</span></span></h2>
+      <p class="lead"><span data-l="fr">Ce que le compresseur doit faire, la solution retenue et pourquoi.</span><span data-l="en">What the compressor must do, the chosen solution and why.</span></p>
+    </div>
+    <div class="jt-cols" aria-hidden="true"><span data-l="fr">Exigence</span><span data-l="en">Requirement</span><span data-l="fr">Solution retenue</span><span data-l="en">Chosen solution</span><span data-l="fr">Justification</span><span data-l="en">Justification</span></div>
+    <ol class="jt-list" id="jt-list"></ol>
+  </div>
+</section>
+
 <section class="sec specs" id="specs" aria-labelledby="specs-title">
   <div class="in">
     <div class="specs-head">
-      <p class="kicker"><b>07</b><span data-l="fr">Caractéristiques</span><span data-l="en">Specifications</span></p>
+      <p class="kicker"><b>08</b><span data-l="fr">Caractéristiques</span><span data-l="en">Specifications</span></p>
       <h2 id="specs-title"><span data-l="fr">Fiche technique <span class="dim">du compresseur</span></span><span data-l="en">Technical data sheet <span class="dim">of the compressor</span></span></h2>
     </div>
     <div class="ledger-head">
@@ -1511,7 +1544,7 @@ footer .team { flex-basis: 100%; color: var(--ink); }
 <section class="sec doc" id="doc" aria-labelledby="doc-title">
   <div class="in">
     <div class="doc-head">
-      <p class="kicker"><b>08</b><span data-l="fr">Dossier technique</span><span data-l="en">Technical file</span></p>
+      <p class="kicker"><b>09</b><span data-l="fr">Dossier technique</span><span data-l="en">Technical file</span></p>
       <h2 id="doc-title"><span data-l="fr">Documentation <span class="dim">technique</span></span><span data-l="en">Technical <span class="dim">documentation</span></span></h2>
       <p class="lead"><span data-l="fr">Dossier technique bilingue du compresseur : fonctionnement, pièces et matériaux, montage, cinématique et étude électrique.</span><span data-l="en">Bilingual technical documentation on the compressor: operation, parts and materials, assembly, kinematics and electrical analysis.</span></p>
     </div>
@@ -1613,7 +1646,7 @@ const OUTLINE = [
   ['Graphe de montage', 'Assembly graph', '#graphe-montage', 'Section en ligne', 'Section online'],
   ['Schéma cinématique', 'Kinematic diagram', '#liaisons', 'Section en ligne', 'Section online'],
   ["Étude électrique de l'électro-aimant", 'Electrical study of the electromagnet', '#embrayage', 'Mesures et calculs en ligne', 'Readings and calculations online'],
-  ['Justification des choix techniques', 'Justification of technical choices'],
+  ['Justification des choix techniques', 'Justification of technical choices', '#choix', 'Section en ligne', 'Section online'],
 ];
 $('#outline').innerHTML = OUTLINE.map(([fr, en, href, sfr, sen, dfr, den]) => `<li><span class="t">${T(fr, en)}</span>${href
   ? `<a class="s" href="${href}">${T(sfr, sen)}</a>` : `<span class="s">${dfr ? T(dfr, den) : T('En préparation', 'In progress')}</span>`}</li>`).join('');
@@ -6160,6 +6193,39 @@ window.CS_PIECES = [{"t": ["Structure", "Structure"], "p": [{"rep": "01", "img":
   function draw() {
     const open = new Set([...box.querySelectorAll('details.pc-g[open]')].map((d) => d.dataset.k));
     box.innerHTML = G.map((g, i) => `<details class="pc-g" data-k="${i}"${open.has(String(i)) ? ' open' : ''}><summary><span class="gt">${TP(...g.t)}</span><span class="gn">${g.p.length} ${TP(g.p.length > 1 ? 'pièces' : 'pièce', g.p.length > 1 ? 'parts' : 'part')}</span><span class="gm">${g.p.slice(0, 4).map((p) => `<img src="pieces/${p.img}.png" alt="" loading="lazy">`).join('')}</span></summary>${g.p.map(item).join('')}</details>`).join('');
+  }
+  document.addEventListener('cs:lang', draw);
+  draw();
+})();
+</script>
+<script>
+/* ---------- 07 justification des choix techniques : exigence → solution → justification (valeurs du site) ---------- */
+(function () {
+  const list = document.getElementById('jt-list');
+  if (!list || !window.CS) return;
+  const CS = window.CS, TP = (fr, en) => (CS.lang === 'en' ? en : fr);
+  const J = [
+    [['Comprimer sans à-coups', 'Compress smoothly'],
+     ['Deux volutes au lieu d\'un piston', 'Two scrolls instead of a piston'],
+     ['Deux poches sont comprimées en même temps : le débit est quasi continu, avec moins de vibrations et de bruit.', 'Two pockets are compressed at once: the flow is almost continuous, with less vibration and noise.']],
+    [['Ne pas consommer quand la climatisation est coupée', 'Use no power when the A/C is off'],
+     ['Embrayage électromagnétique sur la poulie', 'Electromagnetic clutch on the pulley'],
+     ['Bobine coupée, la poulie tourne à vide : le compresseur ne prend rien au moteur.', 'With the coil off, the pulley freewheels: the compressor takes nothing from the engine.']],
+    [['Être léger et compact', 'Be light and compact'],
+     ['Corps, couvercle et volutes en aluminium', 'Aluminium housing, cover and scrolls'],
+     ['Près de trois fois plus léger que l\'acier, et il se moule en formes complexes.', 'Nearly three times lighter than steel, and it casts into complex shapes.']],
+    [['Résister aux efforts et à l\'usure', 'Withstand loads and wear'],
+     ['Acier pour l\'arbre, les roulements et les billes', 'Steel for the shaft, bearings and balls'],
+     ['Dur et tenace là où les pièces tournent, frottent et transmettent le couple.', 'Hard and tough where parts turn, rub and carry the torque.']],
+    [['Faire orbiter la volute mobile sans qu\'elle tourne', 'Make the orbiting scroll orbit without turning'],
+     ['Arbre excentré et anti-rotation à billes', 'Eccentric shaft and ball anti-rotation device'],
+     ['Le maneton impose l\'orbite, les billes empêchent la volute de pivoter : les poches restent fermées.', 'The crank pin drives the orbit, the balls stop the scroll pivoting: the pockets stay closed.']],
+    [['Rester étanche', 'Stay leak-tight'],
+     ['Joints toriques et joint à lèvre sur l\'arbre', 'O-rings and a lip seal on the shaft'],
+     ['Joints fixes entre pièces fixes ; joint à lèvre là où l\'arbre tourne et sort du compresseur.', 'Static seals between fixed parts; a lip seal where the shaft turns and leaves the compressor.']],
+  ];
+  function draw() {
+    list.innerHTML = J.map(([n, s, w]) => `<li><p class="need">${TP(...n)}</p><p class="sol">${TP(...s)}</p><p class="why">${TP(...w)}</p></li>`).join('');
   }
   document.addEventListener('cs:lang', draw);
   draw();
