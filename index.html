@@ -1044,8 +1044,6 @@ footer .team { flex-basis: 100%; color: var(--ink); }
 .pc-method b { color: var(--ink); }
 .pc-src { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; font-size: 13px; }
 .pc-src a { color: var(--ink-soft); text-underline-offset: 3px; }
-.lk-draft.lk-ok { color: #3fb98a; }
-:root[data-theme="sable"] .lk-draft.lk-ok { color: #1f7a55; }
 </style>
 </head>
 <body>
@@ -1394,7 +1392,7 @@ footer .team { flex-basis: 100%; color: var(--ink); }
       <figure class="gm-wrap" id="graphe-montage">
         <div class="gm-headrow">
           <p class="lk-k"><span data-l="fr">Graphe de montage</span><span data-l="en">Assembly graph</span></p>
-          <p class="lk-draft lk-ok"><span data-l="fr">Validé par l'enseignant</span><span data-l="en">Checked by the teacher</span></p>
+          
         </div>
         <p class="gm-link"><b>↑</b> <span data-l="fr">Le remontage, c'est le démontage de la Fig. 4 lu à l'envers : on part du corps, puis chaque opération ajoute une pièce (dessous) ou un sous-ensemble monté à part (dessus). Cliquez sur un élément pour voir son étape en 3D.</span><span data-l="en">Reassembly is the Fig. 4 disassembly read backwards: start from the housing, then each operation adds a part (below) or a sub-assembly built separately (above). Click an element to see its step in 3D.</span></p>
         <div class="gm-scroll"><svg id="gm-graph" viewBox="0 90 1340 300" role="group" aria-label="Graphe de montage / Assembly graph"></svg></div>
@@ -1411,7 +1409,7 @@ footer .team { flex-basis: 100%; color: var(--ink); }
       <p class="kicker"><b>05</b><span data-l="fr">Liaisons et schéma cinématique</span><span data-l="en">Joints and kinematic diagram</span></p>
       <h2 id="lk-title"><span data-l="fr">Cinq liaisons. <span class="dim">Un seul mouvement utile.</span></span><span data-l="en">Five joints. <span class="dim">One useful motion.</span></span></h2>
       <p class="lead"><span data-l="fr">Le compresseur devient fantôme et son schéma cinématique apparaît à l'intérieur, sur les vrais axes. Cliquez sur une liaison pour la retrouver dans la pièce.</span><span data-l="en">The compressor turns into a ghost and its kinematic diagram appears inside it, on the real axes. Click a joint to find it in the part.</span></p>
-      <p class="lk-draft lk-ok"><span data-l="fr">Validé par l'enseignant</span><span data-l="en">Checked by the teacher</span></p>
+      
     </div>
     <div class="lk-grid">
       <div class="lk-gwrap">
@@ -1612,8 +1610,8 @@ const OUTLINE = [
   ['Fonctionnement du compresseur', 'How the compressor works', '#principe', 'Principe animé en ligne', 'Animated principle online'],
   ['Rôle de la poulie débrayable', 'Role of the clutch pulley', '#embrayage', 'Animation en ligne', 'Animation online'],
   ['Pièces, matériaux et procédés', 'Parts, materials and processes', '#pieces', 'Section en ligne', 'Section online'],
-  ['Graphe de montage', 'Assembly graph', '#graphe-montage', 'Validé par l\'enseignant', 'Checked by the teacher'],
-  ['Schéma cinématique', 'Kinematic diagram', '#liaisons', 'Validé par l\'enseignant', 'Checked by the teacher'],
+  ['Graphe de montage', 'Assembly graph', '#graphe-montage', 'Section en ligne', 'Section online'],
+  ['Schéma cinématique', 'Kinematic diagram', '#liaisons', 'Section en ligne', 'Section online'],
   ["Étude électrique de l'électro-aimant", 'Electrical study of the electromagnet', '#embrayage', 'Mesures et calculs en ligne', 'Readings and calculations online'],
   ['Justification des choix techniques', 'Justification of technical choices'],
 ];
