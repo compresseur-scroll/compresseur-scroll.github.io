@@ -603,8 +603,8 @@ table.gloss td:first-child { font-weight: 500; width: 50%; }
 table.gloss td:last-child { color: var(--ink-soft); }
 footer .team { flex-basis: 100%; color: var(--ink); }
 /* thèmes de couleurs à tester (sélecteur en bas à gauche) */
-:root[data-theme="sable"] { --bg: #e9edf2; --surface: #fbfcfd; --surface-2: #f2f5f8; --ink: #141a21; --ink-soft: #465260; --dim: #5d6975; --mute: #55616d;
-  --line: #d5dce4; --line-2: #aeb9c5; --accent: #b83c0a; --accent-ink: #ffffff; --view-hi: #fdfeff; --view-lo: #d9e0e8; --foot: #dde3ea; --shade: 25, 40, 60; --glass: color-mix(in srgb, var(--surface) 92%, transparent); color-scheme: light; scrollbar-color: var(--line-2) var(--bg); }
+:root[data-theme="sable"] { --bg: #dfe9f5; --surface: #f9fbfe; --surface-2: #edf3fa; --ink: #0d2340; --ink-soft: #3d5473; --dim: #506785; --mute: #4a607d;
+  --line: #c6d6e8; --line-2: #98b0cb; --accent: #b83c0a; --accent-ink: #ffffff; --view-hi: #f8fbff; --view-lo: #c9d9eb; --foot: #d0dfef; --shade: 13, 35, 64; --glass: color-mix(in srgb, var(--surface) 92%, transparent); color-scheme: light; scrollbar-color: var(--line-2) var(--bg); }
 :root[data-theme="sable"] .lg-drop { box-shadow: 0 0 0 1.5px var(--ink); }
 :root[data-theme="sable"] #glow { background: radial-gradient(52% 50% at var(--gx, 66%) var(--gy, 48%), rgba(180, 150, 110, .16), transparent 70%); }
 :root[data-theme="sable"] .bar { background: color-mix(in srgb, var(--bg) 88%, transparent); border-bottom-color: var(--line); }
@@ -624,7 +624,7 @@ footer .team { flex-basis: 100%; color: var(--ink); }
 :root[data-theme="sable"] footer { background: var(--foot); }
 :root[data-theme="sable"] .seg { background: color-mix(in srgb, var(--ink) 6%, transparent); }
 @media (max-width: 760px) { :root[data-theme="sable"] .act .copy { background: linear-gradient(transparent, color-mix(in srgb, var(--bg) 92%, transparent) 22%); } :root[data-theme="sable"] .keystats { background: color-mix(in srgb, var(--bg) 92%, transparent); } }
-:root[data-theme="sable"] .doc { background: var(--surface-2); --ink: #141a21; --ink-soft: #465260; --dim: #5d6975; --mute: #55616d; --line: #d5dce4; --line-2: #aeb9c5; --accent: #b83c0a; }
+:root[data-theme="sable"] .doc { background: var(--surface-2); --ink: #0d2340; --ink-soft: #3d5473; --dim: #506785; --mute: #4a607d; --line: #c6d6e8; --line-2: #98b0cb; --accent: #b83c0a; }
 :root[data-theme="sable"] details.panel > summary, :root[data-theme="sable"] details.panel > :not(summary) { background: var(--surface); }
 @media (max-width: 420px) { .bar-r { gap: 6px; } .lang button { padding: 7px 7px; } }
 /* bouton clair / sombre : soleil en sombre (passer en clair), lune en clair (passer en sombre) */
@@ -972,6 +972,7 @@ footer .team { flex-basis: 100%; color: var(--ink); }
     radial-gradient(46% 46% at calc(var(--gx, 66%) - 14%) calc(var(--gy, 48%) + 6%), rgba(79, 168, 255, .20), transparent 70%),
     radial-gradient(38% 40% at calc(var(--gx, 66%) + 12%) calc(var(--gy, 48%) - 6%), rgba(255, 122, 46, .13), transparent 70%); }
 :root[data-theme="sable"] #glow { background:
+    radial-gradient(34% 44% at var(--gx, 66%) var(--gy, 48%), rgba(255, 255, 255, .85), transparent 75%),
     radial-gradient(46% 46% at calc(var(--gx, 66%) - 14%) calc(var(--gy, 48%) + 6%), rgba(31, 111, 153, .13), transparent 70%),
     radial-gradient(38% 40% at calc(var(--gx, 66%) + 12%) calc(var(--gy, 48%) - 6%), rgba(180, 64, 26, .10), transparent 70%); }
 .progress { height: 2px; opacity: 1; background: linear-gradient(90deg, var(--c-cold), var(--c-warm)); }
@@ -1146,6 +1147,15 @@ details.more > summary { transition: color .2s var(--ease); }
 
 .sp-still::before { transition: none !important; }
 @media (prefers-reduced-motion: reduce) { .has-sp::before { content: ""; width: var(--sp-w, 0); height: var(--sp-h, 0); transform: translate(var(--sp-x, 0), var(--sp-y, 0)); opacity: var(--sp-o, 0); transition: opacity .2s; } }
+/* aide de la Fig. 1 en bas de la vue : en haut, elle cachait l'étiquette de l'évaporateur */
+.lp-hint { top: auto; right: auto; left: 16px; bottom: 16px; }
+/* téléphone : libellés des mesures sur deux lignes au lieu d'être coupés, étapes sur une seule ligne */
+@media (max-width: 700px) {
+  .em-read dt { white-space: normal; }
+  .em-read div { align-content: space-between; min-width: 0; }
+  .gp-chap { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+  .act.hero .cta-row { margin-bottom: 20px; }
+}
 </style>
 </head>
 <body>
@@ -1859,8 +1869,8 @@ window.CS = { DATA, colorFor, classOf, lookFor, CLASSES, steps, renderTexts, T, 
 </script>
 <script type="importmap">
 { "imports": {
-  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
-  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  "three": "./lib/three/three.module.min.js",
+  "three/addons/": "./lib/three/addons/"
 } }
 </script>
 <script type="module">
@@ -4845,7 +4855,8 @@ function drawCard() {
       <table class="lk-sum"><thead><tr><th></th><th>${T('Liaison', 'Joint')}</th><th>${T('Classes', 'Classes')}</th><th>${T('ddl', 'DOF')}</th></tr></thead><tbody>
       ${LINKS.map((l) => `<tr data-l="${l.id}" tabindex="0"><td><b>${l.id}</b></td><td>${T(l.fr, l.en)}</td><td>${ecTxt(l.a)} / ${ecTxt(l.b)}</td><td class="n">${l.dof.reduce((a, b) => a + b, 0)}</td></tr>`).join('')}
       </tbody></table>
-      <p>${T("La seule rotation de l'arbre entraîne tout le mécanisme. Cliquez sur une liaison pour sa fiche.", 'The shaft rotation alone drives the whole mechanism. Click a joint for its details.')}</p>`;
+      <p>${T("Avec ces 5 liaisons seules, le calcul donne une mobilité de 2 : la rotation de l'arbre, et celle de la volute mobile sur elle-même. L'anti-rotation à billes bloque la seconde : il reste 1 mobilité utile, la rotation de l'arbre, qui entraîne tout le mécanisme.", 'With these 5 joints alone, the calculation gives a mobility of 2: the rotation of the shaft, and that of the orbiting scroll about its own axis. The ball anti-rotation device blocks the second one: 1 useful mobility is left, the shaft rotation, which drives the whole mechanism.')}</p>
+      <p>${T('Cliquez sur une liaison pour sa fiche.', 'Click a joint for its details.')}</p>`;
     card.querySelectorAll('tr[data-l]').forEach((tr) => tr.addEventListener('click', () => select(tr.dataset.l)));
     return;
   }
