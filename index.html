@@ -107,8 +107,10 @@ h1 .dim, h2 .dim { color: var(--dim); }
   padding: 8px 12px; border-radius: var(--r-s); background: rgba(17, 21, 26, .92); border: 1px solid var(--line-2);
   transition: opacity .25s var(--ease);
 }
-.tag3d::after { content: ""; position: absolute; left: 50%; top: 100%; width: 1px; height: 18px; background: var(--dim); }
-.tag3d::before { content: ""; position: absolute; left: calc(50% - 4px); top: calc(100% + 18px); width: 9px; height: 9px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 3px rgba(14, 16, 19, .8); }
+.tag3d::after { content: ""; position: absolute; left: 50%; top: 100%; width: 1px; height: calc(var(--l, 22px) - 4px); background: var(--dim); }
+.tag3d::before { content: ""; position: absolute; left: calc(50% - 4px); top: calc(100% + var(--l, 22px) - 4px); width: 9px; height: 9px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 3px rgba(14, 16, 19, .8); }
+.tag3d.dn::after { top: auto; bottom: 100%; }
+.tag3d.dn::before { top: auto; bottom: calc(100% + var(--l, 22px) - 4px); }
 .tag3d.hl { border-color: rgba(255, 122, 46, .7); }
 .tag3d.hl::before { background: var(--accent); }
 #loader { position: fixed; z-index: 4; right: var(--gut); bottom: calc(18px + env(safe-area-inset-bottom, 0px)); font: 500 14px/1.3 var(--f-text); color: var(--ink-soft); }
@@ -150,22 +152,12 @@ h1 .dim, h2 .dim { color: var(--dim); }
   .bar-r { gap: 8px; }
 }
 
-/* ouverture sans grand titre : les pièces prennent toute la largeur */
-#bd-intro h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-.act.board { position: relative; }
-.act.board .copy, .act.board #bd-intro { position: static; }
-.act.board .bd-go { position: absolute; left: 50%; top: auto; bottom: 10px; margin: 0 0 0 -8px; }
 /* ---------- planche de pièces ---------- */
-.act.board { min-height: 100vh; min-height: 100svh; align-items: flex-start; padding-top: calc(var(--bar-h) + 7vh); padding-bottom: 0; }
+.act.board { min-height: 200vh; align-items: flex-start; padding-top: calc(var(--bar-h) + 7vh); padding-bottom: 0; }
 .act.board .copy { width: min(640px, 28vw); }
-.act.board h1 { font-size: clamp(32px, 3.2vw, 74px); font-weight: 800; font-stretch: 102%; line-height: .92; letter-spacing: -.035em; text-transform: uppercase; }
-.bd-go { color: var(--accent); height: 24px; }
-.bd-go svg { width: 16px; height: 22px; animation: bd-go 1.8s var(--ease) infinite; }
-@keyframes bd-go { 0% { transform: translateY(-4px); opacity: 0; } 35%, 70% { opacity: 1; } 100% { transform: translateY(8px); opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .bd-go svg { animation: none; } }
-.act.whole { min-height: 210vh; align-items: flex-end; padding-bottom: 32vh; }
-.act.whole h2 { font-size: clamp(40px, 4.6vw, 72px); }
-.act.whole .copy { width: min(600px, 46%); }
+/* section longue : les pièces restent affichées pendant qu'on défile, la fiche reste en place */
+.act.board .copy { position: sticky; top: calc(var(--bar-h) + 7vh); }
+.bd-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 #bd-intro, #bd-card { display: grid; gap: 18px; }
 #bd-intro[hidden], #bd-card[hidden] { display: none; }
 #bd-card { max-width: 440px; }
@@ -196,12 +188,8 @@ h1 .dim, h2 .dim { color: var(--dim); }
 @media (max-width: 760px) {
   .act.board { align-items: flex-end; padding-bottom: 14px; }
   .act.board .copy, :root[data-theme="sable"] .act.board .copy { width: 100%; padding: 0; gap: 8px; background: none; }
-  .act.board h1 { font-size: clamp(26px, 8vw, 34px); }
   .act.board #bd-card h2 { font-size: 26px; }
-  .bd-go { display: none; }
-  .act.whole { min-height: 190vh; padding-bottom: 5vh; }
-  .act.whole .copy { width: 100%; }
-  .act.whole h2 { font-size: clamp(30px, 8.6vw, 40px); }
+  .act.board .copy { top: auto; bottom: 14px; }
   #bd-intro, #bd-card { gap: 8px; }
   .bd-dl div { padding: 5px 0; font-size: 13px; }
   .act .copy .bd-fn { font-size: 14px; line-height: 1.4; }
@@ -210,7 +198,15 @@ h1 .dim, h2 .dim { color: var(--dim); }
 }
 @media (min-width: 761px) and (max-height: 760px) { .act .copy .bd-fn { font-size: 14px; } .act.board { padding-top: calc(var(--bar-h) + 3vh); } #bd-card { gap: 12px; } .bd-dl div { padding: 6px 0; } }
 
-/* ---------- vitrine ---------- */
+.wm-t { transition: opacity .3s var(--ease), transform .3s var(--ease); }
+.at-title .wm-t { opacity: 0; transform: translateX(-8px); }
+#top h1 { font-size: clamp(44px, 5.5vw, 92px); }
+@media (max-width: 760px) { #top h1 { font-size: clamp(38px, 11vw, 56px); } }
+/* remontage puis coupe des volutes : la section est plus longue, le texte arrive quand la coupe est faite */
+.act.trail[data-key="core"] { min-height: 240vh; align-items: flex-end; padding-bottom: 46vh; }
+.act.trail[data-key="core"]::before { top: auto; height: 130vh; }
+
+
 main#story { position: relative; z-index: 5; pointer-events: none; }
 .act { min-height: 118vh; display: flex; align-items: center; padding: calc(var(--bar-h) + 40px) var(--edge) 40px; }
 .act .copy { pointer-events: auto; width: min(520px, 100%); display: grid; gap: 24px; }
@@ -278,9 +274,19 @@ main#story { position: relative; z-index: 5; pointer-events: none; }
   .hero h1 { font-size: clamp(38px, 11vw, 56px); font-stretch: 100%; }
   .hero .sub { font-size: 17px; }
   .act h2 { font-size: clamp(34px, 9.4vw, 44px); }
-  .explode { min-height: 170vh; }
+  .explode { min-height: 200vh; padding-bottom: 2vh; }
+  .act.trail[data-key="core"] { min-height: 210vh; padding-bottom: 14vh; }
   .act.explode .copy { bottom: 4vh; }
-  .explode h2 { font-size: clamp(40px, 11vw, 56px); }
+  .explode h2 { font-size: clamp(27px, 8.2vw, 44px); }
+  /* texte ramassé sous l'éclaté : rien ne passe devant les pièces */
+  .act.explode .copy { gap: 10px; padding-top: 20px; }
+  .act.explode .copy > p { font-size: 15px; line-height: 1.45; }
+  .act.explode .facts { display: grid; grid-template-columns: repeat(3, auto); gap: 6px 14px; padding-top: 10px; }
+  .act.explode .facts strong { font-size: 19px; }
+  .act.explode .ce-key { gap: 8px; }
+  .act.explode .ce-key p { font-size: 13px !important; line-height: 1.35; }
+  .act.explode .ce-pick button { font-size: 13px; padding: 8px 8px; }
+  .act[data-key="core"]::before, .act[data-key="clutch"]::before, .act[data-key="shaft"]::before { display: none; }
 }
 
 /* ---------- sections en flux ---------- */
@@ -449,7 +455,8 @@ footer { position: relative; z-index: 6; background: #0d1014; border-top: 1px so
 footer .in { max-width: 1240px; margin: 0 auto; padding: 28px var(--gut) calc(28px + env(safe-area-inset-bottom, 0px)); display: flex; flex-wrap: wrap; gap: 8px 32px; justify-content: space-between; font-size: 14px; color: var(--ink-soft); }
 
 /* ---------- explorateur 3D ---------- */
-.exploring main#story, .exploring .sec, .exploring footer, .exploring .bar, .exploring #tags { visibility: hidden; }
+.exploring main#story, .exploring .sec, .exploring footer, .exploring .bar { visibility: hidden; }
+.exploring #tags { display: none; }
 .exploring #stage { z-index: 50; visibility: visible !important; touch-action: none; }
 .exploring #glow { opacity: 1 !important; z-index: 49; }
 .ex { position: fixed; inset: 0; z-index: 60; pointer-events: none; }
@@ -533,7 +540,12 @@ footer .in { max-width: 1240px; margin: 0 auto; padding: 28px var(--gut) calc(28
   padding: 12px 16px 12px 12px; border-radius: var(--r-m); background: rgba(13, 16, 20, .9); border: 1px solid var(--line); }
 .lp-hud-n { grid-row: span 2; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font: 700 16px/1 var(--f-display); background: var(--accent); color: var(--accent-ink); }
 .lp-hud-t { font: 700 17px/1.1 var(--f-display); font-stretch: 105%; }
-.lp-hud-s { font-size: 12px; color: var(--ink-soft); }
+.lp-hud-s { font-size: 13px; color: var(--ink-soft); }
+.lp-hud-d { grid-column: 1 / -1; margin-top: 8px; padding-top: 9px; border-top: 1px solid var(--line); max-width: 320px; font-size: 15px; line-height: 1.45; color: var(--ink); }
+.lp-tag.num::before { display: none; } .lp-tag.num { padding-left: 5px; }
+.lp-tag.num b { display: inline-grid; place-items: center; width: 18px; height: 18px; margin-right: 7px; border-radius: 50%; background: var(--line-2); color: var(--ink); font: 700 11px/1 var(--f-display); }
+.lp-tag.num.on { font-size: 14px; } .lp-tag.num.on b { background: var(--accent); color: var(--accent-ink); }
+.lp-tag.extra { opacity: 0; font-weight: 500; } .lp3d.names .lp-tag.extra { opacity: 1; }
 .lp-zoom { top: auto; }
 .lp-zoom .lp-touch { display: none; }
 @media (pointer: coarse) { .lp-zoom .lp-touch { display: grid; } .lp-hint { display: none; } }
@@ -575,6 +587,9 @@ footer .in { max-width: 1240px; margin: 0 auto; padding: 28px var(--gut) calc(28
   .lp-hud { left: 10px; top: 10px; padding: 9px 12px 9px 9px; }
   .lp-hud-n { width: 28px; height: 28px; font-size: 14px; }
   .lp-hud-t { font-size: 16px; }
+  .lp-hud { right: 56px; } .lp-hud-d { font-size: 13px; line-height: 1.4; margin-top: 6px; padding-top: 7px; max-width: none; }
+  .em3d.lp3d, .lp3d { aspect-ratio: 3 / 4.2; }
+  .lp-tag.num:not(.on) { opacity: 1; font-size: 0; padding: 2px; border-radius: 50%; } .lp-tag.num:not(.on) b { margin: 0; }
   .lp-steps { grid-template-columns: minmax(0, 1fr); }
   .lp-steps .d { display: none; }
   .lp-steps li.on .d { display: block; }
@@ -672,8 +687,9 @@ footer .logos img { display: block; width: auto; }
 footer .lg-u { height: 30px; } footer .lg-i { height: 32px; } footer .lg-g { height: 24px; }
 footer .logos .cl, :root[data-theme="sable"] footer .logos .sb { display: none; }
 :root[data-theme="sable"] footer .logos .cl { display: block; }
-.no3d-img { position: absolute; right: 6%; top: 18%; width: min(52%, 720px); height: auto; }
-@media (max-width: 760px) { .no3d-img { left: 8%; right: auto; width: 84%; top: 16%; } }
+.no3d-img { position: absolute; right: 5%; top: 20%; width: min(40%, 720px); height: auto; }
+.no3d-img ~ *, #top > .copy, #top > .keystats { z-index: 1; }
+@media (max-width: 760px) { .no3d-img { left: 20%; right: auto; width: 60%; top: 10%; } }
 /* thèmes de couleurs à tester (sélecteur en bas à gauche) */
 :root[data-theme="sable"] { --bg: #dfe9f5; --surface: #f9fbfe; --surface-2: #edf3fa; --ink: #0d2340; --ink-soft: #3d5473; --dim: #506785; --mute: #4a607d;
   --line: #c6d6e8; --line-2: #98b0cb; --accent: #b83c0a; --accent-ink: #ffffff; --view-hi: #f8fbff; --view-lo: #c9d9eb; --foot: #d0dfef; --shade: 13, 35, 64; --glass: color-mix(in srgb, var(--surface) 92%, transparent); color-scheme: light; scrollbar-color: var(--line-2) var(--bg); }
@@ -958,11 +974,15 @@ footer .logos .cl, :root[data-theme="sable"] footer .logos .sb { display: none; 
 /* 02 · Trajet du fluide (Fig. 2) : réutilise la mise en forme de la Fig. 6 */
 .gp-fig, .gp-calc, .gp-old { grid-column: 1 / -1; }
 .gp3d { aspect-ratio: 16 / 9; }
+.gp3d .em-hud { left: 14px; top: 14px; padding: 12px 16px 13px 12px; border-radius: var(--r-m); background: rgba(13, 16, 20, .82); border: 1px solid var(--line); }
+:root[data-theme="sable"] .gp3d .em-hud { background: var(--glass); border-color: var(--line-2); }
 .gp-chap { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 .gp-read { grid-template-columns: repeat(4, minmax(0, auto)); }
 .gp-read dd.gp-pbar { position: relative; width: 120px; height: 8px; margin-top: 7px; border-radius: 4px; background: var(--line-2); overflow: hidden; }
 .gp-pbar i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 4px; background: linear-gradient(90deg, #3f7dff, #9fe2ff 30%, #ffb340 70%, #ff5a24); background-size: 120px 100%; }
 .gp-legend { margin: 0; }
+.legend .gp-bar .grad { background: linear-gradient(90deg, #3f8dff, #ffb340 50%, #ff5a24); }
+@media (max-width: 760px) { .em3d.gp3d { aspect-ratio: auto; height: 610px; max-height: none; } .gp3d .em-hud-s { font-size: 13px; line-height: 1.4; } .gp3d .em-read.gp-read { grid-template-columns: repeat(2, minmax(0, 1fr)); } .gp3d .em-read div { padding: 5px 10px; } .gp3d .em-read dt { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .gp3d .em-read.gp-read div:nth-child(3) { border-left: 0; } .gp3d .em-read dd { font-size: 13px; white-space: nowrap; } }
 .gp-chart-v { fill: none; stroke: #6fc3ff; stroke-width: 1.6; }
 .gp-chart-c { stroke: var(--ink); stroke-width: 1; stroke-dasharray: 2 2; }
 .gp-chart-d { fill: var(--accent); }
@@ -977,7 +997,7 @@ footer .logos .cl, :root[data-theme="sable"] footer .logos .sb { display: none; 
 .em-steps .em-eq { font: 600 15px/1.5 var(--f-text); color: var(--ink); font-variant-numeric: tabular-nums lining-nums; }
 @media (max-width: 1100px) { .em-read { grid-template-columns: repeat(3, minmax(0, auto)); } .em-read div:nth-child(4) { border-left: 0; } }
 @media (max-width: 1000px) { .em-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } .em-calc { grid-template-columns: minmax(0, 1fr); } }
-@media (max-width: 900px) { .em-hud { right: 16px; top: 52px; } .em3d .drag-hint { top: 12px; right: auto; left: 16px; } .em3d .fig-no { top: 16px; } }
+@media (max-width: 900px) { .em-hud { right: 16px; top: 52px; } .gp3d .em-hud { left: 10px; right: 10px; top: 44px; padding: 10px 12px 10px 10px; } .em3d .drag-hint { top: 12px; right: auto; left: 16px; } .em3d .fig-no { top: 16px; } }
 @media (max-width: 760px) {
   .em3d { aspect-ratio: 4 / 5; } .em-hud-t { font-size: 16px; } .em-hud-s { font-size: 13px; }
   .em-read { left: 12px; right: 12px; bottom: 12px; grid-template-columns: repeat(3, minmax(0, 1fr)); } .em-read div { padding: 6px 10px; } .em-read div:nth-child(4) { border-left: 0; } .em-read dd { font-size: 13px; }
@@ -1232,12 +1252,18 @@ details.more > summary { transition: color .2s var(--ease); }
 <canvas id="stage" aria-hidden="true"></canvas>
 <div class="grain" aria-hidden="true"></div>
 <div id="board" inert></div>
+<script>
+/* le nom ne s'affiche dans la barre que lorsque le grand titre n'est plus visible */
+document.documentElement.classList.add('at-title');
+addEventListener('DOMContentLoaded', () => { const root = document.documentElement;
+  new IntersectionObserver(([e]) => root.classList.toggle('at-title', e.isIntersecting), { rootMargin: '-64px 0px 0px' }).observe(document.querySelector('#top h1')); });
+</script>
 <div id="bd-stage" hidden></div>
 <div id="tags" aria-hidden="true"></div>
 <div id="loader" role="status"><span data-l="fr">Chargement du modèle 3D</span><span data-l="en">Loading the 3D model</span> <span id="pct" class="num">0 %</span></div>
 
 <header class="bar">
-  <a class="wordmark" href="#top"><svg viewBox="-1 -1 102 102" aria-hidden="true"><path class="lg-a" fill-rule="evenodd" d="M83.7 16.2 79.8 13.3 76.0 11.0 71.6 8.8 67.5 7.3 61.9 5.8 57.5 5.2 55.0 5.0 54.5 4.9 48.9 4.9 48.3 5.0 46.9 5.0 43.6 5.4 39.3 6.3 35.5 7.3 31.7 8.7 26.6 11.1 23.5 13.0 20.2 15.3 17.3 17.6 14.1 20.6 11.1 24.1 9.3 26.5 6.1 31.3 3.7 36.2 2.3 39.7 0.8 44.9 0.1 49.1 0.1 50.1 0.0 50.7 0.0 55.7 0.1 56.2 0.1 57.2 0.7 60.9 1.6 64.3 3.1 68.4 5.0 72.3 7.5 76.3 10.4 80.0 13.2 83.1 16.4 85.8 19.9 88.3 21.9 89.5 22.4 89.6 19.8 86.6 17.6 83.7 15.3 80.0 13.2 76.0 12.3 73.9 11.1 70.6 10.2 66.7 9.7 64.1 9.6 61.4 9.4 60.9 9.4 57.6 9.6 57.1 9.7 54.8 10.4 50.9 11.3 47.7 12.5 44.5 14.6 40.0 16.1 37.5 17.4 35.4 20.0 32.1 23.9 28.1 27.6 25.1 31.7 22.5 36.2 20.3 41.6 18.5 45.9 17.7 48.3 17.4 49.9 17.4 50.4 17.2 55.0 17.4 58.4 17.8 62.4 18.7 65.9 19.8 68.5 20.8 71.5 22.4 75.6 25.0 78.8 27.6 81.4 30.3 83.9 33.7 86.0 37.5 86.9 39.8 87.7 42.7 88.3 45.9 88.3 46.8 88.4 47.3 88.4 50.4 88.2 52.6 87.4 55.9 86.7 58.0 85.3 61.2 83.5 64.0 81.9 66.0 79.4 68.6 77.3 70.3 75.2 71.7 72.4 73.2 70.8 73.8 68.0 74.6 65.5 75.1 64.2 75.1 63.6 75.2 61.5 75.1 58.6 74.5 56.7 73.9 55.6 73.3 53.6 72.0 51.5 70.1 49.5 67.2 48.7 65.5 48.0 62.5 48.0 60.1 48.3 58.7 48.8 57.3 49.9 55.4 51.5 53.9 53.6 52.8 54.7 52.5 56.3 52.3 57.8 52.6 58.5 52.9 59.3 53.4 60.3 54.4 60.7 55.0 60.9 56.2 61.2 56.3 61.5 56.2 62.1 55.5 62.8 53.8 62.8 51.9 62.2 50.2 61.3 48.7 60.3 47.7 59.2 46.9 57.9 46.3 56.4 45.8 54.9 45.5 52.3 45.5 50.5 45.9 47.2 47.0 45.5 47.9 43.5 49.4 41.7 51.1 40.9 52.1 39.1 55.3 38.5 56.8 37.9 58.8 37.6 61.0 37.6 63.4 38.0 66.2 39.2 70.2 41.4 74.5 43.7 77.7 45.3 79.5 47.1 81.1 50.1 83.3 53.9 85.1 56.2 85.9 58.9 86.6 61.8 87.0 66.3 87.0 66.8 86.9 67.8 86.9 71.1 86.3 74.4 85.4 78.4 83.7 81.3 82.1 83.8 80.5 86.9 78.2 89.8 75.5 92.0 72.9 93.2 71.3 95.2 68.1 97.0 64.6 98.7 59.6 99.5 56.1 100.1 51.3 100.1 48.0 100.0 47.5 100.0 46.2 99.7 43.8 98.5 38.6 97.0 34.2 95.0 29.9 93.3 27.1 90.4 23.1 86.8 19.1Z"/><path class="lg-b" fill-rule="evenodd" d="M44.4 25.2 41.7 25.9 38.0 27.2 34.9 28.7 33.3 29.7 31.1 31.1 28.1 33.5 25.5 36.1 22.8 39.6 20.8 42.9 19.6 45.2 18.3 48.3 17.4 51.5 16.9 54.1 16.4 57.2 16.4 61.6 17.0 65.4 17.7 68.0 19.4 72.7 21.2 76.0 23.1 78.9 26.1 82.7 28.6 85.2 32.2 88.1 36.0 90.5 38.7 91.8 42.6 93.3 46.0 94.3 48.9 94.8 51.1 95.1 52.4 95.1 52.9 95.2 57.1 95.2 57.6 95.1 59.9 95.0 60.3 94.7 59.9 94.5 58.0 94.1 54.9 93.3 50.7 91.7 47.2 89.9 44.7 88.2 42.4 86.5 39.1 83.4 36.0 79.8 34.7 78.0 33.4 75.7 32.0 72.9 31.2 71.1 29.8 66.3 29.4 63.5 29.2 59.7 29.5 57.2 30.2 53.8 31.3 50.7 33.3 46.7 35.6 43.6 38.8 40.5 41.1 38.9 42.8 38.0 45.3 36.9 46.7 36.5 48.9 36.0 51.1 35.8 54.2 35.9 56.7 36.4 60.5 37.7 62.7 38.9 64.6 40.3 66.1 41.6 67.3 43.2 68.2 44.4 69.1 46.3 69.9 48.7 70.2 50.9 70.1 52.9 69.3 55.7 68.4 57.6 67.4 58.9 66.4 59.9 65.4 60.7 64.6 61.1 62.4 61.8 60.8 61.8 60.0 61.7 58.5 61.1 57.6 60.3 56.9 59.3 56.6 59.1 56.4 59.3 56.0 60.0 55.8 60.7 55.8 61.7 56.3 63.2 56.9 64.2 57.7 65.1 59.2 66.3 60.4 66.9 62.4 67.4 63.6 67.5 65.9 67.4 68.1 66.9 69.5 66.3 71.6 65.3 72.9 64.4 74.5 63.2 76.0 61.7 77.8 59.2 79.5 55.7 80.0 54.2 80.5 52.1 80.7 49.9 80.7 48.0 80.3 44.8 79.4 41.6 78.4 39.4 77.1 36.9 76.1 35.5 74.4 33.6 72.9 32.1 69.9 29.7 68.0 28.6 65.0 27.1 61.3 25.7 58.5 25.1 56.0 24.7 53.0 24.5 52.5 24.4 50.7 24.4 50.1 24.5 47.6 24.7Z"/></svg><span data-l="fr">Compresseur <span class="w2">scroll</span></span><span data-l="en">Scroll <span class="w2">compressor</span></span></a>
+  <a class="wordmark" aria-label="Compresseur scroll" href="#top"><svg viewBox="-1 -1 102 102" aria-hidden="true"><path class="lg-a" fill-rule="evenodd" d="M83.7 16.2 79.8 13.3 76.0 11.0 71.6 8.8 67.5 7.3 61.9 5.8 57.5 5.2 55.0 5.0 54.5 4.9 48.9 4.9 48.3 5.0 46.9 5.0 43.6 5.4 39.3 6.3 35.5 7.3 31.7 8.7 26.6 11.1 23.5 13.0 20.2 15.3 17.3 17.6 14.1 20.6 11.1 24.1 9.3 26.5 6.1 31.3 3.7 36.2 2.3 39.7 0.8 44.9 0.1 49.1 0.1 50.1 0.0 50.7 0.0 55.7 0.1 56.2 0.1 57.2 0.7 60.9 1.6 64.3 3.1 68.4 5.0 72.3 7.5 76.3 10.4 80.0 13.2 83.1 16.4 85.8 19.9 88.3 21.9 89.5 22.4 89.6 19.8 86.6 17.6 83.7 15.3 80.0 13.2 76.0 12.3 73.9 11.1 70.6 10.2 66.7 9.7 64.1 9.6 61.4 9.4 60.9 9.4 57.6 9.6 57.1 9.7 54.8 10.4 50.9 11.3 47.7 12.5 44.5 14.6 40.0 16.1 37.5 17.4 35.4 20.0 32.1 23.9 28.1 27.6 25.1 31.7 22.5 36.2 20.3 41.6 18.5 45.9 17.7 48.3 17.4 49.9 17.4 50.4 17.2 55.0 17.4 58.4 17.8 62.4 18.7 65.9 19.8 68.5 20.8 71.5 22.4 75.6 25.0 78.8 27.6 81.4 30.3 83.9 33.7 86.0 37.5 86.9 39.8 87.7 42.7 88.3 45.9 88.3 46.8 88.4 47.3 88.4 50.4 88.2 52.6 87.4 55.9 86.7 58.0 85.3 61.2 83.5 64.0 81.9 66.0 79.4 68.6 77.3 70.3 75.2 71.7 72.4 73.2 70.8 73.8 68.0 74.6 65.5 75.1 64.2 75.1 63.6 75.2 61.5 75.1 58.6 74.5 56.7 73.9 55.6 73.3 53.6 72.0 51.5 70.1 49.5 67.2 48.7 65.5 48.0 62.5 48.0 60.1 48.3 58.7 48.8 57.3 49.9 55.4 51.5 53.9 53.6 52.8 54.7 52.5 56.3 52.3 57.8 52.6 58.5 52.9 59.3 53.4 60.3 54.4 60.7 55.0 60.9 56.2 61.2 56.3 61.5 56.2 62.1 55.5 62.8 53.8 62.8 51.9 62.2 50.2 61.3 48.7 60.3 47.7 59.2 46.9 57.9 46.3 56.4 45.8 54.9 45.5 52.3 45.5 50.5 45.9 47.2 47.0 45.5 47.9 43.5 49.4 41.7 51.1 40.9 52.1 39.1 55.3 38.5 56.8 37.9 58.8 37.6 61.0 37.6 63.4 38.0 66.2 39.2 70.2 41.4 74.5 43.7 77.7 45.3 79.5 47.1 81.1 50.1 83.3 53.9 85.1 56.2 85.9 58.9 86.6 61.8 87.0 66.3 87.0 66.8 86.9 67.8 86.9 71.1 86.3 74.4 85.4 78.4 83.7 81.3 82.1 83.8 80.5 86.9 78.2 89.8 75.5 92.0 72.9 93.2 71.3 95.2 68.1 97.0 64.6 98.7 59.6 99.5 56.1 100.1 51.3 100.1 48.0 100.0 47.5 100.0 46.2 99.7 43.8 98.5 38.6 97.0 34.2 95.0 29.9 93.3 27.1 90.4 23.1 86.8 19.1Z"/><path class="lg-b" fill-rule="evenodd" d="M44.4 25.2 41.7 25.9 38.0 27.2 34.9 28.7 33.3 29.7 31.1 31.1 28.1 33.5 25.5 36.1 22.8 39.6 20.8 42.9 19.6 45.2 18.3 48.3 17.4 51.5 16.9 54.1 16.4 57.2 16.4 61.6 17.0 65.4 17.7 68.0 19.4 72.7 21.2 76.0 23.1 78.9 26.1 82.7 28.6 85.2 32.2 88.1 36.0 90.5 38.7 91.8 42.6 93.3 46.0 94.3 48.9 94.8 51.1 95.1 52.4 95.1 52.9 95.2 57.1 95.2 57.6 95.1 59.9 95.0 60.3 94.7 59.9 94.5 58.0 94.1 54.9 93.3 50.7 91.7 47.2 89.9 44.7 88.2 42.4 86.5 39.1 83.4 36.0 79.8 34.7 78.0 33.4 75.7 32.0 72.9 31.2 71.1 29.8 66.3 29.4 63.5 29.2 59.7 29.5 57.2 30.2 53.8 31.3 50.7 33.3 46.7 35.6 43.6 38.8 40.5 41.1 38.9 42.8 38.0 45.3 36.9 46.7 36.5 48.9 36.0 51.1 35.8 54.2 35.9 56.7 36.4 60.5 37.7 62.7 38.9 64.6 40.3 66.1 41.6 67.3 43.2 68.2 44.4 69.1 46.3 69.9 48.7 70.2 50.9 70.1 52.9 69.3 55.7 68.4 57.6 67.4 58.9 66.4 59.9 65.4 60.7 64.6 61.1 62.4 61.8 60.8 61.8 60.0 61.7 58.5 61.1 57.6 60.3 56.9 59.3 56.6 59.1 56.4 59.3 56.0 60.0 55.8 60.7 55.8 61.7 56.3 63.2 56.9 64.2 57.7 65.1 59.2 66.3 60.4 66.9 62.4 67.4 63.6 67.5 65.9 67.4 68.1 66.9 69.5 66.3 71.6 65.3 72.9 64.4 74.5 63.2 76.0 61.7 77.8 59.2 79.5 55.7 80.0 54.2 80.5 52.1 80.7 49.9 80.7 48.0 80.3 44.8 79.4 41.6 78.4 39.4 77.1 36.9 76.1 35.5 74.4 33.6 72.9 32.1 69.9 29.7 68.0 28.6 65.0 27.1 61.3 25.7 58.5 25.1 56.0 24.7 53.0 24.5 52.5 24.4 50.7 24.4 50.1 24.5 47.6 24.7Z"/></svg><span class="wm-t"><span data-l="fr">Compresseur <span class="w2">scroll</span></span><span data-l="en">Scroll <span class="w2">compressor</span></span></span></a>
   <nav class="links" aria-label="Sections">
     <a href="#circuit" data-nav="circuit"><span data-l="fr">Dans la voiture</span><span data-l="en">In the car</span></a>
     <a href="#principe" data-nav="principe"><span data-l="fr">Fonctionnement</span><span data-l="en">How it works</span></a>
@@ -1257,20 +1283,10 @@ details.more > summary { transition: color .2s var(--ease); }
 </header>
 
 <main id="story">
-  <section class="act board" id="top" data-key="board">
-    <div class="copy" id="bd-copy">
-      <div id="bd-intro">
-        <h1><span data-l="fr">Compresseur scroll</span><span data-l="en">Scroll compressor</span></h1>
-        <p class="bd-go" aria-hidden="true"><svg viewBox="0 0 16 22"><path d="M8 1v18M2 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></p>
-      </div>
-      <div id="bd-card" hidden></div>
-    </div>
-  </section>
-
-  <section class="act hero whole" data-key="whole" data-anchor="0.76">
+  <section class="act hero" id="top" data-key="hero">
     <div class="copy">
-      <h2><span data-l="fr">Le cœur de la climatisation <span class="dim">automobile.</span></span><span data-l="en">The heart of automotive <span class="dim">air conditioning.</span></span></h2>
-      <p class="sub"><span data-l="fr">Deux volutes, aucun piston, une compression quasi continue.</span><span data-l="en">Two scrolls, no piston, almost continuous compression.</span></p>
+      <h1><span data-l="fr">Compresseur scroll</span><span data-l="en">Scroll compressor</span></h1>
+      <p class="sub"><span data-l="fr">Le cœur de la climatisation automobile. Deux volutes, aucun piston, une compression quasi continue.</span><span data-l="en">The heart of automotive air conditioning. Two scrolls, no piston, almost continuous compression.</span></p>
       <div class="cta-row">
         <a class="btn btn-ghost" href="#principe"><span data-l="fr">Comment il comprime</span><span data-l="en">How it compresses</span></a>
       </div>
@@ -1299,7 +1315,14 @@ details.more > summary { transition: color .2s var(--ease); }
     </div>
   </section>
 
-  <section class="act trail" data-key="core">
+  <section class="act board" data-key="board">
+    <div class="copy" id="bd-copy">
+      <div id="bd-intro"><h2 class="bd-sr"><span data-l="fr">Toutes les pièces</span><span data-l="en">All the parts</span></h2></div>
+      <div id="bd-card" hidden></div>
+    </div>
+  </section>
+
+  <section class="act trail" data-key="core" data-anchor="0.72">
     <div class="copy">
       <h2><span data-l="fr">Deux spirales. <span class="dim">Aucun piston.</span></span><span data-l="en">Two spirals. <span class="dim">No piston.</span></span></h2>
       <p><span data-l="fr">La <strong>volute mobile</strong> décrit un petit cercle contre la <strong>volute fixe</strong>, sans jamais tourner sur elle-même. Le gaz piégé entre les deux est poussé vers le centre et comprimé, en continu.</span><span data-l="en">The <strong>orbiting scroll</strong> travels in a small circle against the <strong>fixed scroll</strong>, without ever rotating about its own axis. The gas trapped between them is pushed towards the centre and compressed, continuously.</span></p>
@@ -1353,12 +1376,14 @@ details.more > summary { transition: color .2s var(--ease); }
           <span class="lp-hud-n" id="lp-hud-n">1</span>
           <span class="lp-hud-t" id="lp-hud-t"></span>
           <span class="lp-hud-s" id="lp-hud-s"></span>
+          <span class="lp-hud-d" id="lp-hud-d"></span>
         </div>
         <p class="sc-msg" id="lp-msg" hidden></p>
       </div>
       <div class="lp-bar">
         <button type="button" class="btn btn-ghost btn-sm" id="lp-play" aria-pressed="false">Pause</button>
         <button type="button" class="btn btn-ghost btn-sm" id="lp-xray" aria-pressed="true"><span data-l="fr">Moteur transparent</span><span data-l="en">See-through engine</span></button>
+        <button type="button" class="btn btn-ghost btn-sm" id="lp-names" aria-pressed="false"><span data-l="fr">Nom des pièces</span><span data-l="en">Part names</span></button>
         <ul class="legend">
           <li><span class="lg-dot" style="--c1:#ff5a24;--c2:#ffb340"></span><span data-l="fr">Fluide haute pression</span><span data-l="en">High-pressure refrigerant</span></li>
           <li><span class="lg-dot" style="--c1:#9fe2ff;--c2:#3f7dff"></span><span data-l="fr">Fluide basse pression</span><span data-l="en">Low-pressure refrigerant</span></li>
@@ -1367,7 +1392,7 @@ details.more > summary { transition: color .2s var(--ease); }
           <li><span class="lg-drop"></span><span data-l="fr">Goutte suivie</span><span data-l="en">Highlighted droplet</span></li>
         </ul>
       </div>
-      <p class="fig-note"><span class="fig-cap"><span data-l="fr">Fig. 1 · Circuit de climatisation</span><span data-l="en">Fig. 1 · Air-conditioning circuit</span></span><span data-l="fr">Compresseur issu de la maquette CAO, autres composants simplifiés. Glissez pour tourner la vue.</span><span data-l="en">Compressor from the CAD model, other parts simplified. Drag to rotate the view.</span></p>
+      <p class="fig-note"><span class="fig-cap"><span data-l="fr">Fig. 1 · Circuit de climatisation</span><span data-l="en">Fig. 1 · Air-conditioning circuit</span></span><span data-l="fr">Compresseur issu de la maquette CAO. Les autres pièces de la voiture sont représentatives et leur position est indicative. Glissez pour tourner la vue.</span><span data-l="en">Compressor from the CAD model. The other parts of the car are representative and their positions are indicative. Drag to rotate the view.</span></p>
     </figure>
     <p class="step-desc" id="lp-desc" aria-live="polite"></p>
     <ol class="lp-steps" id="lp-steps">
@@ -1416,18 +1441,18 @@ details.more > summary { transition: color .2s var(--ease); }
       <ul class="legend gp-legend">
         <li><span class="lg-dot" style="--c1:#9fe2ff;--c2:#3f7dff"></span><span data-l="fr">Vapeur basse pression (froide)</span><span data-l="en">Low-pressure vapour (cold)</span></li>
         <li><span class="lg-dot" style="--c1:#ff5a24;--c2:#ffb340"></span><span data-l="fr">Vapeur haute pression (chaude)</span><span data-l="en">High-pressure vapour (hot)</span></li>
-        <li class="lg-bar"><span data-l="fr">poche : basse pression</span><span data-l="en">pocket: low pressure</span><span class="grad"></span><span data-l="fr">haute pression</span><span data-l="en">high pressure</span></li>
+        <li class="lg-bar gp-bar"><span data-l="fr">poche : basse pression</span><span data-l="en">pocket: low pressure</span><span class="grad"></span><span data-l="fr">haute pression</span><span data-l="en">high pressure</span></li>
       </ul>
       <p class="fig-note"><span class="fig-cap"><span data-l="fr">Fig. 2 · Trajet du fluide dans le compresseur</span><span data-l="en">Fig. 2 · Path of the refrigerant through the compressor</span></span><span data-l="fr">Maquette CAO réelle, couleurs des classes d'équivalence. Les poches sont calculées à partir de la coupe réelle des deux volutes. Particules et levée du clapet : représentation de principe.</span><span data-l="en">Real CAD model, in the equivalence class colours. The pockets are computed from the real cross-section of the two scrolls. Particles and valve lift: illustrative only.</span></p>
     </figure>
-    <details class="more gp-calc"><summary><span data-l="fr">Volume des poches : calcul sur la maquette</span><span data-l="en">Pocket volume: calculation on the CAD model</span><span class="c"><span data-l="fr">≈ 77 cm³ par tour</span><span data-l="en">≈ 77 cm³ per revolution</span></span></summary>
+    <details class="more gp-calc"><summary><span data-l="fr">Volume des poches : calcul sur la maquette</span><span data-l="en">Pocket volume: calculation on the CAD model</span><span class="c"><span data-l="fr">≈ 85 cm³ par tour</span><span data-l="en">≈ 85 cm³ per revolution</span></span></summary>
       <div class="gp-calc-in">
         <ol class="em-steps">
-          <li><h4><span data-l="fr">Coupe des deux volutes</span><span data-l="en">Cross-section of the two scrolls</span></h4><p><span data-l="fr">On coupe les volutes de la maquette CAO à mi-hauteur des spirales, perpendiculairement à l'arbre. On obtient les deux profils en spirale.</span><span data-l="en">The CAD scrolls are cut halfway up the spirals, at right angles to the shaft. This gives the two spiral profiles.</span></p></li>
-          <li><h4><span data-l="fr">Rayon d'orbite</span><span data-l="en">Orbit radius</span></h4><p><span data-l="fr">On cherche le plus grand cercle que peut décrire la volute mobile sans traverser la volute fixe : <strong>e ≈ 5 mm</strong>. C'est l'excentricité de l'arbre.</span><span data-l="en">We look for the largest circle the orbiting scroll can travel round without passing through the fixed scroll: <strong>e ≈ 5 mm</strong>. This is the eccentricity of the shaft.</span></p></li>
-          <li><h4><span data-l="fr">Aire des poches, tour par tour</span><span data-l="en">Pocket area, turn by turn</span></h4><p><span data-l="fr">Tous les 2° de rotation de l'arbre, on calcule l'aire de chaque poche fermée. Une poche se ferme avec <strong>≈ 1177 mm²</strong> et s'ouvre sur le centre avec <strong>≈ 620 mm²</strong>, un peu moins d'un tour plus tard.</span><span data-l="en">Every 2° of shaft rotation, the area of each closed pocket is computed. A pocket closes at <strong>≈ 1,177 mm²</strong> and opens onto the centre at <strong>≈ 620 mm²</strong>, a little less than one turn later.</span></p></li>
-          <li><h4><span data-l="fr">Volume = aire × hauteur</span><span data-l="en">Volume = area × height</span></h4><p><span data-l="fr">Hauteur des spirales entre les deux plateaux : h ≈ 32,9 mm. Une poche fermée contient donc ≈ 38,7 cm³, puis ≈ 20,4 cm³ au refoulement : le volume est divisé par <strong>≈ 1,9</strong> (rapport volumétrique).</span><span data-l="en">Height of the spirals between the two base plates: h ≈ 32.9 mm. A closed pocket therefore holds ≈ 38.7 cm³, then ≈ 20.4 cm³ at discharge: the volume is reduced by a factor of <strong>≈ 1.9</strong> (built-in volume ratio).</span></p></li>
-          <li><h4><span data-l="fr">Cylindrée</span><span data-l="en">Displacement</span></h4><p><span data-l="fr">Deux poches se ferment à chaque tour (une de chaque côté) : V ≈ 2 × 38,7 ≈ <strong>77 cm³ par tour</strong>.</span><span data-l="en">Two pockets close on every turn (one on each side): V ≈ 2 × 38.7 ≈ <strong>77 cm³ per revolution</strong>.</span></p></li>
+          <li><h4><span data-l="fr">Coupe des deux volutes</span><span data-l="en">Cross-section of the two scrolls</span></h4><p><span data-l="fr">On coupe les volutes de la maquette CAO à mi-hauteur des spirales, perpendiculairement à l'arbre. On obtient les deux profils en spirale, dont on lisse les facettes.</span><span data-l="en">The CAD scrolls are cut halfway up the spirals, at right angles to the shaft. This gives the two spiral profiles, whose facets are smoothed.</span></p></li>
+          <li><h4><span data-l="fr">Rayon d'orbite</span><span data-l="en">Orbit radius</span></h4><p><span data-l="fr">On cherche le plus grand cercle que peut décrire la volute mobile sans traverser la volute fixe : <strong>e ≈ 5,35 mm</strong>. La bague excentrée de la maquette donne presque la même valeur : 5,4 mm.</span><span data-l="en">We look for the largest circle the orbiting scroll can travel round without passing through the fixed scroll: <strong>e ≈ 5.35 mm</strong>. The eccentric bush of the CAD model gives almost the same value: 5.4 mm.</span></p></li>
+          <li><h4><span data-l="fr">Aire des poches, tour par tour</span><span data-l="en">Pocket area, turn by turn</span></h4><p><span data-l="fr">Tous les 2° de rotation de l'arbre, on calcule l'aire de chaque poche fermée. Une poche se ferme avec <strong>≈ 1300 mm²</strong> et s'ouvre sur le centre avec <strong>≈ 700 mm²</strong>, un peu moins d'un tour plus tard.</span><span data-l="en">Every 2° of shaft rotation, the area of each closed pocket is computed. A pocket closes at <strong>≈ 1,300 mm²</strong> and opens onto the centre at <strong>≈ 700 mm²</strong>, a little less than one turn later.</span></p></li>
+          <li><h4><span data-l="fr">Volume = aire × hauteur</span><span data-l="en">Volume = area × height</span></h4><p><span data-l="fr">Hauteur des spirales entre les deux plateaux : h ≈ 32,9 mm. Une poche fermée contient donc ≈ 42,6 cm³, puis ≈ 23 cm³ au refoulement : le volume est divisé par <strong>≈ 1,85</strong> (rapport volumétrique).</span><span data-l="en">Height of the spirals between the two base plates: h ≈ 32.9 mm. A closed pocket therefore holds ≈ 42.6 cm³, then ≈ 23 cm³ at discharge: the volume is reduced by a factor of <strong>≈ 1.85</strong> (built-in volume ratio).</span></p></li>
+          <li><h4><span data-l="fr">Cylindrée</span><span data-l="en">Displacement</span></h4><p><span data-l="fr">Deux poches se ferment à chaque tour (une de chaque côté) : V ≈ 2 × 42,6 ≈ <strong>85 cm³ par tour</strong>.</span><span data-l="en">Two pockets close on every turn (one on each side): V ≈ 2 × 42.6 ≈ <strong>85 cm³ per revolution</strong>.</span></p></li>
         </ol>
         <p class="em-fn"><span data-l="fr">Estimation géométrique : jeux de fonctionnement et finesse du maillage CAO non pris en compte (quelques %). Valeur à confirmer par une mesure ou la documentation du fabricant.</span><span data-l="en">Geometric estimate: running clearances and the coarseness of the CAD mesh are not taken into account (a few %). To be confirmed by measurement or the manufacturer's documentation.</span></p>
       </div>
@@ -1701,8 +1726,8 @@ details.more > summary { transition: color .2s var(--ease); }
         <div><dt><span data-l="fr">Entraînement</span><span data-l="en">Drive</span></dt><dd><span data-l="fr">Poulie à courroie</span><span data-l="en">Belt pulley</span><small><span data-l="fr">avec embrayage électromagnétique</span><span data-l="en">with electromagnetic clutch</span></small></dd></div>
         <div><dt><span data-l="fr">Encombrement</span><span data-l="en">Overall size</span></dt><dd class="dims-total num"></dd></div>
         <div><dt><span data-l="fr">Composition</span><span data-l="en">Composition</span></dt><dd class="num"><span data-l="fr">52 pièces</span><span data-l="en">52 parts</span><small><span data-l="fr">40 références</span><span data-l="en">40 distinct parts</span></small></dd></div>
-        <div><dt><span data-l="fr">Cylindrée (estimée)</span><span data-l="en">Displacement (estimated)</span></dt><dd class="num">≈ 77 cm³<small><span data-l="fr">par tour, calculée sur la CAO (partie Fonctionnement)</span><span data-l="en">per revolution, computed from the CAD model (How it works section)</span></small></dd></div>
-        <div><dt><span data-l="fr">Rapport volumétrique</span><span data-l="en">Built-in volume ratio</span></dt><dd class="num">≈ <span data-l="fr">1,9</span><span data-l="en">1.9</span><small><span data-l="fr">38,7 → 20,4 cm³ par poche</span><span data-l="en">38.7 → 20.4 cm³ per pocket</span></small></dd></div>
+        <div><dt><span data-l="fr">Cylindrée (estimée)</span><span data-l="en">Displacement (estimated)</span></dt><dd class="num">≈ 85 cm³<small><span data-l="fr">par tour, calculée sur la CAO (partie Fonctionnement)</span><span data-l="en">per revolution, computed from the CAD model (How it works section)</span></small></dd></div>
+        <div><dt><span data-l="fr">Rapport volumétrique</span><span data-l="en">Built-in volume ratio</span></dt><dd class="num">≈ <span data-l="fr">1,85</span><span data-l="en">1.85</span><small><span data-l="fr">42,6 → 23 cm³ par poche</span><span data-l="en">42.6 → 23 cm³ per pocket</span></small></dd></div>
         <div><dt><span data-l="fr">Bobine d'embrayage</span><span data-l="en">Clutch coil</span></dt><dd class="num">12 V · <span data-l="fr">3,33 A</span><span data-l="en">3.33 A</span><small><span data-l="fr">R = 3,57 Ω, 40 W</span><span data-l="en">R = 3.57 Ω, 40 W</span></small></dd></div>
         <div><dt><span data-l="fr">Couple transmissible</span><span data-l="en">Transmittable torque</span></dt><dd class="num">≈ 10 N·m<small><span data-l="fr">force de plaquage ≈ 2330 N à 12 V (extrapolée)</span><span data-l="en">clamping force ≈ 2,330 N at 12 V (extrapolated)</span></small></dd></div>
         <div><dt><span data-l="fr">Volume de matière</span><span data-l="en">Material volume</span></dt><dd class="vol-total num"></dd></div>
@@ -1979,9 +2004,10 @@ try {
 } catch (e) {
   loaderEl.innerHTML = T("La 3D n'est pas disponible sur cet appareil.", '3D is not available on this device.');
   document.querySelectorAll('[data-explore]').forEach((b) => (b.disabled = true));
-  // sans 3D : image fixe du compresseur à la place de la planche
+  // sans 3D : image fixe du compresseur
   $('#top').style.position = 'relative';
   if (innerWidth <= 760) { loaderEl.style.bottom = 'auto'; loaderEl.style.top = '76px'; }
+  document.querySelector('.act.board').style.display = 'none';
   $('#top').insertAdjacentHTML('beforeend', '<img class="no3d-img" src="compresseur_poster.png" alt="Compresseur scroll" width="1200" height="1064">');
   document.querySelectorAll('.explode [data-count]').forEach((n) => (n.textContent = n.dataset.count));
 }
@@ -2010,9 +2036,16 @@ if (renderer) {
   scene.add(root);
 
   // couleurs : classe d'équivalence (vitrine et explorateur) ou sous-ensemble (bouton de l'explorateur)
+  const CUTSET = new Set(['CS-Volute-Fixe', 'CS-Volute-Mobile', 'CS-Feuille-Metal-VF', 'CS-Feuille-Metal-VM', 'CS-Patin-VF', 'CS-Patin-VM']);
   function material(base) {
     const s = lookFor(base);
     const m = new THREE.MeshStandardMaterial({ color: s.color, metalness: s.metalness, roughness: s.roughness, envMapIntensity: 1 });
+    if (CUTSET.has(base)) { // l'intérieur de la matière coupée est peint en aplat : la section se lit comme sur une vue en coupe
+      const cap = new THREE.Color(/VM|Mobile/.test(base) ? '#17b69c' : '#f2f5f9').convertLinearToSRGB();
+      m.side = THREE.DoubleSide; m.clippingPlanes = [plane];
+      m.onBeforeCompile = (sh) => { sh.uniforms.uCap = { value: cap }; sh.fragmentShader = 'uniform vec3 uCap;\n' + sh.fragmentShader.replace('#include <dithering_fragment>', '#include <dithering_fragment>\n if (!gl_FrontFacing) gl_FragColor = vec4(uCap, gl_FragColor.a);'); };
+      m.customProgramCacheKey = () => 'cap';
+    }
     m.userData = { cls: new THREE.Color(s.color), group: new THREE.Color(colorFor(base)), m0: s.metalness, r0: s.roughness };
     return m;
   }
@@ -2033,17 +2066,18 @@ if (renderer) {
   const CORE = ['CS-Volute-Fixe', 'CS-Volute-Mobile', 'CS-Feuille-Metal-VF', 'CS-Feuille-Metal-VM', 'CS-Patin-VF', 'CS-Patin-VM'];
   const SHAFT = ['CS-Axe-Excentrique', 'CS-Masse-Inertie', 'CS-Masselotte', 'CS-Roulmt-axe-excentrique', 'CS-Vis-CHC-M4x16', 'CS-Circlips-Ext-10', 'CS-Volute-Mobile', 'CS-Roulmt-35-47'];
   const CLUTCH = ['CS-Poulie-Friction', 'CS-Embrayage', 'CS-Electro-Aimant', 'CS-Roulmt-35-52', 'CS-Circlips-Ext33', 'CS-Circlips-Ext-46', 'CS-Ecrou-M8'];
+  const FRONT = [...CLUTCH, ...SHAFT.filter((b) => b !== 'CS-Volute-Mobile'), 'CS-Billes', 'CS-Rond-Guide-bille', 'CS-Grande-Rondelle', 'CS-Couvercle'];
   const SCENES = {
+    hero: {},
     board: {},
-    whole: {},
     explode: {},
-    core: { focus: CORE, labels: ['CS-Volute-Fixe', 'CS-Volute-Mobile'], hl: ['CS-Volute-Mobile'] },
-    shaft: { focus: SHAFT, labels: ['CS-Axe-Excentrique', 'CS-Masse-Inertie', 'CS-Masselotte', 'CS-Volute-Mobile'], labelsM: ['CS-Axe-Excentrique', 'CS-Volute-Mobile'], hl: ['CS-Axe-Excentrique'] },
-    clutch: { focus: CLUTCH, labels: ['CS-Poulie-Friction', 'CS-Embrayage', 'CS-Electro-Aimant'], labelsM: ['CS-Poulie-Friction', 'CS-Electro-Aimant'], hl: ['CS-Embrayage'] },
+    core: { focus: CORE, labels: ['CS-Volute-Fixe', 'CS-Volute-Mobile'], hl: ['CS-Volute-Mobile'], spin: 1, cut: 1, hide: FRONT, at: { 'CS-Volute-Fixe': [-48, 6, 45, -26], 'CS-Volute-Mobile': [40, -2, 45, 40] } },
+    shaft: { focus: SHAFT, labels: ['CS-Axe-Excentrique', 'CS-Masse-Inertie', 'CS-Masselotte', 'CS-Volute-Mobile'], labelsM: ['CS-Axe-Excentrique', 'CS-Volute-Mobile'], hl: ['CS-Axe-Excentrique'], spin: 1, hide: CLUTCH, at: { 'CS-Volute-Mobile': [40, -20, 30, 74], 'CS-Masse-Inertie': [0, -26, 8, -150], 'CS-Masselotte': [21, 0, -26.5, 150, 1], 'CS-Axe-Excentrique': [0, 0, -72, 40] } },
+    clutch: { focus: CLUTCH, labels: ['CS-Poulie-Friction', 'CS-Embrayage', 'CS-Electro-Aimant'], labelsM: ['CS-Poulie-Friction', 'CS-Electro-Aimant'], hl: ['CS-Embrayage'], at: { 'CS-Electro-Aimant': [46, 0, -40], 'CS-Poulie-Friction': [-46, 0, -56, -30], 'CS-Embrayage': [46, 0, -70] } },
     end: {},
   };
 
-  const cur = { e: 0, g: 0, tx: 0, ty: 0, tz: 0, dist: 600, az: 32, el: 16, ox: -0.2, oy: 0 };
+  const cur = { e: 0, g: 0, o: 0, c: 0, tx: 0, ty: 0, tz: 0, dist: 600, az: 32, el: 16, ox: -0.2, oy: 0 };
   const tgt = { ...cur };
   let keys = [], fScroll = 0, needs = true, lastT = performance.now();
   const time0 = performance.now();
@@ -2067,18 +2101,33 @@ if (renderer) {
     return anchors.length - 1;
   }
 
-  // e : éclatement (0 monté, 1 éclaté) ; g : planche (0 éclaté, 1 pièces posées à plat).
-  // Dans la vitrine les pièces partent l'une après l'autre, de la poulie vers le corps, et reviennent dans l'ordre inverse.
-  function applyExplode(e, g = 0) {
-    const lag = ex.on ? 0.3 : 0.55;
+  // e : éclatement (0 monté, 1 éclaté) ; o : ouverture de l'embrayage seul, le reste étant monté.
+  // g : pièces rangées à plat (0 sur l'arbre, 1 toutes affichées).
+  // Les pièces partent l'une après l'autre, de la poulie vers le corps, et reviennent dans l'ordre inverse.
+  // th : angle de l'arbre. L'arbre tourne, la volute mobile orbite (rayon et centre mesurés sur la CAO, comme la Fig. 2).
+  const ORB = { cx: 5.345, cy: 0.22, e: 5.35, t0: 182.4 * Math.PI / 180 };
+  const Z = new THREE.Vector3(0, 0, 1), qz = new THREE.Quaternion();
+  let th = 0;
+  function applyExplode(e, g = 0, o = 0) {
+    const lag = ex.on ? 0.3 : 0.55, w = Math.min(1, th / 0.4);
+    const dx = w * (ORB.cx + ORB.e * Math.cos(ORB.t0 + th)), dy = w * (ORB.cy + ORB.e * Math.sin(ORB.t0 + th));
+    qz.setFromAxisAngle(Z, th);
     for (const it of insts) {
       const k = it.k * lag, t = easeIO(clamp((e - k) / (1 - k), 0, 1));
-      it.o.position.copy(it.p0).addScaledVector(it.d, t);
+      if (it.posed) { it.o.quaternion.copy(it.q0); it.o.scale.copy(it.s0); it.posed = false; }
+      it.o.position.copy(it.p0);
+      if (it.mv === 'rot') { it.o.position.applyQuaternion(qz); it.o.quaternion.copy(qz).multiply(it.q0); }
+      else if (it.mv === 'orb') { it.o.position.x += dx; it.o.position.y += dy; }
+      it.o.position.addScaledVector(it.d, t);
+      if (it.lo) it.o.position.z += it.lo * o * (1 - t);
       if (it.pop > 1e-3) it.o.position.addScaledVector(it.dn, POP * it.pop);
       if (g > 1e-4 && it.cell) board.pose(it, g);
-      else if (it.posed) { it.o.quaternion.copy(it.q0); it.o.scale.copy(it.s0); it.posed = false; }
     }
   }
+  /* coupe des volutes : un plan perpendiculaire à l'arbre avance de la face avant jusqu'au milieu des spirales (z = 45 en repère CAO, comme la Fig. 2) */
+  const CUTX = -45, CUTX0 = 40, plane = new THREE.Plane(new THREE.Vector3(-1, 0, 0), 1e6);
+  renderer.localClippingEnabled = true;
+  function setCut(c) { plane.constant = c < 1e-3 ? 1e6 : lerp(CUTX0, CUTX, c); }
   function boxOf(list) {
     const b = new THREE.Box3(), tmp = new THREE.Box3();
     root.updateMatrixWorld(true);
@@ -2093,6 +2142,7 @@ if (renderer) {
 
   function buildKeys() {
     const m = mobileQ.matches;
+    const th1 = th; th = 0; // cadrages calculés arbre à l'angle zéro
     applyExplode(0); const bA = boxOf(insts);
     applyExplode(1); const bE = boxOf(insts);
     const fit = (box, az, el, aw, ah, extra = {}) => {
@@ -2104,51 +2154,62 @@ if (renderer) {
     keys = steps.map((s) => {
       const k = s.dataset.key, sc = SCENES[k] || {};
       let K;
-      if (k === 'whole') { K = fit(bA, 32, 16, m ? AW : 0.46, AH, { e: 0, ...side(-0.24) }); K.dist *= m ? 1.22 : 1.04; if (m) K.oy = 0.25; }
+      if (k === 'hero') { K = fit(bA, 32, 16, m ? AW : 0.46, AH, { e: 0, ...side(-0.24) }); K.dist *= m ? 1.22 : 1.04; if (m) K.oy = 0.25; }
       else if (k === 'explode') {
         const sz = bE.getSize(new THREE.Vector3());
-        K = fit(bE, m ? 50 : 12, m ? 20 : 13, 1, 1, { e: 1, ...(m ? { ox: 0, oy: 0.2 } : { ox: 0, oy: 0.2 }) });
+        K = fit(bE, m ? 46 : 12, m ? 14 : 13, 1, 1, { e: 1, ...(m ? { ox: 0, oy: 0.25 } : { ox: 0, oy: 0.2 }) });
         const v = THREE.MathUtils.degToRad(camera.fov) / 2, asp = innerWidth / innerHeight;
-        K.dist = m ? fitDist(sz.length() * 0.34, 1, 0.5)
+        K.dist = m ? fitDist(sz.length() * 0.42, 1, 0.5)
           : Math.max(sz.x * 0.5 / (Math.tan(v) * asp * 0.8), sz.y * 0.5 / (Math.tan(v) * 0.5)) + sz.z * 0.6;
       }
-      else if (k === 'core') { applyExplode(1); K = fit(boxOf(listOf(CORE)), 42, 18, AW, AH, { e: 1, ...side(0.2) }); K.dist *= 1.05; }
-      else if (k === 'shaft') { applyExplode(1); K = fit(boxOf(listOf(SHAFT)), 22, 18, m ? AW : 0.5, AH, { e: 1, ...side(-0.2) }); K.dist *= m ? 0.95 : 0.9; }
-      else if (k === 'clutch') { applyExplode(1); K = fit(boxOf(listOf(CLUTCH)), -28, 16, m ? AW : 0.42, AH, { e: 1, ...side(0.22) }); K.dist *= m ? 1.12 : 1.05; }
+      else if (k === 'core') { applyExplode(0); K = fit(boxOf(listOf(['CS-Volute-Fixe'])), 58, 20, AW, AH, { e: 0, ...side(0.2) }); K.dist *= m ? 1.45 : 1.3; }
+      else if (k === 'shaft') { K = fit(bA, 20, 16, m ? AW : 0.5, AH, { e: 0, ...side(-0.2) }); K.dist *= m ? 0.95 : 0.86; }
+      else if (k === 'clutch') { applyExplode(0, 0, 1); K = fit(boxOf(listOf(CLUTCH)), 30, 15, m ? AW : 0.42, AH, { e: 0, o: 1, ...side(0.2) }); K.dist *= m ? 1.2 : 1.12; }
       else if (k === 'board') {
         const c = bE.getCenter(new THREE.Vector3());
         K = { tx: c.x, ty: c.y, tz: c.z, az: 0, el: 5, ox: 0, oy: 0, e: 1, g: 1, dist: innerHeight / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2) * (m ? 0.62 : 1.05)) };
         board.layout(K);
       }
       else { K = fit(bA, 212, 18, m ? AW : 0.38, AH, { e: 0, ...side(0.27) }); K.dist *= m ? 1.5 : 1; }
-      K.g = K.g || 0; K.key = k; K.board = k === 'board';
+      K.key = k;
+      K.g = K.g || 0; K.o = K.o || 0; K.c = sc.cut || 0; K.spin = sc.spin || 0; K.at = sc.at || {}; K.hide = new Set(sc.hide || []);
       K.focus = sc.focus ? new Set(sc.focus) : null;
       K.hl = new Set(sc.hl || []);
       K.labels = (m && sc.labelsM) || sc.labels || [];
       return K;
     });
-    applyExplode(cur.e, cur.g);
+    th = th1; applyExplode(cur.e, cur.g, cur.o);
   }
 
+  let spinT = 0, spin = 0;
   const tagState = { key: -1, alpha: 0, els: [] };
   const explodeCopy = document.querySelector('.explode .copy'), heroStats = $('.keystats');
   function targetFromScroll() {
     fScroll = scrollFloat();
     const i = Math.floor(fScroll), fr = fScroll - i;
     const A = keys[clamp(i, 0, keys.length - 1)], B = keys[clamp(i + 1, 0, keys.length - 1)];
-    const t = A.board ? smooth(0.34, 0.88, fr) : A.key === 'whole' ? smooth(0.08, 0.95, fr) : smooth(0.2, 0.85, fr);
-    for (const k of ['e', 'g', 'tx', 'ty', 'tz', 'az', 'el', 'ox', 'oy']) tgt[k] = lerp(A[k], B[k], t);
+    const t = A.key === 'hero' ? smooth(0.05, 0.95, fr) : smooth(0.2, 0.85, fr);
+    for (const k of ['e', 'g', 'o', 'c', 'tx', 'ty', 'tz', 'az', 'el', 'ox', 'oy']) tgt[k] = lerp(A[k], B[k], t);
     tgt.dist = Math.exp(lerp(Math.log(A.dist), Math.log(B.dist), t));
-    // remontage : les pièces quittent la planche, se réalignent sur l'arbre, puis s'emboîtent
-    if (A.board && B !== A) { tgt.dist = Math.exp(lerp(Math.log(A.dist), Math.log(B.dist), smooth(0.52, 0.94, fr))); tgt.g = 1 - smooth(0.02, 0.46, fr); tgt.e = 1 - smooth(0.34, 0.86, fr); if (mobileQ.matches) tgt.dist *= 1 + 0.9 * smooth(0.14, 0.4, fr) * (1 - smooth(0.52, 0.84, fr)); const c = smooth(0.6, 0.94, fr); tgt.ox = lerp(A.ox, B.ox, c); tgt.oy = lerp(A.oy, B.oy, c); }
-    if (heroStats && !reduceMotion) heroStats.style.opacity = (1 - smooth(0.1, 0.26, Math.abs(fScroll - iWhole))).toFixed(3);
+    if (heroStats && !reduceMotion) heroStats.style.opacity = (1 - smooth(0.1, 0.26, fScroll)).toFixed(3);
+    let tf = t; // fondu des pièces hors sujet
     // démontage : la caméra recule un peu avant que les premières pièces ne partent
-    if (A.key === 'whole') { const c = smooth(0.06, 0.72, fr); for (const k of ['tx', 'ty', 'tz', 'ox', 'oy']) tgt[k] = lerp(A[k], B[k], c); tgt.dist = Math.exp(lerp(Math.log(A.dist), Math.log(B.dist), c)); }
+    if (A.key === 'hero') { const c = smooth(0.06, 0.72, fr); for (const k of ['tx', 'ty', 'tz', 'ox', 'oy']) tgt[k] = lerp(A[k], B[k], c); tgt.dist = Math.exp(lerp(Math.log(A.dist), Math.log(B.dist), c)); }
+    const cam = (c) => { for (const k of ['tx', 'ty', 'tz', 'az', 'el', 'ox', 'oy']) tgt[k] = lerp(A[k], B[k], c); tgt.dist = Math.exp(lerp(Math.log(A.dist), Math.log(B.dist), c)); };
+    // les pièces quittent l'arbre et se rangent à plat : toutes affichées
+    if (A.key === 'explode') { cam(smooth(0.1, 0.62, fr)); tgt.g = smooth(0.12, 0.66, fr); }
+    // remontage : elles se réalignent, s'emboîtent, puis l'extérieur devient transparent et la coupe ouvre les deux volutes
+    if (A.key === 'board') {
+      tgt.g = 1 - smooth(0.12, 0.42, fr); tgt.e = 1 - smooth(0.34, 0.66, fr); tf = smooth(0.66, 0.8, fr); tgt.c = smooth(0.76, 0.94, fr);
+      cam(smooth(0.42, 0.84, fr)); if (mobileQ.matches) tgt.dist *= 1 + 0.9 * smooth(0.18, 0.4, fr) * (1 - smooth(0.46, 0.76, fr));
+    }
+    if (A.key === 'core') { tgt.c = 1 - smooth(0.12, 0.42, fr); tf = smooth(0.34, 0.8, fr); }
+    const nk = keys[Math.round(fScroll)]; spinT = nk && nk.spin ? 1 - smooth(0.32, 0.46, Math.abs(fScroll - Math.round(fScroll))) : 0;
     board.scroll();
     for (const it of insts) {
       const da = A.focus ? (A.focus.has(it.base) ? 0 : 1) : 0, db = B.focus ? (B.focus.has(it.base) ? 0 : 1) : 0;
-      it.dimT = lerp(da, db, t);
-      it.hlT = lerp(A.hl.has(it.base) ? 1 : 0, B.hl.has(it.base) ? 1 : 0, t);
+      it.dimT = lerp(da * (A.hide.has(it.base) ? 1.08 : 0.95), db * (B.hide.has(it.base) ? 1.08 : 0.95), tf);
+      it.hlT = lerp(A.hl.has(it.base) ? 1 : 0, B.hl.has(it.base) ? 1 : 0, tf);
     }
     // le texte de la vue éclatée arrive quand les pièces sont presque écartées
     if (explodeCopy && !reduceMotion) {
@@ -2156,7 +2217,7 @@ if (renderer) {
       explodeCopy.style.opacity = Math.min(clamp((fScroll - iExplode + 0.5) / 0.3, 0, 1), 1 - clamp((innerHeight * 0.9 - rb) / (innerHeight * 0.16), 0, 1)).toFixed(3);
     }
     const near = Math.round(fScroll);
-    tagState.alpha = keys[near] && keys[near].labels.length ? 1 - smooth(0.1, 0.28, Math.abs(fScroll - near)) : 0;
+    tagState.alpha = keys[near] && keys[near].labels.length ? 1 - (keys[near].c ? smooth(0.07, 0.15, Math.abs(fScroll - near)) : smooth(0.1, 0.28, Math.abs(fScroll - near))) : 0;
     if (tagState.key !== near) setTags(near);
     needs = true;
   }
@@ -2165,7 +2226,7 @@ if (renderer) {
     tagState.key = n; tagsEl.innerHTML = ''; tagState.els = [];
     for (const base of (keys[n] ? keys[n].labels : [])) {
       const el = document.createElement('div'); el.className = keys[n].hl.has(base) ? 'tag3d hl' : 'tag3d'; el.dataset.base = base; el.textContent = pname(base);
-      tagsEl.appendChild(el); tagState.els.push({ el, list: byBase.get(base) || [] });
+      tagsEl.appendChild(el); tagState.els.push({ el, list: byBase.get(base) || [], at: keys[n].at[base] });
     }
   }
   const v3 = new THREE.Vector3();
@@ -2175,9 +2236,16 @@ if (renderer) {
     return out.divideScalar(Math.max(1, list.length)).project(camera);
   }
   const c3 = new THREE.Vector3();
-  function placeTag(el, list, alpha) {
-    screenOf(list, c3);
-    el.style.transform = `translate(${(c3.x * 0.5 + 0.5) * innerWidth}px, ${(-c3.y * 0.5 + 0.5) * innerHeight}px) translate(-50%, calc(-100% - 22px))`;
+  function placeTag(el, list, alpha, at) {
+    if (at && list[0]) { c3.set(at[0], at[1], at[2]).add(v3.copy(list[0].o.position).sub(list[0].p0)).applyMatrix4(root.matrix).project(camera); }
+    else screenOf(list, c3);
+    let L = at && at[3] || 22;
+    if (at && at[4]) { // pièce qui tourne : le point suit la pièce, l'étiquette reste à hauteur fixe
+      v3.set(0, 0, at[2]).applyMatrix4(root.matrix).project(camera); const y0 = v3.y;
+      c3.set(at[0], at[1], at[2]).applyQuaternion(qz).applyMatrix4(root.matrix).project(camera); L += (y0 - c3.y) * 0.5 * innerHeight;
+    }
+    el.style.transform = `translate(${(c3.x * 0.5 + 0.5) * innerWidth}px, ${(-c3.y * 0.5 + 0.5) * innerHeight}px) ${L < 0 ? `translate(-50%, ${-L}px)` : `translate(-50%, calc(-100% - ${L}px))`}`;
+    if (at && at[3]) { el.style.setProperty('--l', Math.abs(L) + 'px'); el.classList.toggle('dn', L < 0); }
     el.style.opacity = c3.z < 1 ? alpha.toFixed(3) : 0;
   }
 
@@ -2204,8 +2272,7 @@ if (renderer) {
     rim.position.copy(target).addScaledVector(back, dist * 0.9).addScaledVector(right, dist * 0.6).add(new THREE.Vector3(0, dist * 0.5, 0));
     rim.target.position.copy(target);
   }
-  const iWhole = steps.findIndex((s) => s.dataset.key === 'whole');
-  const heroW = () => clamp(1 - Math.abs(fScroll - iWhole) * 1.6, 0, 1);  // balancement et parallaxe quand le compresseur est monté
+  const heroW = () => clamp(1 - fScroll * 1.6, 0, 1);  // balancement et parallaxe quand le compresseur est monté
   function idleSwing() { return heroW() * 22 * Math.sin((performance.now() - time0) / 1000 * 0.4); }
   function moveGlow(target) {
     v3.copy(target).project(camera);
@@ -2276,7 +2343,7 @@ if (renderer) {
     canvas.style.touchAction = '';
     ex.pick = null; ex.hover = null; setHighlight(); renderInfo();
     insts.forEach(paint);
-    if (ready) { targetFromScroll(); applyExplode(cur.e, cur.g); }
+    if (ready) { targetFromScroll(); applyExplode(cur.e, cur.g, cur.o); }
     needs = true;
     if (ex.trigger) ex.trigger.focus();
   }
@@ -2378,7 +2445,7 @@ if (renderer) {
     const iB = steps.findIndex((s) => s.dataset.key === 'board');
     const reps = Object.keys(DATA.parts).sort((a, b) => DATA.parts[a].rep - DATA.parts[b].rep);
     const cells = new Map(), btns = new Map();
-    const B = { sel: null, hov: null, live: false, in: reduceMotion ? 1 : 0, go: false, yaw: 0, pitch: 0, drag: null, spin: true };
+    const B = { sel: null, hov: null, live: false, in: 1, go: false, y0: 0, yaw: 0, pitch: 0, drag: null, spin: true };
     const V = (x, y, z) => new THREE.Vector3(x, y, z);
     const AX = [V(1, 0, 0), V(0, 1, 0), V(0, 0, 1)];
     const qa = new THREE.Quaternion(), qb = new THREE.Quaternion(), qu = new THREE.Quaternion(), qr = new THREE.Quaternion(), eu = new THREE.Euler();
@@ -2487,7 +2554,7 @@ if (renderer) {
     /* pose d'une pièce entre l'éclaté (position déjà calculée) et sa case, puis entre sa case et l'avant-plan */
     function pose(it, g) {
       const t = easeIO(clamp((g - it.bk * 0.45) / 0.55, 0, 1));
-      if (t <= 0) { if (it.posed) { it.o.quaternion.copy(it.q0); it.o.scale.copy(it.s0); it.posed = false; } return; }
+      if (t <= 0) return;
       // case (monde)
       cb.copy(it.C1); qu.setFromEuler(eu.set(mouse.sy * 0.1, mouse.sx * 0.16, 0)); qb.copy(it.Q1).multiply(qu).multiply(it.q1); let s = it.cell.s;
       if (B.in < 1) { const n = 1 - Math.pow(1 - clamp((B.in - it.bk * 0.6) / 0.4, 0, 1), 3); s *= Math.max(0.001, n); cb.addScaledVector(cam.f, D * 0.12 * (1 - n)); } // arrivée des pièces dans leur case
@@ -2499,10 +2566,10 @@ if (renderer) {
       }
       // retour dans le repère CAO
       cb.applyMatrix4(rootInv); qb.premultiply(qRootInv);
-      ca.copy(it.o.position).add(it.c0);
+      const rot = it.mv === 'rot'; ca.copy(it.c0); if (rot) ca.applyQuaternion(qz); ca.add(it.o.position);
       // vol : léger arc vers le lecteur
       const arc = Math.sin(Math.PI * t) * D * 0.06; off.copy(cam.f).multiplyScalar(-arc).applyQuaternion(qRootInv);
-      ca.lerp(cb, t).add(off); s = lerp(1, s, t); qa.identity().slerp(qb, t);
+      ca.lerp(cb, t).add(off); s = lerp(1, s, t); if (rot) qa.copy(qz); else qa.identity(); qa.slerp(qb, t);
       it.o.quaternion.copy(qa).multiply(it.q0); it.o.scale.copy(it.s0).multiplyScalar(s);
       it.o.position.copy(ca).sub(off.copy(it.c0).multiplyScalar(s).applyQuaternion(qa));
       it.posed = true;
@@ -2520,7 +2587,7 @@ if (renderer) {
     }
     function open(base) {
       if (!B.live) return;
-      B.sel = base; B.hov = null; B.yaw = 0; B.pitch = 0; B.spin = !reduceMotion;
+      if (!B.sel) B.y0 = scrollY; B.sel = base; B.hov = null; B.yaw = 0; B.pitch = 0; B.spin = !reduceMotion;
       intro.hidden = true; card.hidden = false; stage.hidden = false; el.classList.add('sel'); fill(); el.inert = true; needs = true;
     }
     function close(refocus) {
@@ -2552,10 +2619,10 @@ if (renderer) {
 
     return Object.assign(B, {
       grid, layout, pose, close,
-      enter() { B.go = true; if (fScroll > 0.3) B.in = 1; },
+      enter() { B.go = true; },
       scroll() { // texte et cases visibles seulement autour de la planche
-        copy.style.opacity = (1 - smooth(0.05, 0.2, fScroll - iB)).toFixed(3);
-        if (B.sel && fScroll - iB > 0.012) close();
+        copy.style.opacity = (1 - smooth(0.05, 0.2, Math.abs(fScroll - iB))).toFixed(3);
+        if (B.sel && Math.abs(scrollY - B.y0) > 40) close();
       },
       update(a, dt) {
         if (B.in < 1 && B.go) { B.in = Math.min(1, B.in + dt / 1.5); needs = true; }
@@ -2601,7 +2668,7 @@ if (renderer) {
       if (controls.update()) moving = true;
       if (moving || needs) {
         const [ox, oy] = exOffset();
-        camera.near = 2; camera.far = 20000; viewOffset(ox, oy); camera.updateProjectionMatrix();
+        camera.near = 2; camera.far = 20000; viewOffset(ox, oy); camera.updateProjectionMatrix(); setCut(0);
         lights(camera.position.distanceTo(controls.target), controls.target);
         renderer.render(scene, camera);
         moveGlow(controls.target);
@@ -2612,10 +2679,11 @@ if (renderer) {
     }
     mouse.sx += (mouse.x - mouse.sx) * a; mouse.sy += (mouse.y - mouse.sy) * a;
     if (Math.abs(mouse.x - mouse.sx) > 1e-3 || Math.abs(mouse.y - mouse.sy) > 1e-3) moving = true;
-    for (const k of ['e', 'g', 'tx', 'ty', 'tz', 'dist', 'az', 'el', 'ox', 'oy']) {
+    for (const k of ['e', 'g', 'o', 'c', 'tx', 'ty', 'tz', 'dist', 'az', 'el', 'ox', 'oy']) {
       const d = tgt[k] - cur[k];
-      if (Math.abs(d) > (k === 'e' || k === 'g' || k === 'ox' || k === 'oy' ? 1e-4 : 0.01)) { cur[k] += d * a; moving = true; } else cur[k] = tgt[k];
+      if (Math.abs(d) > (k === 'e' || k === 'g' || k === 'o' || k === 'c' || k === 'ox' || k === 'oy' ? 1e-4 : 0.01)) { cur[k] += d * a; moving = true; } else cur[k] = tgt[k];
     }
+    if (ready && !reduceMotion) { spin += (spinT - spin) * a; if (spin > 2e-3) { th += dt * 2.6 * spin; moving = true; } }
     pick.update();
     if (ready && board.update(a, dt)) moving = true;
     for (const it of insts) {
@@ -2633,11 +2701,11 @@ if (renderer) {
     const inView = scrollY < end + innerHeight * 0.6;
     const swinging = !reduceMotion && heroW() > 0;
     if (ready && inView && (moving || needs || (swinging && ((frame.n = (frame.n || 0) + 1) & 1)))) {
-      applyExplode(cur.e, cur.g);
+      applyExplode(cur.e, cur.g, cur.o); setCut(cur.c);
       placeCamera();
       renderer.render(scene, camera);
       moveGlow(tv.set(cur.tx, cur.ty, cur.tz));
-      for (const t of tagState.els) placeTag(t.el, t.list, tagState.alpha);
+      for (const t of tagState.els) placeTag(t.el, t.list, tagState.alpha, t.at);
       needs = false;
     }
     canvas.style.visibility = inView ? 'visible' : 'hidden';
@@ -2715,6 +2783,9 @@ if (renderer) {
     });
     const lenMax = Math.max(...insts.map((it) => it.d.length()));
     for (const it of insts) it.k = 1 - it.d.length() / lenMax;
+    const ROT = new Set(['CS-Axe-Excentrique', 'CS-Masse-Inertie', 'CS-Masselotte', 'CS-Roulmt-axe-excentrique', 'CS-Vis-CHC-M4x16', 'CS-Circlips-Ext-10', 'CS-Embrayage', 'CS-Ecrou-M8']);
+    const OPEN = { 'CS-Electro-Aimant': 0, 'CS-Circlips-Ext-46': 32, 'CS-Poulie-Friction': 76, 'CS-Roulmt-35-52': 76, 'CS-Circlips-Ext33': 120, 'CS-Embrayage': 152, 'CS-Ecrou-M8': 180 };
+    for (const it of insts) { it.mv = ROT.has(it.base) ? 'rot' : it.cid === 'CE3' || it.base === 'CS-Roulmt-35-47' || /Circlips-Int/i.test(it.base) ? 'orb' : ''; it.lo = -(OPEN[it.base] || 0); }
     ready = true;
     // maquette montée partagée avec le circuit de climatisation
     root.updateMatrixWorld(true);
@@ -3792,14 +3863,22 @@ const MAT = {
 const E = new THREE.Group(); rig.add(E);
 // moteur « en transparence » : les pièces qui masquent le compresseur et le circuit passent en verre fumé ;
 // poulies, galets, courroie (acier) et compresseur restent pleins pour voir l'entraînement fonctionner
-const XRAY = ['cast', 'alu', 'aluD', 'plastic', 'plasticG', 'exh', 'shield', 'battery', 'lead', 'rubber', 'filter', 'blue', 'yellow', 'red', 'tank', 'coolant', 'washer'];
-const XR0 = new Map(XRAY.map((k) => [k, { t: MAT[k].transparent, o: MAT[k].opacity, d: MAT[k].depthWrite }]));
-function setXray(on) {
-  for (const k of XRAY) {
-    const m = MAT[k], o = XR0.get(k);
-    m.transparent = on || o.t; m.opacity = on ? Math.min(o.o, k === 'cast' || k === 'alu' || k === 'aluD' ? 0.16 : 0.22) : o.o; m.depthWrite = on ? false : o.d; m.needsUpdate = true;
-  }
-}
+const XRAY = ['cast', 'alu', 'aluD', 'plastic', 'plasticG', 'exh', 'shield', 'battery', 'rubber', 'filter'];
+const rimGlass = (color, base, k, pw = 2.2) => { // surface presque invisible de face, contour lumineux de profil
+  const m = new THREE.ShaderMaterial({ uniforms: { uC: { value: new THREE.Color(color) }, uA: { value: base }, uK: { value: k } }, transparent: true, depthWrite: false, side: THREE.DoubleSide,
+    vertexShader: `varying vec3 vN; varying vec3 vV; void main() { vec4 w = modelMatrix * vec4(position, 1.0); vN = normalize(mat3(modelMatrix) * normal); vV = normalize(cameraPosition - w.xyz); gl_Position = projectionMatrix * viewMatrix * w; }`,
+    fragmentShader: `uniform vec3 uC; uniform float uA; uniform float uK; varying vec3 vN; varying vec3 vV;
+      void main() { vec3 n = normalize(vN); if (dot(n, vV) < 0.0) n = -n; float f = pow(1.0 - clamp(dot(n, normalize(vV)), 0.0, 1.0), ${pw.toFixed(1)}), l = 0.55 + 0.6 * max(0.0, dot(n, normalize(vec3(0.35, 0.8, 0.5))));
+        gl_FragColor = vec4(uC * l, uA * l + uK * f);
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment>
+      }` });
+  const c0 = new THREE.Color(color), c1 = toLight(color); themed.push((q) => { m.uniforms.uC.value.copy(q ? c1 : c0); }); return m;
+};
+const XTINT = { cast: '#8fa0b4', alu: '#b9cadb', aluD: '#9db0c5', plastic: '#7f93aa', plasticG: '#8ea2b8', exh: '#d08a5c', shield: '#a9bacb', battery: '#7fa6c9', rubber: '#6f8299', filter: '#5f95e6' };
+const XG = Object.fromEntries(XRAY.map((k) => [k, rimGlass(XTINT[k], k === 'rubber' ? 0.12 : 0.075, k === 'cast' ? 0.34 : 0.5)])), XMESH = [];
+let xrayOn = true;
+function setXray(on) { xrayOn = on; for (const [m, k] of XMESH) m.material = on ? XG[k] : MAT[k]; }
 setXray(true);
 const LOT = {};
 const _m4 = new THREE.Matrix4(), _q4 = new THREE.Quaternion(), _e4 = new THREE.Euler(), _p4 = new THREE.Vector3(), _s4 = new THREE.Vector3();
@@ -3860,7 +3939,7 @@ function slabZ(k, pts, z0, z1, rad = 1.5, bev = 0.4) {
 }
 const flush = () => {
   for (const k of Object.keys(LOT)) {
-    const m = new THREE.Mesh(mergeGeometries(LOT[k]), MAT[k]); m.matrixAutoUpdate = false; E.add(m); LOT[k].forEach((g) => g.dispose()); delete LOT[k];
+    const x = XRAY.includes(k), m = new THREE.Mesh(mergeGeometries(LOT[k]), x && xrayOn ? XG[k] : MAT[k]); if (x) XMESH.push([m, k]); m.matrixAutoUpdate = false; E.add(m); LOT[k].forEach((g) => g.dispose()); delete LOT[k];
   }
 };
 
@@ -4175,6 +4254,73 @@ slabY('tank', rectPts(21.6, -6.8, 30.4, 1.8), 50.4, 57, 1.2, 0.4); cyl('yellow',
 hose([[-51, 42, 106], [-53, 50, 98], [-47, 60, 86], [-32, 64.5, 72], [-19, 62.5, 60], [-12.6, 58, 53.2]], 2.4, [0.0, 0.99]);
 hose([[36.4, 62, 76.4], [40, 62, 81], [45, 60, 86], [45.6, 54, 92], [45.6, 40, 98], [46.5, 24, 100.6], [49, 13, 103.4], [50.4, 12, 106]], 2.4, [0.0, 0.99]);
 
+/* ===== pièces ajoutées : structure, freins, électricité, supports et accessoires du circuit de climatisation (positions indicatives) ===== */
+const bolt = (x, y, z, ax = 'y', r = 0.75) => { hexn('steel', r, 0.7, x, y, z, ax); cyl('steel', r * 1.5, 0.22, x - (ax === 'x' ? 0.4 : 0), y - (ax === 'y' ? 0.4 : 0), z - (ax === 'z' ? 0.4 : 0), ax, 16); };
+/* doublures d'aile, longerons et têtes d'amortisseur */
+for (const q of [-1, 1]) {
+  slabZ('aluD', [[57.5, 56], [66, 56], [66, 60], [64.8, 60], [64.8, 57.2], [57.5, 57.2]].map(([x, y]) => [q * x, y]), -17, 103, 0.3, 0.1);
+  slabZ('aluD', [[57, 25], [63, 25], [63, 35], [57, 35]].map(([x, y]) => [q * x, y]), -18, 99, 0.8, 0.3);
+  for (let k = 0; k < 7; k++) cyl('steelD', 0.9, 0.5, q * 56.7, 30, -8 + k * 16, 'x', 14);                                   // perçages du longeron
+  cyl('shield', 9.4, 3.4, q * 62, 64.4, 41, 'y', 40, 8.6); cyl('rubber', 4.6, 2, q * 62, 67, 41, 'y', 28); cyl('steelD', 3.1, 1.2, q * 62, 68.4, 41, 'y', 24); hexn('steel', 1.3, 1.6, q * 62, 69.6, 41);
+  for (let a = 0; a < 3; a++) { const t = a / 3 * Math.PI * 2 + 0.5; bolt(q * 62 + Math.cos(t) * 6.6, 66.8, 41 + Math.sin(t) * 6.6); }
+}
+/* freins : bloc ABS, canalisations rigides (en boucles d'amortissement) et raccords */
+blk('steelD', 9, 9, 8, -52, 47, 6); cyl('steelD', 3.6, 7.5, -52, 46.5, 14, 'z', 28); blk('plastic', 9.6, 9.6, 4.4, -52, 47, -0.4); blk('plasticG', 5.4, 4, 3.4, -52, 47.6, -4);
+for (let k = 0; k < 6; k++) hexn('steel', 0.62, 1.2, -55 + (k % 3) * 3, 52, 4 + (k / 3 | 0) * 3.6);
+{ const loopT = (x, y, z, r, n = 10) => Array.from({ length: n + 1 }, (_, k) => { const t = k / n * Math.PI * 2; return [x + r * Math.sin(t), y + 0.32 * k, z + r * (1 - Math.cos(t))]; });
+  const line = (p) => tube('steel', p, 0.32, 7);
+  line([[26, 49.6, -4], [24, 52.6, -8], [10, 53, -16.2], [-30, 53, -16.2], [-46, 54.5, -10], [-55, 54.6, 2], [-55, 52.6, 4]]);
+  line([[26, 49.6, 0.6], [22.6, 51.2, -6], [9, 51.4, -15.4], [-31, 51.4, -15.4], [-44, 53.4, -8], [-52, 54.2, 2], [-52, 52.6, 4]]);
+  line([[-55, 52.6, 7.6], [-55, 55, 10], [-58, 54, 22], ...loopT(-60, 50, 26, 1.6), [-62, 44, 34], [-66, 34, 42]]);
+  line([[-49, 52.6, 7.6], [-49, 55.4, 9], [-40, 55.6, -14.8], [20, 55.6, -14.8], [48, 54.6, -14.6], [57, 52, -6], [57, 48, 22], ...loopT(58, 45, 26, 1.6), [61, 40, 34], [66, 33, 42]]);
+  line([[-52, 52.6, 7.6], [-51, 54.6, 0], [-46, 50, -14.4], [-40, 30, -17], [-38, 8, -19], [-38, 4, -40]]); }
+/* électricité : calculateur, boîte à fusibles, faisceaux, câbles de batterie */
+slabY('aluD', rectPts(-64, 14, -50, 34), 58.4, 61.6, 1.2, 0.3); for (let k = 0; k < 9; k++) blk('aluD', 12.4, 1.1, 0.5, -57, 62.1, 16 + k * 2);
+blk('plastic', 5.6, 2.6, 6.6, -48, 59.8, 20); blk('plastic', 5.6, 2.6, 6.6, -48, 59.8, 28); for (const [x, z] of [[-63, 15], [-51, 15], [-63, 33], [-51, 33]]) bolt(x, 62, z);
+slabY('plastic', rectPts(-64.4, 54, -51, 74), 50, 58, 1.6, 0.4); slabY('plasticG', rectPts(-64.8, 53.6, -50.6, 74.4), 58, 61.4, 1.8, 0.6); blk('plastic', 2.4, 2.4, 0.8, -57.6, 57.6, 74.6); blk('plastic', 2.4, 2.4, 0.8, -57.6, 57.6, 53.4);
+for (let k = 0; k < 4; k++) blk('plastic', 9.6, 0.4, 0.5, -57.6, 61.6, 58 + k * 4);
+{ const cab = (m, p, r) => { tube(m, p, r, 9); for (const e of [p[0], p[p.length - 1]]) cyl('lead', r * 1.7, 0.7, e[0], e[1], e[2], 'y', 14); };
+  cab('red', [[-53, 49.2, 74.5], [-54, 53, 72], [-54, 55, 75.6], [-54, 54.6, 73]], 0.72);
+  cab('red', [[-54, 50.6, 60], [-46, 48, 52], [-34, 57, 40], [-22, 48, 28], [-19, 43.4, 28.6]], 0.72);
+  cab('rubber', [[21.5, 50.8, 88.4], [23.6, 60, 87.6], [15, 67.4, 84.4], [-12, 67.6, 84], [-34, 64, 78], [-51.4, 59, 68]], 0.5);
+  cab('rubber', [[-53, 49.2, 89.5], [-57, 53, 91], [-61, 57, 92], [-61, 58, 88]], 0.72); }
+const loom = (p, r = 1) => { const c = tube('rubber', p, r, 10); for (let k = 1; k < 5; k++) { const q = c.getPoint(k / 5), g = new THREE.TorusGeometry(r + 0.1, 0.24, 6, 14); g.lookAt(c.getTangent(k / 5)); put('white', g, q.x, q.y, q.z); } return c; };
+loom([[-45, 59.8, 24], [-38, 62, 14], [-34, 62.4, -10], [-10, 61.4, -15], [20, 61.4, -15], [44, 61, -14], [50, 58.6, -8]], 1.15);           // faisceau principal, le long de la cloison
+loom([[-30, 62.4, -4], [-26, 64, 18], [-14, 68, 40], [-6, 70.6, 57.6], [6, 71, 58], [20, 71, 58], [30, 70.4, 57.4]], 0.85);               // faisceau moteur
+loom([[-14, 68, 40], [-10, 66, 60], [-4, 62.6, 69], [12, 62.6, 69.4], [30, 62.4, 69]], 0.6);
+for (let i = 0; i < 4; i++) { tube('rubber', [[XC(i) + 0.4, 71, 58], [XC(i) + 0.2, 72.6, 57], [XC(i), 72.4, 55]], 0.34, 6); tube('rubber', [[XC(i) + 2.8, 62.6, 69.2], [XC(i) + 2.8, 62.2, 68], [XC(i) + 2.8, 61, 67]], 0.34, 6); }
+loom([[-51, 56, 64], [-46, 55, 88], [-40, 50.4, 97.6], [-21, 49.6, 97.8], [0, 49.6, 97.8], [21, 49.6, 97.8], [30, 49.4, 97.6]], 0.7);       // faisceau de face avant
+for (const fx of [-21, 21]) { tube('rubber', [[fx, 49.4, 97.8], [fx + 3, 42, 95.6], [fx + 2, 33, 93.4]], 0.36, 6); blk('plastic', 2.6, 2, 2.2, fx + 2, 32.4, 93); }
+/* moteur : jauge et goulotte d'huile, support de boîte, sonde et capteurs */
+tube('steel', [[29, 34, 68.6], [29.6, 50, 70.6], [28, 62, 71.6], [27.6, 70, 70.2]], 0.42, 8); torus('yellow', 1.7, 0.36, 27.6, 72.2, 70.2, 'x', 20); cyl('yellow', 0.8, 1.4, 27.6, 70.2, 70.2, 'y', 12);
+slabY('alu', [[-47, -38], [-47, -56], [-61, -52], [-61, -43]], 53, 55.6, 1.2, 0.4); cyl('rubber', 4.4, 6, -58, 52, 47.4, 'y', 28); cyl('steelD', 5, 1.2, -58, 48.6, 47.4, 'y', 28); bolt(-58, 56.4, 47.4, 'y', 1.1); for (const z of [42, 53]) bolt(-49, 56.2, z, 'y', 0.9);
+cyl('steelD', 1, 4, 20, 44, 68.4, 'z', 12); hexn('steel', 1.4, 1, 20, 44, 67.4, 'z'); blk('plastic', 2, 1.8, 2, 20, 44, 71.4);                    // capteur de cliquetis
+for (let k = 0; k < 9; k++) hexn('steel', 0.55, 0.7, EX1 + 4.9, 27 + k * 4.4, k % 2 ? 42.2 : 63, 'x');                                       // vis du carter de distribution
+/* essuie-glace : moteur et tringlerie sous l'auvent */
+cyl('steelD', 3.4, 8, 22, 77, -13, 'x', 26); blk('aluD', 5, 6, 6, 28, 77.4, -13); tube('steelD', [[30, 80.6, -13.4], [6, 82, -15], [-36, 81.6, -15]], 0.7, 8); tube('steelD', [[30, 80.6, -12.4], [44, 81.6, -14.6]], 0.7, 8); for (const x of [-36, 6, 44]) { cyl('steel', 1.3, 3.4, x, 82.6, -15, 'y', 16); bolt(x, 84.8, -15, 'y', 0.9); }
+/* avertisseurs, fixations du condenseur */
+for (const x of [-27, 27]) { cyl('steelD', 4.6, 2.4, x, 53, 119, 'z', 32); cyl('plastic', 3.2, 1.6, x, 53, 121, 'z', 28, 2.2); torus('steel', 4.6, 0.3, x, 53, 120.2, 'z', 30); tube('steel', [[x, 53, 117.6], [x, 52.8, 114], [x, 52.4, 111.4]], 0.6, 8); }
+for (const x of [-45.6, 45.6]) for (const y of [7, 44]) { blk('steelD', 3.4, 4, 1, x, y, 109); cyl('rubber', 1.5, 1.8, x, y, 110.2, 'z', 18); bolt(x, y, 111.6, 'z', 0.7); }
+for (const x of [-43.1, 43.1]) for (let k = 0; k < 4; k++) cyl('steelD', 1.95, 0.5, x, 9.5 + k * 10.8, CZC, 'y', 20);                            // cloisons des collecteurs
+/* circuit de climatisation : brides, manchons sertis, colliers fixés à la caisse, prises de charge, passage de cloison */
+const sleeve = (a, b, r = 1.85) => { const g = new THREE.CylinderGeometry(r, r, V(...a).distanceTo(V(...b)), 22, 1, true), q = new THREE.Quaternion().setFromUnitVectors(V(0, 1, 0), V(...b).sub(V(...a)).normalize()); g.applyQuaternion(q); put('steel', g, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2); };
+const flange = (x, y, z, w, h, d, bx, by, bz, ax) => { blk('steelD', w, h, d, x, y, z); bolt(bx, by, bz, ax, 0.85); };
+flange(PD.x, PD.y + 1.1, PD.z, 8.4, 1.8, 4.4, PD.x - 3, PD.y + 2.6, PD.z, 'y'); sleeve([PD.x, 47.4, PD.z], [PD.x, 50.4, PD.z]);
+flange(44.6, 42, CZC, 2.2, 5, 4.6, 44.4, 45, CZC, 'y'); flange(44.6, 9, CZC, 2.2, 5, 4.6, 44.4, 6, CZC, 'y');
+sleeve([52, 64, 14], [52, 64, 18]); sleeve([52, 64, 36], [52, 64, 40]);
+for (const z of [22, 58, 88]) { torus('steel', 1.72, 0.36, 52, 64, z, 'z', 24); tube('steelD', [[53.4, 62.8, z], [55, 60, z], [58, 58.4, z], [60, 58.2, z]], 0.42, 8); bolt(60.4, 58.4, z, 'y', 0.7); }   // tuyau de gaz chaud, sur la doublure d'aile
+for (const z of [-6, 30, 74]) { torus('steel', 1.72, 0.36, 55, 40, z, 'z', 24); tube('steelD', [[56.2, 38.8, z], [57.4, 37.4, z], [58.6, 35.8, z]], 0.42, 8); bolt(59.4, 35.8, z, 'y', 0.7); }              // tuyau de liquide, sur le longeron
+{ const port = (x, y, z, cap) => { cyl('steelD', 1.05, 3, x, y + 2.4, z, 'y', 16); hexn('steel', 1.5, 1.1, x, y + 2, z); cyl(cap, 1.55, 2.4, x, y + 4.8, z, 'y', 22); for (let a = 0; a < 10; a++) { const t = a / 10 * Math.PI * 2; blk(cap, 0.3, 2, 0.3, x + Math.cos(t) * 1.6, y + 4.8, z + Math.sin(t) * 1.6, 0, -t, 0); } };
+  port(52, 64, 74, 'red'); port(41, 56, 0, 'blue'); }
+blk('rubber', 9, 21, 2.6, 55, 34, FW_Z); for (const y of [26, 42]) bolt(59, y, FW_Z + 1.8, 'z', 0.7); sleeve([55, 40, -17], [55, 40, -13], 1.95); sleeve([55, 28, -17], [55, 28, -13], 1.95);
+// support du compresseur sur le bloc, connecteur et fils de la bobine d'embrayage
+for (const x of [14, 29]) { slabX('steelD', [[31, 26], [38.6, 26], [38.6, 43], [31, 40]], x - 1, x + 1, 0.8, 0.2); for (const y of [29, 38]) bolt(x + 1.5, y, 35, 'x', 0.8); }
+tube('rubber', [[34, 43.6, 27], [36, 50, 29], [37, 57, 20], [34, 61, 0], [32, 61.4, -13]], 0.36, 7); blk('plastic', 3, 2.2, 4.4, 36.8, 55, 24, 0.5, 0, 0);
+tube('rubber', [[38.4, 71.6, 5], [41, 71, 2], [41, 65, -8], [40, 61.4, -13.6]], 0.36, 7);
+// bloc de climatisation : moteurs des volets, connecteurs, évacuation de l'eau condensée
+for (const [x, y, z] of [[60.6, 21.4, -60.3], [60.6, 44, -58], [-29.6, 55, -46]]) { blk('plasticG', 3.2, 6, 5, x, y, z); cyl('steelD', 0.9, 1.4, x - Math.sign(x) * 2, y, z, 'x', 12); blk('plastic', 2, 2, 2.4, x + Math.sign(x) * 0.6, y - 3.8, z); }
+tube('blue', [[30, 6, -55], [30, 3.4, -55], [29, 0.6, -52], [28, -1.6, -47]], 0.95, 12); cyl('plasticG', 2.2, 1, 30, 5.4, -55, 'y', 20);
+
 flush();
 
 
@@ -4229,7 +4375,7 @@ const STEPS = [0, 1, 2, 3, 4].map((i) => ({ a: SEG.find((s) => s.step === i).a, 
 const segOf = (k) => SEG.find((s) => s.k === k);
 
 // tubes translucides teintés selon la pression
-const tubeMat = (hp) => new THREE.MeshPhysicalMaterial({ color: hp ? '#ff9b6b' : '#8fbfff', metalness: 0.1, roughness: 0.18, transparent: true, opacity: 0.3, depthWrite: false, clearcoat: 1 });
+const tubeMat = (hp) => rimGlass(hp ? '#ff9b6b' : '#8fbfff', 0.1, 0.8, 1.6);
 const TUBE_HP = tubeMat(true), TUBE_LP = tubeMat(false);
 for (const s of SEG) {
   if (!s.tube) continue;
@@ -4252,7 +4398,7 @@ const clampAt = (k, t) => {
   const g = new THREE.Group(); g.position.copy(p); g.quaternion.setFromUnitVectors(z0, tg);
   const r = new THREE.Mesh(clampG, ALU), sc = new THREE.Mesh(screwG, DARK); sc.position.set(1.95, 0, 0); g.add(r, sc); rig.add(g);
 };
-for (const [k, t] of [['hp1', 0.025], ['hp1', 0.06], ['hp1', 0.3], ['hp1', 0.62], ['ret', 0.97], ['ret', 0.93], ['ret', 0.3], ['ret', 0.62], ['hp2', 0.95], ['hp2', 0.4], ['lp1', 0.04], ['drier', 0.03]]) clampAt(k, t);
+// (colliers : voir les pièces ajoutées, ils sont maintenant fixés à la caisse)
 
 // table de la boucle : position, couleur, taille, visibilité, échantillonnées à pas constant
 const NS = 3000;
@@ -4270,38 +4416,33 @@ const LUT = { p: new Float32Array(NS * 3), c: new Float32Array(NS * 3), s: new F
 }
 const lutAt = (u, out) => { const f = ((u % 1) + 1) % 1 * NS, i = Math.floor(f), j = (i + 1) % NS, k = f - i; for (let a = 0; a < 3; a++) out[a] = LUT.p[i * 3 + a] * (1 - k) + LUT.p[j * 3 + a] * k; return i; };
 
-// billes : shader de points (taille en unités du monde, halo doux)
-const ptsMat = new THREE.ShaderMaterial({
-  uniforms: { uH: { value: 600 } }, transparent: true, depthWrite: false,
-  vertexShader: `attribute float size; attribute vec3 color; attribute float alpha; varying vec3 vC; varying float vA; uniform float uH;
-    void main() { vC = color; vA = alpha; vec4 mv = modelViewMatrix * vec4(position, 1.0); gl_PointSize = size * projectionMatrix[1][1] * uH / -mv.z; gl_Position = projectionMatrix * mv; }`,
-  fragmentShader: `varying vec3 vC; varying float vA;
-    void main() { float d = length(gl_PointCoord - 0.5); if (d > 0.5) discard; float a = smoothstep(0.5, 0.18, d) * vA;
-      gl_FragColor = vec4(vC * (1.0 + 0.7 * smoothstep(0.28, 0.0, d)), a);
-      #include <tonemapping_fragment>
+/* traînées : tube fin dont on n'éclaire que des segments qui avancent (tête vive, queue qui s'efface). Le sens et la vitesse se lisent sans flèche. */
+const streakMat = (K) => new THREE.ShaderMaterial({ uniforms: { uT: { value: 0 }, uO: { value: 1 }, uK: { value: K }, uD: { value: 0 } }, transparent: true, depthWrite: false,
+  vertexShader: `attribute float aU; attribute float aF; attribute float aR; attribute vec4 aC; uniform float uT; uniform float uK; varying float vF; varying vec4 vC;
+    void main() { vC = aC; vF = fract(aU * uK - uT + aF); float th = pow(vF, 1.4) * (1.0 - 0.75 * smoothstep(0.955, 1.0, vF)); gl_Position = projectionMatrix * modelViewMatrix * vec4(position + normal * aR * (0.16 + 0.84 * th), 1.0); }`,
+  fragmentShader: `uniform float uO; uniform float uD; varying float vF; varying vec4 vC;
+    void main() { float a = pow(vF, 2.0) * (1.0 - smoothstep(0.97, 1.0, vF)); gl_FragColor = vec4(mix(vC.rgb, vec3(1.0), (0.45 - 0.45 * uD) * smoothstep(0.86, 0.96, vF)), vC.a * uO * (0.1 + 0.9 * a));
       #include <colorspace_fragment>
-    }`,
-});
-function cloud(n) {
-  const g = new THREE.BufferGeometry();
-  g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(n * 3), 3));
-  g.setAttribute('color', new THREE.BufferAttribute(new Float32Array(n * 3), 3));
-  g.setAttribute('size', new THREE.BufferAttribute(new Float32Array(n), 1));
-  g.setAttribute('alpha', new THREE.BufferAttribute(new Float32Array(n), 1));
-  const p = new THREE.Points(g, ptsMat); p.frustumCulled = false; p.renderOrder = 3; rig.add(p); return p;
+    }` });
+// chemins : [courbe, rayon, longueur d'une traînée, couleur(u) -> [r, g, b, a], nombre de segments]
+function streaks(list, period) {
+  const P = [], N = [], U = [], F = [], R = [], Cc = [], ix = [];
+  for (const [cv, rad, colOf, seg, len] of list) {
+    const g = new THREE.TubeGeometry(cv, seg, 1, 6, false), b = P.length / 3, ph = Math.random(), p = g.attributes.position.array, n = g.attributes.normal.array, u = g.attributes.uv.array;
+    for (let v = 0; v < p.length / 3; v++) { const a = v * 3, c = colOf(u[v * 2]); P.push(p[a] - n[a], p[a + 1] - n[a + 1], p[a + 2] - n[a + 2]); N.push(n[a], n[a + 1], n[a + 2]); U.push(u[v * 2] * len / period); F.push(ph); R.push(typeof rad === 'function' ? rad(u[v * 2]) : rad); Cc.push(...c); }
+    for (const q of g.index.array) ix.push(q + b); g.dispose();
+  }
+  const geo = new THREE.BufferGeometry(); for (const [n, a, k] of [['position', P, 3], ['normal', N, 3], ['aU', U, 1], ['aF', F, 1], ['aR', R, 1], ['aC', Cc, 4]]) geo.setAttribute(n, new THREE.Float32BufferAttribute(a, k)); geo.setIndex(ix);
+  const m = new THREE.Mesh(geo, streakMat(1)); m.frustumCulled = false; m.renderOrder = 3; rig.add(m); themed.push((q) => { m.material.uniforms.uD.value = q ? 1 : 0; }); return m;
 }
-const NF = Math.round(total / 2.6);
-const fluid = cloud(NF);
+const F_PER = 11, fluidS = streaks([[loop, (u) => 0.62 * LUT.s[Math.min(NS - 1, u * NS | 0)] * 0.55 + 0.12, (u) => { const k = Math.min(NS - 1, u * NS | 0) * 3; return [LUT.c[k], LUT.c[k + 1], LUT.c[k + 2], 1]; }, 2200, total]], total / Math.round(total / F_PER));
 
 // courant d'air du condenseur : air extérieur réchauffé
 const AIR_HOT = new THREE.Color('#ff7a45'), AIR_OUT = new THREE.Color('#c9d6e4'), AIR_COLD = new THREE.Color('#7fd4ff');
-const flows = [
-  { n: 260, x: [COND.x0 + 2, COND.x1 - 2], y: [COND.y0 + 2, COND.y1 - 2], z0: 150, z1: 96, zc: COND.z, c0: AIR_OUT, c1: AIR_HOT, step: 1 },
-];
-for (const f of flows) {
-  f.pts = cloud(f.n); f.ph = new Float32Array(f.n); f.xy = new Float32Array(f.n * 2);
-  for (let i = 0; i < f.n; i++) { f.ph[i] = Math.random(); f.xy[i * 2] = Math.random(); f.xy[i * 2 + 1] = Math.random(); }
-}
+// air du condenseur : filets qui traversent l'échangeur, froids devant, réchauffés derrière
+const airOut = (() => { const l = [], c = new THREE.Color(); for (let i = 0; i < 84; i++) { const x = -39 + (i % 12) * 7.1 + (Math.random() - 0.5) * 4, y = 7 + (i / 12 | 0) * 5.8 + (Math.random() - 0.5) * 3.4, w = 26 + Math.random() * 14, z0 = 146 + Math.random() * 16;
+    const cv = new THREE.CatmullRomCurve3([V(x * 1.12, y + 4, z0 + 14), V(x * 1.04, y + 1.4, 130), V(x, y, 118), V(x, y, 105), V(x + (Math.random() - 0.5) * 7, y + 3, 96), V(x + (Math.random() - 0.5) * 14, y + 9, 96 - w * 0.5)]);
+    l.push([cv, 0.34, (u) => { const z = cv.getPoint(u).z, h = smooth(2, -5, z - CZC); c.set('#8fd0ff').lerp(AIR_HOT, 1 - smooth(-5, 2, z - CZC)); return [c.r, c.g, c.b, smooth(0, 0.18, u) * (1 - smooth(0.72, 1, u))]; }, 60, cv.getLength()]); } return streaks(l, 30); })();
 
 /* ---------- air de ventilation de l'habitacle (étape 5) ----------
    Schéma de principe, dans l'ordre réel : prise d'air à l'auvent (pied du pare-brise) → plénum → passage de cloison
@@ -4422,35 +4563,11 @@ const AIR_PATHS = [
   [...AIR_IN, D(20), D(0), D(-10.2, 59.7, -61), N_(-11, 61, -63.5, [1.5, 1.2, 1], { c: 1 }), ...jet(-11, -44)],
   [...AIR_IN, D(20), D(-30), D(-64), N_(-72.3, 60.4, -62, [1.5, 1.5, 1], { c: 1 }), ...jet(-73, -56)],
 ];
-// table de chaque trajet, rééchantillonnée à pas de temps constant : l'air ralentit dans les passages larges (filtre, évaporateur) et accélère dans les gaines
-function airPath(nodes) {
-  const curve = new THREE.CatmullRomCurve3(nodes.map((n) => n.p), false, 'centripetal');
-  const M = 900, n = nodes.length, P = [], Sp = [], Cv = [], Av = [], Tm = [0], s0 = V(0, 0, 0), s1 = V(0, 0, 0);
-  for (let i = 0; i <= M; i++) {
-    const t = i / M, f = t * (n - 1), k = Math.min(n - 2, Math.floor(f)), w = f - k, a = nodes[k], b = nodes[k + 1];
-    P.push(curve.getPoint(t)); Sp.push(s0.fromArray(a.s).lerp(s1.fromArray(b.s), w).clone());
-    Cv.push(a.c + (b.c - a.c) * smooth(0, 1, w)); Av.push(a.a + (b.a - a.a) * w);
-    if (i) { const s = Sp[i], W = Math.sqrt(s.x * s.y + s.y * s.z + s.z * s.x); Tm.push(Tm[i - 1] + P[i].distanceTo(P[i - 1]) / clamp(7 / W, 0.45, 1.7)); }
-  }
-  const NU = 480, tot = Tm[M], L = { n: NU, T: tot, p: new Float32Array(NU * 3), s: new Float32Array(NU * 3), c: new Float32Array(NU), a: new Float32Array(NU) }, q = V(0, 0, 0);
-  for (let i = 0, j = 0; i < NU; i++) {
-    const tt = tot * i / (NU - 1);
-    while (j < M - 1 && Tm[j + 1] < tt) j++;
-    const w = clamp((tt - Tm[j]) / ((Tm[j + 1] - Tm[j]) || 1), 0, 1);
-    L.p.set(q.copy(P[j]).lerp(P[j + 1], w).toArray(), i * 3); L.s.set(q.copy(Sp[j]).lerp(Sp[j + 1], w).toArray(), i * 3);
-    L.c[i] = Cv[j] + (Cv[j + 1] - Cv[j]) * w; L.a[i] = Av[j] + (Av[j + 1] - Av[j]) * w;
-  }
-  return L;
-}
-const AIRV = { L: AIR_PATHS.map(airPath), per: 150 };
-AIRV.n = AIRV.L.length * AIRV.per; AIRV.pts = cloud(AIRV.n);
-AIRV.ph = new Float32Array(AIRV.n); AIRV.o = new Float32Array(AIRV.n * 3);
-for (let i = 0; i < AIRV.n; i++) {
-  AIRV.ph[i] = Math.random(); let x, y, z;
-  do { x = Math.random() * 2 - 1; y = Math.random() * 2 - 1; z = Math.random() * 2 - 1; } while (x * x + y * y + z * z > 1); // point uniforme dans une boule
-  AIRV.o.set([x, y, z], i * 3);
-}
-const AIR_SPEED = 24; // cm/s pour une vitesse relative de 1
+// air de l'habitacle : filets le long des mêmes trajets (tiède jusqu'à l'évaporateur, froid ensuite)
+const airIn = (() => { const l = [], c = new THREE.Color(); AIR_PATHS.forEach((nodes) => { const n = nodes.length; for (let i = 0; i < 17; i++) { let a, b, d; do { a = Math.random() * 2 - 1; b = Math.random() * 2 - 1; d = Math.random() * 2 - 1; } while (a * a + b * b + d * d > 1);
+    const cv = new THREE.CatmullRomCurve3(nodes.map((q) => V(q.p.x + a * q.s[0], q.p.y + b * q.s[1], q.p.z + d * q.s[2])), false, 'centripetal');
+    const at = (k, u) => { const T0 = cv.getUtoTmapping(u) * (n - 1), j = Math.min(n - 2, T0 | 0), w = T0 - j; return nodes[j][k] + (nodes[j + 1][k] - nodes[j][k]) * w; };
+    l.push([cv, 0.36, (u) => { c.copy(AIR_HOT).lerp(AIR_COLD, smooth(0.2, 0.8, at('c', u))); return [c.r, c.g, c.b, at('a', u)]; }, 170, cv.getLength()]); } }); return streaks(l, 26); })();
 
 // goutte suivie
 const drop = new THREE.Mesh(new THREE.SphereGeometry(1.9, 24, 16), new THREE.MeshBasicMaterial({ color: '#ffffff' }));
@@ -4460,13 +4577,13 @@ drop.add(halo); drop.renderOrder = 4; rig.add(drop);
 /* ---------- étiquettes ---------- */
 const tagsEl = document.getElementById('lp-tags');
 const TAGS = [
-  { fr: 'Compresseur', en: 'Compressor', at: anchor(30, 58, COMP.z), step: 0 },
-  { fr: 'Condenseur', en: 'Condenser', at: anchor(-30, 54, CZC), step: 1 },
+  { fr: 'Compresseur', en: 'Compressor', num: 1, at: anchor(24, 24, COMP.z), step: 0 },
+  { fr: 'Condenseur', en: 'Condenser', num: 2, at: anchor(-30, 54, CZC), step: 1 },
   { fr: 'Motoventilateur', en: 'Cooling fan', at: anchor(21, 46, 101), step: 1, minor: true, desk: true },
-  { fr: 'Bouteille déshydratante', en: 'Receiver-drier', at: anchor(52, -4, CZC), step: 2 },
+  { fr: 'Bouteille déshydratante', en: 'Receiver-drier', num: 3, at: anchor(52, -4, CZC), step: 2 },
   { fr: 'Pressostat', en: 'Pressure switch', at: anchor(33, 78, 5), step: 0, minor: true },
-  { fr: 'Détendeur', en: 'Expansion valve', at: anchor(43, 51, -26), step: 3 },
-  { fr: 'Évaporateur', en: 'Evaporator', at: anchor(14, 52, -55), step: 4 },
+  { fr: 'Détendeur', en: 'Expansion valve', num: 4, at: anchor(43, 51, -26), step: 3 },
+  { fr: 'Évaporateur', en: 'Evaporator', num: 5, at: anchor(14, 52, -55), step: 4 },
   { fr: 'Pulseur', en: 'Blower', at: anchor(-34, 30, -36), step: 4, minor: true },
   { fr: "Prise d'air", en: 'Air intake', at: anchor(-30, 80, -6), step: 4, minor: true, desk: true },
   { fr: 'Filtre', en: 'Filter', at: anchor(-34, 49, -36), step: 4, minor: true, desk: true },
@@ -4477,6 +4594,12 @@ const TAGS = [
   { fr: 'Courroie', en: 'Belt', at: anchor(XB + 4, 70, 52), step: 0, minor: true, desk: true },
   { fr: 'Calandre', en: 'Grille', at: anchor(-46, 38, 134), step: 1, minor: true, desk: true },
   { fr: 'Cloison', en: 'Bulkhead', at: anchor(50, 62, FW_Z), step: 3, minor: true, desk: true },
+  { fr: 'Eau condensée', en: 'Condensed water', at: anchor(28, -4, -46), step: 4, minor: true, desk: true },
+  { fr: 'Prise de charge HP', en: 'HP service port', at: anchor(52, 73, 74), extra: true }, { fr: 'Prise de charge BP', en: 'LP service port', at: anchor(41, 65, 0), extra: true },
+  { fr: 'Batterie', en: 'Battery', at: anchor(-47.5, 52, 82), extra: true }, { fr: 'Boîte à fusibles', en: 'Fuse box', at: anchor(-58, 66, 64), extra: true }, { fr: 'Calculateur moteur', en: 'Engine control unit', at: anchor(-57, 68, 24), extra: true },
+  { fr: 'Bloc ABS', en: 'ABS unit', at: anchor(-52, 58, 5), extra: true }, { fr: 'Servofrein', en: 'Brake booster', at: anchor(26, 62, -14), extra: true }, { fr: 'Alternateur', en: 'Alternator', at: anchor(30, 36, 88), extra: true },
+  { fr: 'Admission', en: 'Intake manifold', at: anchor(4, 68, 77), extra: true }, { fr: 'Boîte de vitesses', en: 'Gearbox', at: anchor(-34, 24, 50), extra: true }, { fr: "Vase d'expansion", en: 'Coolant tank', at: anchor(15, 63, 92), extra: true }, { fr: 'Boîte à air', en: 'Air filter box', at: anchor(-25, 60, 92), extra: true },
+  { fr: "Moteur d'essuie-glace", en: 'Wiper motor', at: anchor(24, 85, -13), extra: true }, { fr: 'Avertisseur', en: 'Horn', at: anchor(-27, 60, 120), extra: true }, { fr: 'Radiateur moteur', en: 'Engine radiator', at: anchor(-20, 50, 105), extra: true },
   { fr: 'Air extérieur', en: 'Outside air', at: anchor(0, 30, 152), step: 1, air: 'cold', only: true },
   { fr: 'Air réchauffé', en: 'Warmed air', at: anchor(0, 6, 90), step: 1, air: 'hot', only: true },
   { fr: 'Air froid vers les passagers', en: 'Cold air to the occupants', at: anchor(0, 74, -92), step: 4, air: 'cold', only: true },
@@ -4485,10 +4608,10 @@ const TAGS = [
 ];
 for (const t of TAGS) {
   t.el = document.createElement('span');
-  t.el.className = 'lp-tag' + (t.zone ? ' zone' : '') + (t.minor ? ' minor' : '') + (t.air ? ' air ' + t.air : '') + (t.only ? ' off' : '');
+  t.el.className = 'lp-tag' + (t.zone ? ' zone' : '') + (t.minor ? ' minor' : '') + (t.air ? ' air ' + t.air : '') + (t.only ? ' off' : '') + (t.num ? ' num' : '') + (t.extra ? ' extra' : '');
   tagsEl.appendChild(t.el);
 }
-const labelTags = () => { for (const t of TAGS) t.el.innerHTML = T(t.fr, t.en); };
+const labelTags = () => { for (const t of TAGS) t.el.innerHTML = (t.num ? `<b>${t.num}</b>` : '') + T(t.fr, t.en); };
 // sur téléphone, on garde les étiquettes essentielles (les repères supplémentaires « desk » sont réservés aux grands écrans)
 const narrow = matchMedia('(max-width: 760px)');
 const applyNarrow = () => { for (const t of TAGS) if (t.desk) t.el.style.display = narrow.matches ? 'none' : ''; };
@@ -4496,16 +4619,20 @@ narrow.addEventListener('change', applyNarrow); applyNarrow();
 
 /* ---------- étapes, caméra, interaction ---------- */
 const stepEls = [...document.querySelectorAll('#lp-steps li')];
-const hudN = document.getElementById('lp-hud-n'), hudT = document.getElementById('lp-hud-t'), hudS = document.getElementById('lp-hud-s');
+const hudN = document.getElementById('lp-hud-n'), hudT = document.getElementById('lp-hud-t'), hudS = document.getElementById('lp-hud-s'), hudD = document.getElementById('lp-hud-d');
+const SHORT = [
+  ["Entraîné par le moteur, le compresseur aspire le gaz froid (bleu) et le renvoie chaud, à haute pression (orange).", 'Driven by the engine, the compressor draws in the cold gas (blue) and sends it out hot, at high pressure (orange).'],
+  ["Derrière la calandre, l'air extérieur refroidit le gaz, qui devient liquide. La chaleur part dehors.", 'Behind the front grille, the outside air cools the gas, which turns into liquid. The heat goes outside.'],
+  ["Le liquide traverse un réservoir qui retient l'eau et les impuretés.", 'The liquid goes through a reservoir that holds back water and impurities.'],
+  ["Le liquide passe par un trou très étroit : sa pression chute d'un coup et il devient très froid.", 'The liquid goes through a very narrow hole: its pressure drops suddenly and it becomes very cold.'],
+  ["Sous le tableau de bord, l'air soufflé vers l'habitacle cède sa chaleur au fluide. Il ressort froid, et le fluide repart en gaz vers le compresseur.", 'Under the dashboard, the air blown into the cabin gives its heat to the refrigerant. It comes out cold, and the refrigerant returns to the compressor as a gas.'],
+];
 // clés caméra : point visé (repère monde) et demi-étendue visible. La voiture reste en contexte, on zoome sur la zone active.
+// même côté de la voiture à toutes les étapes : on se rapproche de la zone active sans perdre le reste du circuit
 const KEYS = [
-  { t: V(34, 46, 46), r: 62, d: V(0.8, 0.85, 0.55) },      // 1 compression : compresseur, moteur, courroie d'accessoires
-  { t: V(0, 36, 104), r: 62, d: V(0.48, 0.52, 1.0) },    // 2 condensation : calandre, condenseur, motoventilateurs
-  { t: V(40, 38, 96), r: 66, d: V(0.85, 0.6, 0.62) },    // 3 filtration : bouteille, durite vers la cloison
-  { t: V(34, 50, -8), r: 62, d: V(0.9, 0.7, 0.3) },      // 4 détente : détendeur sur la cloison
-  // 5 évaporation : trajet de l'air (auvent, pulseur, évaporateur sous le tableau de bord, gaines, aérateurs, occupants) ; téléphone : vue propre
-  { t: V(8, 52, -46), r: 56, d: V(0.6, 0.72, 0.75), p: V(0.6, 0.8, 0.75), tp: V(10, 52, -48), rp: 1.1 },
-].map((k) => ({ ...k, d: k.d.normalize(), p: k.p && k.p.normalize() }));
+  { t: V(22, 40, 40), r: 66, d: V(0.86, 0.86, 0.6) }, { t: V(6, 36, 92), r: 66, d: V(0.72, 0.62, 0.92) }, { t: V(28, 34, 82), r: 64, d: V(0.86, 0.62, 0.72) },
+  { t: V(30, 44, -2), r: 60, d: V(0.9, 0.8, 0.46) }, { t: V(8, 50, -46), r: 62, d: V(0.72, 0.74, 0.64) },
+].map((k) => ({ ...k, d: k.d.normalize(), tp: k.t.clone(), p: k.d.clone().normalize(), rp: 1.12 }));
 const DIR_P = V(0.3, 1.5, 1.0).normalize(); // téléphone : vue plongeante depuis l'avant
 const controls = new OrbitControls(camera, canvas);
 controls.enableDamping = true; controls.dampingFactor = 0.08; controls.enablePan = true; controls.screenSpacePanning = true;
@@ -4545,8 +4672,7 @@ const distFor = (i) => { const k = KEYS[Math.max(0, i)]; return k.r * (portrait(
 function layout() {
   const w = box.clientWidth, h = box.clientHeight, pr = window.CS.pr(2, w, h);
   renderer.setPixelRatio(pr); renderer.setSize(w, h, false);
-  camera.aspect = w / h; camera.updateProjectionMatrix();
-  ptsMat.uniforms.uH.value = h * pr * 0.5;
+  camera.aspect = w / h; camera.setViewOffset(w, h, portrait() ? 0 : -w * 0.07, portrait() ? -h * 0.07 : 0, w, h); camera.updateProjectionMatrix();
   const v = THREE.MathUtils.degToRad(camera.fov) / 2;
   fitA = Math.min(v, Math.atan(Math.tan(v) * camera.aspect));
   const dir = camera.position.clone().sub(controls.target).normalize();
@@ -4568,6 +4694,8 @@ let u = 0.002, playing = !reduce, visible = false, last = 0, needs = true, step 
 const btn = document.getElementById('lp-play');
 const xbtn = document.getElementById('lp-xray');
 if (xbtn) xbtn.addEventListener('click', () => { const on = xbtn.getAttribute('aria-pressed') !== 'true'; xbtn.setAttribute('aria-pressed', String(on)); setXray(on); poke(); });
+const nbtn = document.getElementById('lp-names');
+if (nbtn) nbtn.addEventListener('click', () => { const on = nbtn.getAttribute('aria-pressed') !== 'true'; nbtn.setAttribute('aria-pressed', String(on)); box.classList.toggle('names', on); });
 const label = () => { btn.innerHTML = playing ? T('Pause', 'Pause') : T('Lecture', 'Play'); btn.setAttribute('aria-pressed', String(!playing)); };
 const stepOf = (x) => STEPS.findIndex((s) => x >= s.a && x < s.b);
 function setStep(i) {
@@ -4575,58 +4703,28 @@ function setStep(i) {
   stepEls.forEach((li, k) => { li.classList.toggle('on', k === i); if (k !== i) li.querySelector('.pg').style.width = '0'; });
   const li = stepEls[i];
   hudN.textContent = i + 1;
-  hudT.innerHTML = li.querySelector('.t').innerHTML; hudS.innerHTML = li.querySelector('.st').innerHTML;
+  hudT.innerHTML = li.querySelector('.t').innerHTML; hudS.innerHTML = li.querySelector('.st').innerHTML; hudD.innerHTML = T(...SHORT[i]);
   for (const t of TAGS) {
-    if (t.zone) continue;
+    if (t.zone || t.extra) continue;
     t.el.classList.toggle('on', t.step === i && !t.air);
     if (t.only) t.el.classList.toggle('off', t.step !== i);
   }
 }
 const tmp = [0, 0, 0], col = new THREE.Color();
+// eau condensée sur l'évaporateur : elle goutte sous la voiture
+const dripM = new THREE.InstancedMesh(new THREE.SphereGeometry(0.75, 12, 10), new THREE.MeshStandardMaterial({ color: '#9fd8ff', roughness: 0.1, metalness: 0.1 }), 3); dripM.frustumCulled = false; rig.add(dripM); const dM = new THREE.Matrix4();
+function drips(on) { dripM.visible = on; if (!on) return; for (let i = 0; i < 3; i++) { const x = (clock * 0.7 + i / 3) % 1, f = smooth(0, 0.35, x), y = -2 - Math.max(0, x - 0.35) ** 2 * 15; dripM.setMatrixAt(i, dM.makeScale(f, f * (1 + 0.5 * Math.max(0, x - 0.35)), f).setPosition(28, y, -46.6)); } dripM.instanceMatrix.needsUpdate = true; }
 function update(dt) {
   clock += dt;
   // fluide
-  const P = fluid.geometry.attributes.position.array, Cc = fluid.geometry.attributes.color.array, S = fluid.geometry.attributes.size.array, A = fluid.geometry.attributes.alpha.array;
-  const flowU = clock / LAP;
-  for (let i = 0; i < NF; i++) {
-    const k = lutAt(i / NF + flowU, tmp);
-    P[i * 3] = tmp[0]; P[i * 3 + 1] = tmp[1]; P[i * 3 + 2] = tmp[2];
-    Cc[i * 3] = LUT.c[k * 3]; Cc[i * 3 + 1] = LUT.c[k * 3 + 1]; Cc[i * 3 + 2] = LUT.c[k * 3 + 2];
-    S[i] = LUT.s[k]; A[i] = 0.85 * LUT.v[k];
-  }
-  for (const n of ['position', 'color', 'size', 'alpha']) fluid.geometry.attributes[n].needsUpdate = true;
+  fluidS.material.uniforms.uT.value = clock / LAP * Math.round(total / F_PER);
   // goutte suivie : même vitesse que le fluide
   const k = lutAt(u, tmp); drop.position.set(tmp[0], tmp[1], tmp[2]); drop.visible = LUT.v[k] > 0;
   drop.material.color.setRGB(1, 1, 1); halo.material.color.setRGB(LUT.c[k * 3], LUT.c[k * 3 + 1], LUT.c[k * 3 + 2]);
   setStep(stepOf(((u % 1) + 1) % 1));
   // air
-  for (const f of flows) {
-    const g = f.pts.geometry, Pp = g.attributes.position.array, Ca = g.attributes.color.array, Sa = g.attributes.size.array, Aa = g.attributes.alpha.array;
-    const boost = step === f.step ? 1 : 0.45;
-    for (let i = 0; i < f.n; i++) {
-      const t = (f.ph[i] + clock * 0.32) % 1, z = f.z0 + (f.z1 - f.z0) * t;
-      const x = f.x[0] + (f.x[1] - f.x[0]) * f.xy[i * 2], y = f.y[0] + (f.y[1] - f.y[0]) * f.xy[i * 2 + 1] + Math.sin(t * 9 + i) * 0.6;
-      Pp[i * 3] = x; Pp[i * 3 + 1] = y; Pp[i * 3 + 2] = z;
-      const past = smooth(-3, 3, (f.z0 > f.z1 ? f.zc - z : z - f.zc));
-      col.copy(f.c0).lerp(f.c1, past); Ca[i * 3] = col.r; Ca[i * 3 + 1] = col.g; Ca[i * 3 + 2] = col.b;
-      Sa[i] = 1.25; Aa[i] = boost * 0.75 * smooth(0, 0.12, t) * (1 - smooth(0.82, 1, t));
-    }
-    for (const n of ['position', 'color', 'size', 'alpha']) g.attributes[n].needsUpdate = true;
-  }
-  { // air de ventilation : chaque particule suit son trajet (auvent → aérateur), tiède avant l'évaporateur, froide après
-    const g = AIRV.pts.geometry, Pp = g.attributes.position.array, Ca = g.attributes.color.array, Sa = g.attributes.size.array, Aa = g.attributes.alpha.array;
-    const boost = step === 4 ? 0.85 : 0.3;
-    for (let i = 0; i < AIRV.n; i++) {
-      const L = AIRV.L[(i / AIRV.per) | 0], f = ((AIRV.ph[i] + clock * AIR_SPEED / L.T) % 1) * (L.n - 1), j = f | 0, w = f - j, j1 = Math.min(L.n - 1, j + 1);
-      for (let a = 0; a < 3; a++) {
-        const s = L.s[j * 3 + a] + (L.s[j1 * 3 + a] - L.s[j * 3 + a]) * w;
-        Pp[i * 3 + a] = L.p[j * 3 + a] + (L.p[j1 * 3 + a] - L.p[j * 3 + a]) * w + AIRV.o[i * 3 + a] * s;
-      }
-      col.copy(AIR_HOT).lerp(AIR_COLD, L.c[j] + (L.c[j1] - L.c[j]) * w); Ca[i * 3] = col.r; Ca[i * 3 + 1] = col.g; Ca[i * 3 + 2] = col.b;
-      Sa[i] = 1.3; Aa[i] = boost * (L.a[j] + (L.a[j1] - L.a[j]) * w);
-    }
-    for (const n of ['position', 'color', 'size', 'alpha']) g.attributes[n].needsUpdate = true;
-  }
+  airOut.material.uniforms.uT.value = clock * 0.75; airIn.material.uniforms.uT.value = clock * 0.95; airOut.material.uniforms.uO.value = step === 1 ? 0.95 : 0.3; airIn.material.uniforms.uO.value = step === 4 ? 0.95 : 0.2;
+  drips(step === 4);
   for (const r of condFans) r.rotation.z -= dt * 9;
   blower.rotation.z += dt * 12; driveStep(dt);
   needs = true;
@@ -4653,6 +4751,7 @@ function frame(now) {
     if (playing) { const s = STEPS[stepOf(u)] || STEPS[0]; u = (u + dt * (s.b - s.a) / DUR[stepOf(u) < 0 ? 0 : stepOf(u)]) % 1; update(dt); }
     else if (dt) { update(0); }
     steerCamera(dt);
+    const zf = step === 1 || step === 2 ? 88 : 118, dz = zf - CUT.uZF.value; if (Math.abs(dz) > 0.05) { CUT.uZF.value += dz * (reduce || !dt ? 1 : 1 - Math.exp(-dt * 3)); needs = true; }
     const kT = step === 4 ? 1 : 0;
     if (airK !== kT) { const nk = reduce || !dt ? kT : airK + (kT - airK) * (1 - Math.exp(-dt * 3)); setAirK(Math.abs(nk - kT) < 0.01 ? kT : nk); needs = true; }
     if (controls.update()) needs = true;
@@ -5929,7 +6028,9 @@ requestAnimationFrame(frame);
    Repère CAO (mm) : Z = axe de l'arbre (avant, côté poulie = -Z), X vers le haut de l'écran.
    Orifice d'aspiration : sur le corps, axe (1, 1, 0) à z ≈ 41 (zone des spirales). Orifice de refoulement : face +X du corps, (≈ 68, 29, 99).
    Trou de refoulement de la volute fixe : centre (5,5 ; 0,5), Ø 12. Clapet souple à x = 5,5, charnière vers y ≈ 33, z ≈ 74,9.
-   Poches : coupe des deux volutes à z = 45 (données GP), orbite de rayon E autour de C (ajustée pour que les flancs se touchent sans se traverser). */
+   Poches : coupe des deux volutes à z = 45 (contours SP, facettes de la maquette lissées), orbite de rayon E autour de C.
+   SP.A et SP.B : position des deux familles de contacts sur chaque contour (fraction du périmètre), tous les 5° d'arbre :
+   une poche est limitée par le contact d'angle φ et par celui d'angle φ + 360°. Elle se ferme à 85° et s'ouvre au centre à 395°. */
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
@@ -5945,10 +6046,28 @@ const nf = (v, d = 0) => v.toLocaleString(CS.lang === 'fr' ? 'fr-FR' : 'en-GB', 
 const DEG = Math.PI / 180;
 
 /* ---------- données de la coupe (mm, repère CAO) ---------- */
-const GP = {"F":[[-46.9,3.8,-45.6,-6.6,-42.9,-14.3,-38.9,-21.3,-33.0,-28.0,-27.1,-32.5,-20.6,-36.0,-12.2,-38.5,-4.7,-39.2,1.4,-38.8,7.4,-37.5,13.3,-35.1,18.7,-31.8,25.4,-25.5,29.3,-19.9,32.2,-13.7,33.6,-7.8,34.1,-1.8,33.6,3.7,32.4,9.0,29.7,15.1,26.9,19.2,20.2,25.6,16.7,27.9,9.4,30.6,3.4,31.4,-1.3,31.2,-8.4,29.5,-15.7,25.7,-20.1,21.6,-23.0,17.4,-25.5,12.0,-26.6,2.5,-25.9,-1.8,-23.8,-7.3,-20.7,-11.7,-17.3,-14.8,-10.0,-18.4,-5.8,-19.2,-1.4,-19.1,2.8,-17.8,6.7,-15.7,9.8,-13.1,12.1,-9.8,13.6,-5.7,14.0,-1.6,13.2,3.1,10.3,7.3,8.1,8.3,6.7,8.5,5.0,8.2,3.0,7.5,0.4,6.0,-6.5,0.5,-8.3,0.1,-9.9,0.8,-10.9,2.2,-10.8,7.2,-9.0,10.7,-5.4,13.9,-2.0,15.4,1.5,15.9,6.4,15.3,10.4,13.5,14.8,9.4,17.8,3.4,18.5,-2.8,17.7,-7.8,14.6,-14.1,10.9,-18.2,3.5,-22.4,-5.2,-23.7,-14.0,-21.9,-18.9,-19.4,-23.2,-15.8,-27.9,-9.5,-30.7,-2.1,-31.3,3.2,-31.0,8.5,-28.9,16.1,-25.7,21.9,-21.5,26.8,-15.4,31.3,-7.2,34.8,-0.4,35.9,5.5,35.9,15.5,33.4,24.5,28.1,29.4,23.4,33.3,17.8,36.1,12.3,37.9,6.4,38.7,-0.8,38.2,-8.0,35.3,-18.4,31.8,-24.8,27.1,-30.5,22.4,-34.7,17.2,-38.2,10.2,-41.4,0.6,-43.6,-6.5,-43.8,-9.8,-43.6,-14.4,-44.6,-15.1,-45.1,-16.8,-48.8,-18.1,-48.8,-25.7,-45.4,-32.5,-41.0,-33.7,-39.5,-33.4,-35.8,-40.4,-28.7,-44.2,-23.7,-46.2,-21.8,-49.2,-20.7,-51.4,-19.0,-52.2,-15.7,-51.2,-12.5,-50.7,-9.6,-51.6,-5.1,-53.8,-1.8,-55.0,0.7,-54.2,3.4,-53.0,6.3,-52.6,11.1,-51.4,17.5,-49.3,23.9,-44.6,32.0,-39.0,38.7,-30.9,45.3,-19.9,51.0,-8.2,54.1,-1.0,54.8,8.2,54.2,12.2,53.4,11.6,50.8,6.5,51.6,-2.8,51.5,-15.7,48.3,-24.0,44.3,-30.7,39.4,-36.4,33.4,-41.3,26.2,-45.4,16.1,-46.6,10.0]],"M":[[-10.6,-12.7,-16.9,-8.1,-20.7,-0.2,-20.7,8.4,-18.3,14.4,-10.5,22.4,-4.1,25.1,2.6,25.8,9.1,24.9,17.1,21.0,22.7,15.8,25.5,11.4,28.4,2.8,28.3,-7.6,24.9,-17.1,19.8,-24.0,11.1,-30.4,-2.1,-34.0,-10.2,-33.6,-20.8,-30.1,-28.2,-25.2,-35.9,-16.0,-39.3,-8.7,-41.3,5.8,-38.7,18.2,-30.8,31.4,-21.7,39.1,-15.5,42.4,-7.2,45.0,1.1,45.9,11.0,45.1,24.8,39.9,27.4,38.4,30.9,36.7,36.6,31.6,42.1,24.3,46.9,14.6,49.2,5.5,49.6,-6.1,47.4,-17.0,40.0,-30.6,34.4,-36.9,21.1,-45.9,9.9,-49.6,7.1,-50.1,6.7,-48.3,18.8,-43.7,28.4,-37.1,37.0,-27.1,42.5,-14.9,44.3,-1.6,42.7,9.9,38.9,19.1,31.9,28.8,27.0,32.9,18.0,38.1,7.4,41.0,-3.2,40.9,-11.5,39.0,-19.1,35.2,-25.9,29.8,-30.9,23.5,-35.8,11.8,-36.2,-2.1,-31.5,-14.3,-23.7,-22.8,-16.0,-27.2,-4.3,-29.4,5.9,-27.7,13.5,-23.4,20.0,-16.4,23.6,-7.5,23.6,3.0,21.0,9.9,16.3,15.7,9.5,19.8,0.1,21.1,-5.0,19.9,-9.6,17.4,-15.2,10.3,-16.5,3.2,-14.8,-2.7,-13.1,-4.4,-10.8,-6.4,-7.6,-7.4,-5.8,-7.4,-3.2,-6.8,-1.1,-5.6,6.6,0.7,7.3,0.8,8.0,0.6,8.4,0.0,8.6,-0.8,7.5,-6.9,3.7,-11.5,0.6,-13.1,-5.0,-13.9]],"C":[-0.15,0.2],"E":4.95,"curve":[[74,1177,-43.1,5.8],[76,1172,-43.2,5.8],[78,1169,-43.3,5.8],[80,1166,-43.3,5.9],[82,1163,-43.4,5.9],[84,1161,-43.5,5.9],[86,1158,-43.6,5.9],[88,1155,-43.7,5.9],[90,1152,-43.8,5.9],[92,1148,-43.9,5.9],[94,1145,-43.9,5.9],[96,1142,30.8,1.0],[98,1139,30.7,1.0],[100,1136,30.6,1.0],[102,1133,30.5,1.0],[104,1130,30.4,1.0],[106,1126,30.3,1.0],[108,1123,30.3,1.0],[110,1119,30.2,1.0],[112,1116,30.1,1.0],[114,1111,30.0,1.0],[116,1108,29.9,1.0],[118,1105,29.9,1.0],[120,1102,29.9,-2.5],[122,1098,29.8,-2.5],[124,1095,29.7,-2.5],[126,1091,29.6,-2.6],[128,1087,29.6,-2.6],[130,1084,29.5,-2.7],[132,1080,29.4,-2.8],[134,1072,29.3,-3.9],[136,1069,29.3,-2.9],[138,1065,29.2,-2.9],[140,1062,29.2,-3.0],[142,1059,29.1,-3.1],[144,1055,29.1,-3.1],[146,1052,29.0,-3.2],[148,1051,29.0,-3.3],[150,1047,28.9,-3.4],[152,1044,28.9,-3.4],[154,1041,28.8,-3.5],[156,1035,28.8,-3.6],[158,1032,28.8,-3.7],[160,1028,28.7,-3.8],[162,1025,28.7,-3.8],[164,1022,28.7,-3.9],[166,1018,28.6,-4.0],[168,1015,28.6,-4.1],[170,1011,28.6,-4.1],[172,1008,28.6,-4.1],[174,1004,28.6,-4.1],[176,997,28.6,-4.4],[178,994,28.5,-4.5],[180,991,28.5,-4.6],[182,988,28.5,-4.7],[184,985,28.5,-4.7],[186,981,28.6,-4.7],[188,977,28.6,-4.7],[190,974,28.6,-4.7],[192,971,28.6,-4.7],[194,967,28.6,-4.7],[196,963,28.6,-4.7],[198,960,28.7,-4.7],[200,956,28.7,-4.7],[202,952,28.7,-4.7],[204,950,28.8,-4.7],[206,946,28.8,-4.7],[208,942,28.8,-4.7],[210,939,28.9,-4.8],[212,936,28.9,-4.9],[214,933,29.0,-5.1],[216,929,29.0,-5.2],[218,925,29.0,-5.3],[220,922,29.1,-5.5],[222,920,29.2,-5.3],[224,917,29.2,-5.3],[226,914,29.3,-5.4],[228,911,29.3,-5.5],[230,907,29.5,-3.9],[232,904,29.5,-3.9],[234,901,29.6,-2.9],[236,897,29.7,-2.9],[238,893,29.8,-3.0],[240,890,29.9,-3.0],[242,887,29.9,-3.1],[244,883,30.0,-3.1],[246,880,30.1,-3.1],[248,876,30.2,-3.2],[250,874,30.2,-3.2],[252,870,30.3,-3.2],[254,867,30.4,-3.2],[256,863,30.5,-3.3],[258,860,30.6,-3.3],[260,857,30.7,-3.3],[262,853,30.7,-3.4],[264,850,30.8,-3.4],[266,846,30.9,-3.4],[268,842,31.0,-3.4],[270,839,31.1,-3.4],[272,835,31.2,-3.4],[274,832,31.3,-3.4],[276,829,31.3,-3.4],[278,821,-22.7,-3.4],[280,818,-22.7,-3.3],[282,815,-22.6,-3.3],[284,811,-22.5,-3.3],[286,808,-22.4,-3.2],[288,804,-22.3,-3.2],[290,799,-22.7,0.5],[292,796,-22.6,0.6],[294,793,-22.6,0.6],[296,790,-22.5,0.6],[298,787,-22.4,0.7],[300,784,-22.3,0.7],[302,781,-22.3,0.7],[304,777,-22.2,0.8],[306,774,-22.1,0.8],[308,770,-22.2,3.1],[310,767,-21.6,6.4],[312,763,-21.5,6.6],[314,760,-21.5,6.7],[316,757,-21.4,6.8],[318,753,-21.3,6.9],[320,750,-21.3,7.0],[322,746,-21.2,7.2],[324,743,-21.1,7.3],[326,739,-21.1,7.5],[328,735,-21.4,6.1],[330,733,-21.4,4.9],[332,729,-21.4,5.0],[334,726,-21.3,5.1],[336,723,-21.3,5.1],[338,720,-21.3,5.2],[340,716,-21.2,5.3],[342,713,-21.2,5.4],[344,709,-21.2,5.5],[346,706,-21.1,5.5],[348,702,-21.1,5.6],[350,698,-21.1,5.7],[352,695,-21.1,5.8],[354,691,-21.1,5.9],[356,689,-21.1,6.0],[358,685,-21.0,6.1],[360,682,-21.0,6.3],[362,679,-21.0,6.7],[364,675,-21.0,7.0],[366,671,-21.1,5.8],[368,667,-21.1,5.9],[370,664,-21.1,6.0],[372,661,-21.1,6.1],[374,658,-21.1,6.2],[376,654,-21.1,6.3],[378,651,-21.1,6.3],[380,648,-21.2,6.4],[382,644,-21.2,6.5],[384,641,-21.2,6.6],[386,637,-21.3,6.7],[388,634,-21.3,6.7],[390,631,-21.3,6.8],[392,628,-21.4,7.3],[394,624,-21.4,7.4],[396,621,-21.4,7.6]],"h":32.9};
-const ZC = 45, H = GP.h, A0 = GP.curve[0][1], AD = GP.curve[GP.curve.length - 1][1];
-const TH0 = GP.curve[0][0], TH1 = GP.curve[GP.curve.length - 1][0] + 2; // fermeture et ouverture de la poche suivie (degrés)
-const POSE = 5.425; // décalage en X de la volute mobile dans la maquette (position CAO)
+const SP = {"F":[-46.9,3.8,-46.79,1.86,-46.61,-0.25,-46.35,-2.44,-46.01,-4.59,-45.6,-6.6,-45.34,-7.63,-44.75,-9.62,-44.07,-11.52,-43.31,-13.38,-42.47,-15.21,-41.56,-17.0,-40.57,-18.75,-39.48,-20.46,-38.25,-22.18,-36.1,-24.81,-34.56,-26.47,-33.0,-28.0,-32.19,-28.73,-30.54,-30.09,-28.85,-31.33,-27.1,-32.5,-25.32,-33.61,-23.5,-34.63,-21.59,-35.57,-20.6,-36.0,-18.59,-36.76,-16.47,-37.45,-14.31,-38.03,-12.2,-38.5,-11.11,-38.69,-8.93,-38.97,-6.78,-39.13,-4.7,-39.2,-2.62,-39.17,-0.6,-39.04,2.41,-38.65,4.42,-38.27,6.41,-37.79,8.4,-37.17,10.39,-36.42,12.35,-35.57,14.23,-34.62,16.02,-33.62,17.8,-32.46,19.45,-31.21,21.0,-29.9,22.57,-28.45,24.06,-26.96,25.4,-25.5,26.87,-23.67,28.14,-21.82,29.3,-19.9,30.4,-17.88,31.38,-15.79,32.2,-13.7,32.8,-11.74,33.25,-9.78,33.75,-6.8,33.97,-4.79,34.09,-2.79,34.07,-0.68,34.0,0.42,33.76,2.61,33.42,4.77,33.0,6.87,32.73,7.93,32.04,10.02,31.18,12.13,30.2,14.16,29.07,16.19,28.44,17.19,27.74,18.17,26.29,19.89,24.85,21.4,23.24,22.95,21.63,24.4,20.2,25.6,18.5,26.87,17.67,27.38,16.7,27.9,14.81,28.76,12.64,29.6,10.44,30.32,9.4,30.6,7.34,31.02,5.33,31.27,3.4,31.4,1.07,31.42,-0.08,31.34,-2.24,31.06,-4.26,30.68,-6.35,30.17,-7.39,29.85,-9.34,29.13,-11.26,28.27,-13.14,27.29,-14.04,26.77,-15.7,25.7,-16.55,25.07,-18.09,23.73,-18.79,23.03,-20.1,21.6,-20.76,20.8,-21.93,19.15,-23.0,17.4,-24.12,15.39,-24.64,14.34,-25.1,13.21,-25.5,12.0,-25.74,11.05,-25.95,10.02,-26.29,7.78,-26.57,4.42,-26.6,2.5,-26.53,1.31,-26.39,0.27,-26.17,-0.74,-25.59,-2.88,-25.22,-4.01,-24.32,-6.25,-23.8,-7.3,-22.67,-9.17,-22.03,-10.06,-20.7,-11.7,-19.14,-13.33,-18.29,-14.07,-17.3,-14.8,-15.66,-15.81,-14.72,-16.32,-12.75,-17.29,-10.85,-18.09,-10.0,-18.4,-8.89,-18.73,-7.85,-18.95,-6.84,-19.1,-4.71,-19.27,-3.6,-19.28,-2.49,-19.23,-1.4,-19.1,-0.33,-18.88,0.73,-18.57,2.8,-17.8,4.81,-16.84,6.7,-15.7,8.34,-14.48,9.1,-13.81,9.8,-13.1,10.45,-12.34,11.05,-11.53,11.6,-10.69,12.1,-9.8,12.57,-8.83,12.98,-7.8,13.32,-6.75,13.6,-5.7,13.8,-4.69,13.93,-3.67,14.0,-2.65,14.0,-1.6,13.94,-0.43,13.8,0.77,13.57,1.96,13.2,3.1,12.76,4.04,12.21,4.98,11.59,5.89,10.94,6.68,10.3,7.3,9.18,7.95,8.1,8.3,6.7,8.5,5.0,8.2,4.02,7.91,3.0,7.5,1.35,6.62,0.4,6.0,-1.2,4.74,-4.99,1.52,-5.81,0.91,-6.5,0.5,-8.3,0.1,-9.9,0.8,-10.9,2.2,-10.99,5.28,-10.95,6.27,-10.8,7.2,-10.37,8.45,-9.76,9.61,-9.0,10.7,-8.23,11.59,-7.32,12.44,-6.36,13.23,-5.4,13.9,-4.29,14.53,-3.16,15.02,-2.0,15.4,-0.87,15.67,0.28,15.84,1.5,15.9,2.68,15.87,3.94,15.76,5.2,15.58,6.4,15.3,7.45,14.97,8.45,14.57,9.43,14.09,10.4,13.5,11.95,12.35,13.46,10.96,14.16,10.2,14.8,9.4,15.42,8.5,16.01,7.54,16.55,6.53,17.03,5.5,17.45,4.45,17.8,3.4,18.06,2.38,18.25,1.34,18.47,-0.77,18.5,-2.8,18.36,-4.82,18.21,-5.8,17.99,-6.79,17.7,-7.8,17.02,-9.62,16.59,-10.56,15.64,-12.42,14.6,-14.1,13.95,-15.02,13.28,-15.87,12.57,-16.67,11.78,-17.44,10.9,-18.2,9.3,-19.39,8.4,-19.97,6.5,-21.08,5.5,-21.58,3.5,-22.4,2.47,-22.73,0.32,-23.24,-1.88,-23.57,-4.1,-23.7,-5.2,-23.7,-6.32,-23.64,-7.47,-23.51,-8.62,-23.32,-10.91,-22.83,-12.0,-22.53,-14.0,-21.9,-15.1,-21.48,-16.12,-21.02,-17.07,-20.52,-18.9,-19.4,-20.68,-18.11,-21.53,-17.41,-22.37,-16.64,-23.91,-15.03,-25.34,-13.31,-26.71,-11.44,-27.9,-9.5,-28.42,-8.49,-28.91,-7.43,-29.76,-5.26,-30.44,-3.11,-30.93,-1.0,-31.09,0.07,-31.26,2.15,-31.32,4.25,-31.26,6.32,-31.16,7.39,-30.81,9.53,-30.31,11.74,-29.66,13.99,-28.9,16.1,-28.45,17.14,-27.44,19.12,-26.31,20.99,-25.08,22.77,-23.75,24.45,-22.29,26.03,-21.5,26.8,-19.92,28.18,-18.2,29.5,-16.36,30.73,-15.4,31.3,-13.45,32.33,-11.37,33.29,-10.31,33.73,-8.21,34.49,-6.04,35.1,-3.75,35.54,-1.5,35.8,1.92,36.05,4.23,36.02,6.4,35.78,9.37,35.24,12.5,34.44,14.53,33.77,16.46,32.99,18.38,32.03,21.18,30.4,23.74,28.67,25.45,27.35,27.14,25.83,27.92,25.05,29.4,23.4,30.81,21.61,32.11,19.71,33.83,16.9,35.27,14.17,36.1,12.3,37.13,9.42,37.67,7.43,37.9,6.4,38.25,4.4,38.6,1.28,38.7,-0.8,38.66,-3.82,38.5,-5.86,38.2,-8.0,37.81,-10.01,37.0,-13.27,36.36,-15.44,35.66,-17.47,34.86,-19.42,34.41,-20.39,33.43,-22.21,32.37,-23.94,31.19,-25.66,29.89,-27.36,28.51,-28.98,27.1,-30.5,25.58,-32.0,24.02,-33.39,22.4,-34.7,20.74,-35.94,19.03,-37.1,17.2,-38.2,15.34,-39.2,13.37,-40.15,11.28,-41.01,9.2,-41.72,7.08,-42.32,3.77,-43.08,0.6,-43.6,-1.58,-43.79,-3.7,-43.84,-6.5,-43.8,-8.71,-43.61,-9.8,-43.6,-11.0,-43.75,-12.31,-44.0,-13.52,-44.3,-14.4,-44.6,-15.1,-45.1,-15.51,-45.77,-16.8,-48.8,-18.1,-48.8,-18.76,-48.62,-20.53,-47.93,-23.71,-46.44,-25.7,-45.4,-28.56,-43.75,-31.23,-42.0,-32.5,-41.0,-33.7,-39.5,-33.4,-35.8,-38.05,-31.2,-39.73,-29.45,-41.13,-27.8,-43.64,-24.38,-45.18,-22.63,-46.2,-21.8,-47.16,-21.39,-48.22,-21.09,-49.2,-20.7,-50.34,-19.89,-51.4,-19.0,-52.07,-16.79,-52.2,-15.7,-51.98,-14.62,-51.2,-12.5,-50.86,-11.08,-50.7,-9.6,-50.77,-8.52,-50.95,-7.35,-51.23,-6.18,-51.6,-5.1,-52.27,-3.92,-53.8,-1.8,-55.0,0.7,-54.2,3.4,-53.36,5.27,-53.0,6.3,-52.83,7.39,-52.71,9.82,-52.6,11.1,-52.1,14.25,-51.4,17.5,-50.83,19.63,-50.16,21.74,-49.76,22.81,-48.89,24.78,-47.44,27.52,-46.34,29.37,-45.18,31.15,-43.96,32.89,-42.65,34.62,-40.55,37.1,-38.28,39.4,-36.78,40.78,-35.2,42.13,-32.68,44.08,-30.07,45.84,-28.33,46.89,-26.52,47.92,-24.66,48.89,-22.76,49.79,-19.9,51.0,-16.97,52.01,-14.95,52.6,-12.93,53.11,-10.95,53.56,-8.2,54.1,-5.05,54.56,-3.08,54.73,-0.01,54.8,3.22,54.67,7.34,54.31,9.32,54.02,12.2,53.4,11.6,50.8,8.65,51.33,6.5,51.6,3.66,51.75,0.5,51.76,-1.69,51.62,-4.71,51.21,-7.77,50.59,-10.88,49.81,-13.87,48.92,-16.73,47.92,-18.68,47.1,-21.41,45.77,-24.0,44.3,-26.64,42.59,-29.12,40.73,-31.47,38.71,-32.95,37.28,-35.06,35.0,-36.4,33.4,-38.36,30.85,-39.59,29.07,-40.75,27.19,-41.78,25.27,-42.73,23.26,-43.62,21.14,-44.79,18.01,-45.4,16.1,-45.95,13.97,-46.47,11.01,-46.81,8.0,-46.92,5.99],"M":[-10.6,-12.7,-12.5,-11.72,-13.46,-11.12,-14.4,-10.45,-15.3,-9.72,-16.14,-8.93,-16.9,-8.1,-17.54,-7.27,-18.15,-6.36,-18.71,-5.4,-19.22,-4.39,-19.68,-3.36,-20.09,-2.3,-20.43,-1.25,-20.7,-0.2,-20.9,0.85,-21.03,1.94,-21.12,4.16,-21.08,5.27,-20.87,7.41,-20.46,9.48,-20.18,10.5,-19.83,11.48,-19.41,12.44,-18.9,13.41,-18.3,14.4,-17.79,15.14,-16.56,16.71,-15.87,17.52,-14.37,19.1,-12.8,20.58,-12.01,21.26,-10.5,22.4,-9.45,23.06,-8.4,23.61,-7.34,24.07,-5.19,24.8,-3.0,25.35,-1.89,25.54,0.36,25.76,1.49,25.8,3.69,25.77,5.84,25.59,6.91,25.43,8.0,25.2,9.1,24.9,11.12,24.18,13.2,23.25,15.23,22.17,16.19,21.59,18.01,20.34,18.9,19.63,20.56,18.12,21.33,17.34,22.7,15.8,23.96,14.13,25.0,12.4,25.88,10.59,26.64,8.81,27.36,6.87,27.68,5.86,28.21,3.82,28.54,1.81,28.72,-0.25,28.77,-2.37,28.74,-3.44,28.59,-5.55,28.3,-7.6,27.87,-9.58,27.28,-11.55,26.94,-12.53,26.19,-14.43,24.9,-17.1,23.82,-18.98,22.62,-20.73,21.3,-22.4,19.8,-24.0,17.51,-26.12,15.82,-27.48,14.02,-28.75,12.1,-29.89,10.19,-30.81,8.24,-31.59,5.08,-32.58,1.86,-33.36,-1.17,-33.89,-3.19,-34.1,-5.23,-34.16,-7.18,-34.05,-9.16,-33.78,-11.13,-33.41,-14.07,-32.66,-17.07,-31.67,-19.0,-30.91,-20.8,-30.1,-22.8,-29.06,-24.67,-27.93,-26.45,-26.66,-28.2,-25.2,-29.71,-23.75,-31.24,-22.12,-33.43,-19.48,-35.35,-16.84,-36.46,-15.1,-37.44,-13.38,-38.26,-11.64,-38.97,-9.75,-39.55,-7.83,-40.23,-4.91,-40.63,-2.8,-41.07,0.49,-41.25,2.68,-41.32,4.79,-41.25,6.87,-41.05,8.98,-40.74,11.06,-40.31,13.11,-39.43,16.17,-38.7,18.2,-37.5,20.95,-36.55,22.81,-34.97,25.58,-33.23,28.23,-32.02,29.88,-30.8,31.4,-29.25,33.08,-27.59,34.63,-25.87,36.07,-24.15,37.38,-21.7,39.1,-19.91,40.23,-18.2,41.17,-16.44,42.0,-14.53,42.79,-12.5,43.53,-10.39,44.2,-8.26,44.76,-6.18,45.2,-4.13,45.53,-2.07,45.75,0.03,45.87,3.22,45.91,5.37,45.84,7.57,45.67,9.84,45.34,11.0,45.1,12.97,44.58,15.13,43.88,17.36,43.06,19.56,42.19,22.54,40.93,24.8,39.9,25.82,39.36,27.4,38.4,29.68,37.39,30.9,36.7,31.67,36.15,33.31,34.82,34.15,34.06,35.81,32.44,37.25,30.88,38.53,29.36,40.37,26.91,41.54,25.19,42.64,23.4,44.22,20.56,45.68,17.57,46.52,15.58,47.26,13.6,47.89,11.62,48.42,9.63,48.85,7.61,49.2,5.5,49.45,3.48,49.69,0.31,49.75,-1.85,49.72,-4.0,49.6,-6.1,49.29,-9.09,48.98,-11.05,48.58,-13.01,48.06,-14.99,47.75,-15.99,47.06,-17.9,46.26,-19.76,44.82,-22.66,43.23,-25.54,41.58,-28.24,40.0,-30.6,38.69,-32.39,37.42,-33.94,36.04,-35.39,34.4,-36.9,33.04,-38.04,29.87,-40.47,27.25,-42.29,25.45,-43.45,23.67,-44.52,21.94,-45.48,20.05,-46.39,18.95,-46.85,17.83,-47.27,15.58,-48.03,13.42,-48.68,9.9,-49.6,8.39,-49.9,7.1,-50.1,6.7,-48.3,13.9,-45.79,15.92,-45.02,17.86,-44.17,18.8,-43.7,21.59,-42.13,23.37,-41.0,25.09,-39.79,27.59,-37.81,29.85,-35.75,31.27,-34.32,32.66,-32.81,34.64,-30.43,36.45,-27.95,38.06,-25.35,39.05,-23.54,39.96,-21.67,40.8,-19.77,41.55,-17.83,42.5,-14.9,43.24,-11.88,43.79,-8.78,44.14,-5.66,44.26,-3.6,44.3,-1.6,44.16,1.64,43.78,4.83,43.41,6.9,42.95,8.92,42.05,12.04,41.69,13.08,40.88,15.11,39.44,18.1,37.8,20.95,36.56,22.86,35.23,24.73,33.19,27.33,31.9,28.8,31.09,29.63,30.32,30.35,28.77,31.63,26.23,33.43,24.57,34.54,22.77,35.65,19.93,37.21,18.97,37.68,17.0,38.5,14.93,39.25,12.8,39.89,9.55,40.65,7.4,41.0,6.34,41.12,5.27,41.2,3.11,41.27,0.95,41.23,-1.17,41.1,-3.2,40.9,-5.37,40.59,-7.46,40.18,-8.49,39.93,-10.5,39.34,-12.49,38.63,-13.47,38.22,-15.4,37.31,-17.28,36.3,-19.1,35.2,-21.79,33.34,-24.34,31.27,-25.9,29.8,-27.28,28.36,-28.56,26.88,-29.16,26.11,-30.33,24.42,-30.9,23.5,-31.86,21.81,-32.81,19.97,-33.72,18.01,-34.55,15.97,-35.26,13.89,-35.55,12.84,-36.0,10.78,-36.33,8.68,-36.55,6.52,-36.65,4.32,-36.63,2.13,-36.48,-0.02,-36.36,-1.07,-36.01,-3.09,-35.53,-5.07,-34.93,-7.03,-34.21,-8.96,-33.38,-10.83,-32.48,-12.61,-31.5,-14.3,-30.92,-15.19,-29.64,-16.93,-28.24,-18.57,-26.75,-20.1,-25.23,-21.52,-23.7,-22.8,-21.88,-24.15,-20.04,-25.32,-18.1,-26.33,-17.07,-26.78,-15.05,-27.53,-13.0,-28.14,-10.84,-28.65,-8.62,-29.04,-6.42,-29.3,-4.3,-29.4,-2.18,-29.34,-0.07,-29.13,2.0,-28.78,4.0,-28.3,5.9,-27.7,7.95,-26.86,8.93,-26.38,10.82,-25.3,12.63,-24.07,14.3,-22.74,15.88,-21.33,17.39,-19.78,18.78,-18.13,20.0,-16.4,21.06,-14.57,21.99,-12.63,22.77,-10.62,23.37,-8.55,23.6,-7.5,23.9,-5.44,24.04,-3.27,24.03,-1.08,23.88,1.04,23.6,3.0,23.37,4.09,22.76,6.14,21.96,8.06,21.0,9.9,19.86,11.69,18.55,13.4,17.09,14.98,15.45,16.41,13.61,17.74,12.64,18.34,11.63,18.89,10.58,19.38,9.5,19.8,8.53,20.11,6.41,20.6,5.3,20.79,3.09,21.04,1.03,21.12,0.1,21.1,-1.03,21.0,-2.08,20.82,-3.07,20.56,-5.0,19.9,-6.89,19.11,-7.8,18.64,-8.71,18.08,-9.6,17.4,-10.96,16.13,-12.36,14.59,-13.68,12.89,-14.77,11.15,-15.2,10.3,-15.6,9.32,-15.92,8.3,-16.17,7.27,-16.36,6.23,-16.47,5.2,-16.52,4.18,-16.5,3.2,-16.39,2.14,-16.19,1.04,-15.9,-0.03,-15.56,-1.05,-15.19,-1.95,-14.8,-2.7,-14.0,-3.64,-13.1,-4.4,-11.64,-5.81,-10.8,-6.4,-9.76,-6.86,-8.63,-7.19,-7.6,-7.4,-5.8,-7.4,-4.5,-7.18,-3.2,-6.8,-2.2,-6.32,-1.1,-5.6,-0.4,-5.08,5.34,-0.17,6.07,0.38,6.6,0.7,7.3,0.8,8.0,0.6,8.4,0.0,8.6,-0.8,8.59,-1.5,8.38,-3.58,8.16,-4.76,7.87,-5.9,7.5,-6.9,6.92,-7.95,6.19,-8.98,5.37,-9.93,4.52,-10.78,3.7,-11.5,2.72,-12.19,1.72,-12.69,0.6,-13.1,-0.4,-13.38,-1.51,-13.62,-2.67,-13.79,-3.85,-13.89,-5.0,-13.9,-6.13,-13.83,-7.25,-13.69,-8.38,-13.46,-9.49,-13.13],"C":[-0.08,0.22],"E":5.35,"h":32.9,"g":[85,750,5],"A":[[-0.08552,-0.082,-0.07752,-0.07347,-0.06955,-0.06573,-0.06169,-0.05784,-0.05291,-0.04853,-0.04418,-0.03986,-0.03545,-0.03071,-0.02564,-0.02033,-0.01507,-0.00987,-0.00478,0.00025,0.00515,0.00995,0.01427,0.01816,0.02183,0.02557,0.02964,0.03426,0.03886,0.04303,0.04685,0.05065,0.05466,0.05892,0.06326,0.06715,0.07062,0.07376,0.07701,0.08064,0.08489,0.08958,0.09442,0.09876,0.10279,0.10619,0.10931,0.11244,0.11585,0.11937,0.12322,0.1273,0.13108,0.13462,0.13797,0.14153,0.14495,0.14823,0.1516,0.15517,0.1589,0.16223,0.16545,0.16815,0.17043,0.1729,0.17566,0.17919,0.18298,0.18685,0.19053,0.19376,0.19709,0.20029,0.2033,0.20566,0.20776,0.20971,0.21159,0.21372,0.21631,0.21952,0.22306,0.22732,0.23061,0.2336,0.23636,0.23871,0.24092,0.24297,0.24508,0.24733,0.24973,0.25233,0.25488,0.25758,0.26027,0.26267,0.26491,0.26703,0.26919,0.27128,0.27329,0.275,0.27657,0.27816,0.27999,0.28215,0.28446,0.28698,0.28972,0.29232,0.29458,0.29641,0.29791,0.29921,0.30049,0.30186,0.30338,0.3051,0.30698,0.30894,0.31096,0.31305,0.31504,0.31677,0.31829,0.31958,0.32073,0.32171,0.32253,0.32322,0.3238,0.32424],[0.33096,0.3274,0.32344,0.3195,0.31569,0.31209,0.30866,0.30452,0.30032,0.29616,0.29193,0.28756,0.28287,0.27849,0.27373,0.2688,0.26385,0.25914,0.25455,0.25002,0.24539,0.24087,0.23676,0.23288,0.22896,0.22532,0.22152,0.2173,0.21314,0.20941,0.2058,0.20223,0.19833,0.19452,0.19075,0.18721,0.18406,0.18092,0.17817,0.17462,0.17053,0.16605,0.16166,0.15728,0.15366,0.1506,0.14789,0.14509,0.14224,0.13914,0.13554,0.13183,0.12828,0.12488,0.12162,0.11854,0.11563,0.11277,0.10977,0.10659,0.10299,0.09969,0.09693,0.09475,0.0928,0.09067,0.08814,0.08518,0.08175,0.07818,0.07486,0.07169,0.06883,0.06615,0.06373,0.06164,0.05987,0.05832,0.05678,0.05497,0.05257,0.04936,0.04617,0.04278,0.03959,0.03671,0.03451,0.03268,0.03099,0.02938,0.02771,0.02587,0.02379,0.02154,0.01929,0.01705,0.01488,0.01286,0.01098,0.00922,0.00742,0.00572,0.00419,0.00286,0.00172,0.00062,-0.00068,-0.00232,-0.00428,-0.00651,-0.00889,-0.01117,-0.01295,-0.01429,-0.01533,-0.01612,-0.01692,-0.01787,-0.01894,-0.02034,-0.02173,-0.02315,-0.02476,-0.02624,-0.02773,-0.02909,-0.03024,-0.03113,-0.03177,-0.03228,-0.03259,-0.03278,-0.03293,-0.03304]],"B":[[0.68074,0.68048,0.68,0.67917,0.67789,0.67609,0.67374,0.67081,0.66741,0.66362,0.65961,0.65567,0.65184,0.64825,0.64471,0.64055,0.63621,0.63155,0.62696,0.62292,0.61905,0.61535,0.61181,0.6083,0.60478,0.60117,0.59724,0.5931,0.58912,0.58517,0.58143,0.5781,0.57489,0.57166,0.56824,0.56474,0.56132,0.55798,0.55472,0.55141,0.54778,0.544,0.54007,0.53636,0.5329,0.52973,0.52667,0.52374,0.52095,0.51827,0.51559,0.51277,0.50972,0.50657,0.50358,0.5008,0.49816,0.49559,0.49294,0.49013,0.48709,0.484,0.4809,0.47794,0.47521,0.47262,0.47016,0.46771,0.4652,0.46258,0.46017,0.4577,0.45533,0.45307,0.45081,0.44838,0.44579,0.44311,0.44044,0.43788,0.43566,0.43364,0.4318,0.43004,0.42807,0.42578,0.42348,0.42108,0.41869,0.41673,0.41484,0.41313,0.41145,0.40978,0.40797,0.406,0.40387,0.40176,0.39979,0.39806,0.39644,0.3949,0.39306,0.39144,0.38998,0.38862,0.38728,0.386,0.38488,0.38372,0.38226,0.38063,0.37898,0.37723,0.37544,0.37395,0.37235,0.3709,0.36973,0.36881,0.36808,0.36739,0.36671,0.36599,0.36523,0.36439,0.36333,0.36212,0.36117,0.36032,0.35965,0.3592,0.35893,0.35879],[0.51097,0.51155,0.51246,0.51379,0.51563,0.51805,0.52105,0.52473,0.52896,0.53364,0.53895,0.54362,0.54815,0.55253,0.55699,0.56174,0.56678,0.57207,0.5774,0.58258,0.58755,0.59212,0.59643,0.60087,0.6054,0.61001,0.61482,0.61973,0.6246,0.62899,0.63352,0.63764,0.64169,0.64583,0.65024,0.65471,0.65895,0.66302,0.66695,0.67093,0.67529,0.67982,0.68447,0.68898,0.69327,0.69732,0.70114,0.70529,0.70879,0.7125,0.71571,0.71919,0.7229,0.72664,0.73043,0.73418,0.73778,0.74121,0.74453,0.74794,0.75147,0.75533,0.7595,0.76318,0.76661,0.76983,0.77319,0.77647,0.7798,0.78312,0.7863,0.78948,0.79256,0.79551,0.79847,0.80158,0.80483,0.80835,0.81194,0.81528,0.81829,0.82092,0.82336,0.82588,0.82861,0.83158,0.83476,0.83797,0.84099,0.84367,0.84612,0.84848,0.85082,0.85327,0.85598,0.85872,0.86142,0.86409,0.86671,0.86924,0.87165,0.87398,0.87632,0.87861,0.88085,0.88291,0.8848,0.8867,0.88863,0.89061,0.89262,0.89505,0.89732,0.89957,0.90185,0.90411,0.9064,0.90867,0.91034,0.91182,0.91318,0.91447,0.91575,0.91728,0.91869,0.92016,0.92171,0.92331,0.9249,0.92658,0.92788,0.92891,0.92965,0.93014]]};
+const ZC = 45, H = SP.h, POSE = 5.425; // plan de coupe, hauteur des spires, décalage en X de la volute mobile dans la maquette (position CAO)
+const TH0 = 85, TH1 = 395;             // fermeture et ouverture de la poche suivie (degrés)
+function contour(a) { // lecteur : fraction du périmètre -> point (x, y)
+  const n = a.length / 2, L = new Float64Array(n + 1);
+  for (let k = 1; k <= n; k++) { const p = (k % n) * 2, q = (k - 1) * 2; L[k] = L[k - 1] + Math.hypot(a[p] - a[q], a[p + 1] - a[q + 1]); }
+  const tot = L[n]; for (let k = 0; k <= n; k++) L[k] /= tot;
+  return (s, o) => { s -= Math.floor(s); let i = 0, b = n; while (b - i > 1) { const m = (i + b) >> 1; if (L[m] <= s) i = m; else b = m; } const f = (s - L[i]) / (L[b] - L[i] || 1), p = i * 2, q = (b % n) * 2; o[0] = a[p] + (a[q] - a[p]) * f; o[1] = a[p + 1] + (a[q + 1] - a[p + 1]) * f; return o; };
+}
+const conF = contour(SP.F), conM = contour(SP.M), NP = 72, tmp2 = [0, 0], mix = (a, b, u) => a + (b - a) * u;
+function orbit(th) { return [POSE + SP.C[0] + SP.E * Math.cos(th * DEG), SP.C[1] + SP.E * Math.sin(th * DEG)]; } // déplacement de la volute mobile depuis sa pose CAO
+function contact(f, ph) { const x = clamp((ph - SP.g[0]) / SP.g[2], 0, f[0].length - 1), i = Math.min(Math.floor(x), f[0].length - 2), u = x - i; return [mix(f[0][i], f[0][i + 1], u), mix(f[1][i], f[1][i + 1], u)]; }
+// poche : NP points sur la volute fixe et NP points en face sur la volute mobile (0 = contact arrière, 1 = contact avant)
+function pocketAt(f, ph, th, out) {
+  const [fa, ma] = contact(f, ph), [fb, mb] = contact(f, ph + 360), [ox, oy] = orbit(th), dx = ox - POSE;
+  for (let k = 0; k < NP; k++) { const u = k / (NP - 1); conF(mix(fa, fb, u), tmp2); out[k * 4] = tmp2[0]; out[k * 4 + 1] = tmp2[1]; conM(mix(ma, mb, u), tmp2); out[k * 4 + 2] = tmp2[0] + dx; out[k * 4 + 3] = tmp2[1] + oy; }
+  return out;
+}
+function areaOf(o) { let a = 0, n = NP * 2; const P = (k) => (k < NP ? k * 4 : (n - 1 - k) * 4 + 2); for (let k = 0; k < n; k++) { const p = P(k), q = P((k + 1) % n); a += o[p] * o[q + 1] - o[q] * o[p + 1]; } return Math.abs(a) / 2; }
+const newBuf = () => new Float32Array(NP * 4), CURVE = [];
+for (let a = TH0; a <= TH1; a += 5) CURVE.push([a, areaOf(pocketAt(SP.A, a, a, newBuf()))]);
+const A0 = CURVE[0][1], AD = CURVE[CURVE.length - 1][1];
 
 /* ---------- scénario ---------- */
 const CH = [
@@ -5958,12 +6077,12 @@ const CH = [
   { d: 9, w: 120, fr: 'Aspiration', en: 'Suction',
     sfr: "Vapeur froide à basse pression, venue de l'évaporateur. Elle remplit l'espace autour des spirales : la chambre d'aspiration.",
     sen: 'Cold, low-pressure vapour coming from the evaporator. It fills the space around the spirals: the suction chamber.' },
-  { d: 7, w: 30, fr: 'Une poche se ferme', en: 'A pocket closes',
-    sfr: "Coupe au milieu des spirales. La volute mobile décrit un cercle d'environ 5 mm de rayon. Quand son flanc vient presque au contact de la volute fixe (il reste un jeu très faible), une poche de gaz est enfermée.",
-    sen: 'Section through the middle of the spirals. The orbiting scroll travels round a circle about 5 mm in radius. When its flank comes almost into contact with the fixed scroll (a very small clearance remains), a pocket of gas is shut in.' },
-  { d: 9, w: 30, fr: 'Compression', en: 'Compression',
-    sfr: "En un peu moins d'un tour d'arbre, la poche glisse vers le centre. Son volume est divisé par 1,9 (presque 2) : la pression et la température montent.",
-    sen: 'In a little under one turn of the shaft, the pocket slides towards the centre. Its volume is reduced by a factor of 1.9 (almost 2): pressure and temperature rise.' },
+  { d: 9.5, w: 30, fr: 'Une poche se ferme', en: 'A pocket closes',
+    sfr: "Coupe au milieu des spirales. La volute mobile décrit un cercle d'un peu plus de 5 mm de rayon. Quand son flanc vient presque au contact de la volute fixe (il reste un jeu très faible), une poche de gaz est enfermée.",
+    sen: 'Section through the middle of the spirals. The orbiting scroll travels round a circle a little over 5 mm in radius. When its flank comes almost into contact with the fixed scroll (a very small clearance remains), a pocket of gas is shut in.' },
+  { d: 9, w: 20, fr: 'Compression', en: 'Compression',
+    sfr: "En un peu moins d'un tour d'arbre, la poche glisse vers le centre. Son volume est divisé par 1,85 environ : la pression et la température montent.",
+    sen: 'In a little under one turn of the shaft, the pocket slides towards the centre. Its volume is reduced by a factor of about 1.85: pressure and temperature rise.' },
   { d: 10, w: 90, fr: 'Refoulement', en: 'Discharge',
     sfr: "Au centre, la poche s'ouvre sur le trou de la volute fixe. La pression soulève le clapet souple, arrêté par le clapet rigide. Il se referme seul : le gaz ne peut pas revenir.",
     sen: 'At the centre, the pocket opens onto the hole in the fixed scroll. The pressure lifts the reed valve, stopped by the valve retainer. It closes on its own: the gas cannot flow back.' },
@@ -5973,9 +6092,9 @@ const CH = [
 ];
 const S = []; let TOTAL = 0; CH.forEach((c) => { S.push(TOTAL); TOTAL += c.d; });
 const chapAt = (t) => { let i = 0; while (i < CH.length - 1 && t >= S[i + 1]) i++; return i; };
-// angle de l'arbre (degrés), continu ; réglé pour qu'une poche se ferme 2,5 s après le début de l'étape 3
+// angle de l'arbre (degrés), continu ; réglé pour qu'une poche se ferme 5,4 s après, une fois la coupe faite, le début de l'étape 3
 const THS = [0]; for (let i = 0; i < CH.length - 1; i++) THS.push(THS[i] + CH[i].w * CH[i].d);
-const THOFF = (TH0 - CH[2].w * 2.5) - THS[2];
+const THOFF = (TH0 - CH[2].w * 5.4) - THS[2];
 const thetaAt = (t) => { const i = chapAt(t); return THS[i] + CH[i].w * (t - S[i]) + THOFF; };
 
 /* ---------- commandes ---------- */
@@ -5992,7 +6111,7 @@ function chartSvg() {
   const x0 = TH0, x1 = TH1, ymax = 45;
   const xs = (v) => L + (v - x0) / (x1 - x0) * pw, ys = (v) => Tp + ph - v / ymax * ph;
   const vol = (a) => a * H / 1000;
-  const d = GP.curve.map((c, k) => (k ? 'L' : 'M') + xs(c[0]).toFixed(1) + ' ' + ys(vol(c[1])).toFixed(1)).join('');
+  const d = CURVE.map((c, k) => (k ? 'L' : 'M') + xs(c[0]).toFixed(1) + ' ' + ys(vol(c[1])).toFixed(1)).join('');
   const yt = [0, 20, 40], xt = [90, 180, 270, 360];
   const grid = yt.map((v) => `<line class="gr" x1="${L}" x2="${L + pw}" y1="${ys(v)}" y2="${ys(v)}"/><text x="${L - 4}" y="${ys(v) + 3}" text-anchor="end">${v}</text>`).join('')
     + xt.map((v) => `<text x="${xs(v)}" y="${Tp + ph + 13}" text-anchor="middle">${v}°</text>`).join('');
@@ -6033,21 +6152,47 @@ const g = new THREE.Group(); scene.add(g);
 const RM = new THREE.Matrix4().set(0, 0, -1, 0, 1, 0, 0, 0, 0, -1, 0, 0, 0, 0, 0, 1), RMi = RM.clone().invert();
 const cad = new THREE.Group(); cad.matrixAutoUpdate = false; cad.matrix.copy(RM); g.add(cad);
 
-// une seule coupe à la fois, définie dans le repère CAO puis passée dans le repère du monde
-const clipW = new THREE.Plane(new THREE.Vector3(0, 0, -1), 1e5), clipC = new THREE.Plane();
-function setClip(nx, ny, nz, c) { clipC.normal.set(nx, ny, nz); clipC.constant = c; clipW.copy(clipC).applyMatrix4(cad.matrixWorld); }
-
-function capMat(m, hex) {
-  const c = new THREE.Color(hex), o = {}; c.getRGB(o, THREE.SRGBColorSpace);
-  const cap = new THREE.Vector3(o.r * 0.62, o.g * 0.62, o.b * 0.62);
-  m.side = THREE.DoubleSide; m.clippingPlanes = [clipW];
+/* ---------- coupe ----------
+   Chaque pièce du corps existe en deux versions : pleine d'un côté d'un plan, en verre de l'autre. Le plan avance : le verre devient matière,
+   en continu, et le plan s'arrête pile sur la section. Rien n'apparaît ni ne disparaît d'un coup, et aucun matériau n'est recompilé en route.
+   PB : plan du corps, PV : plan des volutes (elles sont pleines dès le début, on les ouvre par l'autre bout). */
+const PB = { w: { value: new THREE.Vector4(0, 0, -1, -1e5) }, glow: { value: 0 } }, PV2 = { w: { value: new THREE.Vector4(0, 0, -1, 1e5) }, glow: { value: 0 } };
+const HX = { value: new THREE.Vector3(1, 1, 0) }; // direction des hachures (repère du monde)
+const clipC = new THREE.Plane();
+function setPlane(P, nx, ny, nz, c) { clipC.normal.set(nx, ny, nz); clipC.constant = c; clipC.applyMatrix4(cad.matrixWorld); P.w.value.set(clipC.normal.x, clipC.normal.y, clipC.normal.z, clipC.constant); }
+const VARY = (sh) => { sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vCW;').replace('#include <project_vertex>', '#include <project_vertex>\nvCW = (modelMatrix * vec4(transformed, 1.0)).xyz;'); };
+// matière pleine : la section est peinte à l'endroit exact où le regard traverse le plan (hachures en mm, fixes sur la pièce, bords nets)
+function capMat(m, hex, P) {
+  const c = new THREE.Color(hex), o = {}; c.getRGB(o, THREE.SRGBColorSpace); m.side = THREE.DoubleSide;
   m.onBeforeCompile = (sh) => {
-    sh.uniforms.capCol = { value: cap };
-    sh.fragmentShader = 'uniform vec3 capCol;\n' + sh.fragmentShader.replace('#include <dithering_fragment>',
-      '#include <dithering_fragment>\n  if (!gl_FrontFacing) { float h = step(0.62, fract((gl_FragCoord.x + gl_FragCoord.y) / 9.0)); gl_FragColor = vec4(capCol * (1.0 - 0.1 * h), gl_FragColor.a); }');
+    Object.assign(sh.uniforms, { uP: P.w, uGlow: P.glow, uHx: HX, uCap: { value: new THREE.Vector3(o.r, o.g, o.b) } }); VARY(sh);
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', `#include <common>
+varying vec3 vCW; uniform vec4 uP; uniform float uGlow; uniform vec3 uHx; uniform vec3 uCap;`)
+      .replace('void main() {', 'void main() {\n float cd = dot(uP.xyz, vCW) + uP.w; if (cd < 0.0) discard;')
+      .replace('#include <dithering_fragment>', `#include <dithering_fragment>
+  gl_FragColor.rgb = mix(gl_FragColor.rgb, vec3(1.0, 0.62, 0.32), uGlow * (1.0 - smoothstep(0.0, 1.6, cd)));
+  float dc = dot(uP.xyz, cameraPosition) + uP.w;
+  if (!gl_FrontFacing && dc < 0.0) {
+    vec3 rd = vCW - cameraPosition; float dn = dot(uP.xyz, rd);
+    vec3 pp = cameraPosition + rd * clamp(-dc / max(dn, 1e-5), 0.0, 1.0);
+    float q = dot(pp, uHx) / 3.2, w = fwidth(q), h = smoothstep(0.5 - w, 0.5 + w, abs(fract(q) - 0.5) * 2.0);
+    gl_FragColor = vec4(mix(uCap, uCap * 0.86, h * (1.0 - smoothstep(0.25, 0.7, w))) + uGlow * vec3(0.16, 0.08, 0.02), 1.0);
+  }`);
   };
-  m.customProgramCacheKey = () => 'gpcap';
+  m.customProgramCacheKey = () => 'gpcap2';
 }
+// verre : contour lumineux, centre presque invisible
+const glassOp = { value: 1 };
+const glass = (hex, k) => new THREE.ShaderMaterial({
+  uniforms: { uP: PB.w, uC: { value: new THREE.Color(hex).lerp(new THREE.Color('#dfeaf8'), 0.35) }, uK: k, uO: glassOp }, transparent: true, depthWrite: false,
+  vertexShader: `varying vec3 vCW; varying vec3 vN; void main() { vec4 w = modelMatrix * vec4(position, 1.0); vCW = w.xyz; vN = normalize(mat3(modelMatrix) * normal); gl_Position = projectionMatrix * viewMatrix * w; }`,
+  fragmentShader: `uniform vec4 uP; uniform vec3 uC; uniform float uK; uniform float uO; varying vec3 vCW; varying vec3 vN;
+    void main() { if (dot(uP.xyz, vCW) + uP.w >= 0.0) discard;
+      float f = pow(1.0 - abs(dot(normalize(vN), normalize(cameraPosition - vCW))), 2.0), l = 0.75 + 0.35 * normalize(vN).y;
+      gl_FragColor = vec4(uC * l, uO * uK * (0.055 + 0.42 * f));
+      #include <colorspace_fragment>
+    }`,
+});
 
 /* groupes de pièces */
 const GR = [
@@ -6059,181 +6204,127 @@ const GR = [
   ['SH', /.*/],
 ];
 const ROT = /Axe-Excentrique|Masse-Inertie|Masselotte|Vis-CHC-M4x16/;
-// opacité de chaque groupe à chaque étape (1 = plein, coupé avec la coupe en cours)
-const OP = {
-  H: [0.13, 0.11, 1, 1, 1, 0.13], FR: [0.08, 0.04, 1, 1, 0, 0], FX: [1, 1, 1, 1, 1, 1],
-  OR: [1, 1, 1, 1, 1, 1], V: [1, 1, 1, 1, 1, 1], SH: [1, 0.6, 1, 1, 0, 1],
-};
+// présence du verre (corps et face avant) à chaque étape ; les volutes, l'arbre et les clapets sont toujours pleins
+const GK = { H: { value: 1 }, FR: { value: 0.7 }, SH: { value: 1 } };
 const parts = []; let reed = null;
 
-/* ---------- poches : coupe réelle rastérisée (classement des zones) puis rendu net (bords vectoriels) ---------- */
-const N = 384, SPAN = 114, SC = N / SPAN; // grille de calcul : pixels par mm
-const HI = 1536, SH = HI / SPAN;          // image affichée, bords tracés en vectoriel
-const raw = document.createElement('canvas'); raw.width = raw.height = N;
-const rc = raw.getContext('2d', { willReadFrequently: true });
-const low = document.createElement('canvas'); low.width = low.height = N;
-const lc = low.getContext('2d'); const img = lc.createImageData(N, N);
-const out = document.createElement('canvas'); out.width = out.height = HI;
-const oc = out.getContext('2d');
-const lab = new Int32Array(N * N), par = new Int32Array(N * N / 2 + 8), area = new Int32Array(N * N / 2 + 8), ring = new Uint8Array(N * N / 2 + 8);
-const toPath = (rings, dx, dy) => { const p = new Path2D(); for (const r of rings) { p.moveTo(r[0] + dx, r[1] + dy); for (let k = 2; k < r.length; k += 2) p.lineTo(r[k] + dx, r[k + 1] + dy); p.closePath(); } return p; };
-const pathF = toPath(GP.F, 0, 0);
-const RIM2 = (55 * SC) ** 2;
-const px = (x, y) => [Math.round(N / 2 + x * SC), Math.round(N / 2 - y * SC)];
-const holePx = px(5.5, 0.5);
-const find = (a) => { while (par[a] !== a) { par[a] = par[par[a]]; a = par[a]; } return a; };
-const COLD = [79, 170, 255], HOT = [255, 90, 36], MID = [255, 179, 64];
-function pcol(p) { // 0 = basse pression, 1 = haute pression
-  if (p < 0.5) { const u = p / 0.5; return COLD.map((c, i) => c + (MID[i] - c) * u); }
-  const u = (p - 0.5) / 0.5; return MID.map((c, i) => c + (HOT[i] - c) * u);
+/* ---------- gaz dans la coupe : une nappe par poche, calée exactement entre les deux parois ---------- */
+const COLD = new THREE.Color('#3f8dff'), MIDC = new THREE.Color('#ffb340'), HOT = new THREE.Color('#ff5a24');
+const pcol = (p, c) => (p < 0.5 ? c.copy(COLD).lerp(MIDC, p * 2) : c.copy(MIDC).lerp(HOT, p * 2 - 1)); // 0 = basse pression, 1 = haute pression
+const pressure = (a) => clamp((A0 / a - 1) / (A0 / AD - 1), 0, 1);
+const gasMat = () => new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false, toneMapped: false, side: THREE.DoubleSide });
+const lowGas = new THREE.Mesh(new THREE.CircleGeometry(56.5, 96), gasMat()); lowGas.material.color.copy(COLD); lowGas.position.z = ZC - 0.5; lowGas.renderOrder = 2; cad.add(lowGas);
+function strip() {
+  const geo = new THREE.BufferGeometry(), pos = new THREE.BufferAttribute(new Float32Array(NP * 6), 3), ix = []; pos.setUsage(THREE.DynamicDrawUsage);
+  for (let k = 0; k < NP - 1; k++) { const a = k * 2; ix.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
+  geo.setAttribute('position', pos); geo.setIndex(ix); const m = new THREE.Mesh(geo, gasMat()); m.frustumCulled = false; m.renderOrder = 3; m.visible = false; cad.add(m);
+  return { m, pos, o: newBuf(), ph: 0, a: 0 };
 }
-let pocketInfo = { vol: null, p: 0 };
-let regP = new Float32Array(N * N / 2 + 8), tlab = 0; // pression relative de chaque zone, zone suivie
-function orbit(th) { return [POSE + GP.C[0] + GP.E * Math.cos(th * DEG), GP.C[1] + GP.E * Math.sin(th * DEG)]; }
-function tracked(th) { // poche suivie : [aire, x, y] si elle existe à cet angle
-  let a = ((th - TH0) % 360 + 360) % 360 + TH0; if (a > TH1) return null;
-  const k = clamp(Math.round((a - TH0) / 2), 0, GP.curve.length - 1); return GP.curve[k];
+const PK = Array.from({ length: 6 }, strip);
+const setStrip = (s, z) => { for (let k = 0; k < NP; k++) { s.pos.setXYZ(k * 2, s.o[k * 4], s.o[k * 4 + 1], z); s.pos.setXYZ(k * 2 + 1, s.o[k * 4 + 2], s.o[k * 4 + 3], z); } s.pos.needsUpdate = true; };
+// zone centrale (haute pression) : entre les deux derniers contacts, en passant par le bout des deux volutes
+const NC = 90, cenGeo = new THREE.BufferGeometry(), cenPos = new THREE.BufferAttribute(new Float32Array(NC * 6), 3); cenGeo.setAttribute('position', cenPos);
+const cen = new THREE.Mesh(cenGeo, gasMat()); cen.material.color.copy(HOT); cen.frustumCulled = false; cen.renderOrder = 3; cad.add(cen); const cenV = Array.from({ length: NC * 2 }, () => new THREE.Vector2());
+function setCentral(th) {
+  let p = ((th % 360) + 360) % 360; while (p + 360 <= TH1 + 360) p += 360;
+  const A = contact(SP.A, p), B = contact(SP.B, p), [ox, oy] = orbit(th); let ma = A[1]; while (ma < B[1]) ma += 1;
+  for (let k = 0; k < NC; k++) { const u = k / (NC - 1); conF(mix(A[0], B[0], u), tmp2); cenV[k].set(tmp2[0], tmp2[1]); conM(mix(B[1], ma, u), tmp2); cenV[NC + k].set(tmp2[0] + ox - POSE, tmp2[1] + oy); }
+  cenV.forEach((v, k) => cenPos.setXYZ(k, v.x, v.y, ZC - 0.35)); cenPos.needsUpdate = true; cenGeo.setIndex(THREE.ShapeUtils.triangulateShape(cenV, []).flat());
 }
-function drawPockets(th) {
-  const [dx, dy] = orbit(th);
-  rc.setTransform(1, 0, 0, 1, 0, 0); rc.clearRect(0, 0, N, N);
-  rc.setTransform(SC, 0, 0, -SC, N / 2, N / 2);
-  rc.fillStyle = '#fff'; rc.beginPath(); rc.arc(0, 0, 56, 0, Math.PI * 2); rc.fill();
-  const pm = toPath(GP.M, dx - POSE, dy);
-  rc.fillStyle = '#000'; rc.strokeStyle = '#000'; rc.lineWidth = 0.7; rc.lineJoin = 'round';
-  rc.fill(pathF, 'evenodd'); rc.stroke(pathF); rc.fill(pm, 'evenodd'); rc.stroke(pm);
-  const d = rc.getImageData(0, 0, N, N).data;
-  // étiquetage des zones libres (connexité 4, union-find)
-  let n = 1; par[0] = 0;
-  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
-    const i = y * N + x;
-    if (d[i * 4] < 128) { lab[i] = 0; continue; }
-    const l = x ? lab[i - 1] : 0, u = y ? lab[i - N] : 0;
-    if (l && u) { const a = find(l), b = find(u); lab[i] = a; if (a !== b) par[Math.max(a, b)] = Math.min(a, b); }
-    else if (l || u) lab[i] = l || u;
-    else { if (n >= par.length - 1) { lab[i] = 0; continue; } par[n] = n; lab[i] = n++; }
-  }
-  area.fill(0, 0, n); ring.fill(0, 0, n);
-  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
-    const i = y * N + x; if (!lab[i]) continue;
-    const r = find(lab[i]); lab[i] = r; area[r]++;
-    const ddx = x - N / 2, ddy = y - N / 2; if (ddx * ddx + ddy * ddy > RIM2) ring[r] = 1;
-  }
-  const hole = lab[holePx[1] * N + holePx[0]];
-  const tk = tracked(th); let tl = 0;
-  if (tk) { const [qx, qy] = px(tk[2], tk[3]); tl = lab[qy * N + qx]; if (tl && (ring[tl] || tl === hole)) tl = 0; }
-  tlab = tl;
-  const o = img.data, mm2 = 1 / (SC * SC);
-  const col = new Map();
-  for (let i = 0; i < N * N; i++) {
-    const l = lab[i], j = i * 4;
-    if (!l) { o[j + 3] = 0; continue; }
-    let c = col.get(l);
-    if (!c) {
-      let p, a;
-      if (ring[l]) { p = 0; a = 0.3; }
-      else if (l === hole) { p = 1; a = 0.62; }
-      else { p = clamp((A0 / (area[l] * mm2) - 1) / (A0 / AD - 1), 0, 1); a = l === tl ? 0.72 : 0.5; }
-      regP[l] = p; c = [...pcol(p), a * 255]; col.set(l, c);
-    }
-    o[j] = c[0]; o[j + 1] = c[1]; o[j + 2] = c[2]; o[j + 3] = c[3];
-  }
-  // les couleurs débordent un peu sous les parois (2 passes) : l'agrandissement lissé ne fait pas de liseré sombre
-  for (let pass = 0; pass < 2; pass++) {
-    for (let i = N; i < N * N - N; i++) {
-      if (o[i * 4 + 3]) continue;
-      const nb = o[(i - 1) * 4 + 3] ? i - 1 : o[(i + 1) * 4 + 3] ? i + 1 : o[(i - N) * 4 + 3] ? i - N : o[(i + N) * 4 + 3] ? i + N : -1;
-      if (nb < 0) continue;
-      const a = i * 4, b = nb * 4; o[a] = o[b]; o[a + 1] = o[b + 1]; o[a + 2] = o[b + 2]; o[a + 3] = o[b + 3] - 1;
-    }
-  }
-  lc.putImageData(img, 0, 0);
-  // image affichée : agrandissement lissé, puis parois et bord découpés en vectoriel (net à toute distance)
-  oc.setTransform(1, 0, 0, 1, 0, 0); oc.globalCompositeOperation = 'source-over'; oc.clearRect(0, 0, HI, HI);
-  oc.imageSmoothingEnabled = true; oc.imageSmoothingQuality = 'high'; oc.drawImage(low, 0, 0, HI, HI);
-  oc.globalCompositeOperation = 'destination-out';
-  oc.setTransform(SH, 0, 0, -SH, HI / 2, HI / 2);
-  oc.lineWidth = 0.3; oc.lineJoin = 'round';
-  oc.fill(pathF, 'evenodd'); oc.stroke(pathF); oc.fill(pm, 'evenodd'); oc.stroke(pm);
-  const rim = new Path2D(); rim.rect(-60, -60, 120, 120); rim.arc(0, 0, 56, 0, Math.PI * 2); oc.fill(rim, 'evenodd');
-  oc.globalCompositeOperation = 'source-over';
-  pocketTex.needsUpdate = true;
-  pocketInfo = tk && tl ? { vol: tk[1] * H / 1000, p: clamp((A0 / tk[1] - 1) / (A0 / AD - 1), 0, 1), x: tk[2], y: tk[3] } : { vol: null, p: 0 };
+// section des deux volutes, dessinée à partir des mêmes contours que les poches : bords nets, le gaz ne déborde pas sur les parois
+const capFlat = (a, hex) => {
+  const v = []; for (let k = 0; k < a.length; k += 2) v.push(new THREE.Vector2(a[k], a[k + 1]));
+  const m = new THREE.Mesh(new THREE.ShapeGeometry(new THREE.Shape(v)), new THREE.MeshBasicMaterial({ color: hex, transparent: true, opacity: 0, depthWrite: false, toneMapped: false, side: THREE.DoubleSide }));
+  m.material.onBeforeCompile = (sh) => { sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec2 vQ;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvQ = position.xy;'); sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec2 vQ;').replace('#include <color_fragment>', '#include <color_fragment>\n{ float q = (vQ.x + vQ.y) / 3.2, w = fwidth(q); diffuseColor.rgb *= 1.0 - 0.2 * smoothstep(0.5 - w, 0.5 + w, abs(fract(q) - 0.5) * 2.0) * (1.0 - smoothstep(0.25, 0.7, w)); }'); };
+  m.position.z = ZC - 0.02; m.renderOrder = 3.5; m.visible = false; cad.add(m); return m;
+};
+const capF = capFlat(SP.F, '#e4e9f0'), capM = capFlat(SP.M, '#1cb89d');
+// liseré blanc de la poche suivie
+const lineGeo = new THREE.BufferGeometry(), linePos = new THREE.BufferAttribute(new Float32Array(NP * 12), 3); { const n = NP * 2, ix = []; for (let k = 0; k < n; k++) { const a = k * 2, b = ((k + 1) % n) * 2; ix.push(a, a + 1, b, a + 1, b + 1, b); } lineGeo.setIndex(ix); }
+lineGeo.setAttribute('position', linePos); const edge = new THREE.Mesh(lineGeo, new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0, depthWrite: false, toneMapped: false, side: THREE.DoubleSide })); edge.frustumCulled = false; edge.renderOrder = 5; cad.add(edge);
+function setEdge(o, w, z) {
+  const n = NP * 2, P = (k) => { k = (k + n) % n; return k < NP ? k * 4 : (n - 1 - k) * 4 + 2; };
+  for (let k = 0; k < n; k++) { const a = P(k - 1), b = P(k + 1), c = P(k); let dx = o[b] - o[a], dy = o[b + 1] - o[a + 1]; const l = Math.hypot(dx, dy) || 1; dx *= w / 2 / l; dy *= w / 2 / l; linePos.setXYZ(k * 2, o[c] - dy, o[c + 1] + dx, z); linePos.setXYZ(k * 2 + 1, o[c] + dy, o[c + 1] - dx, z); }
+  linePos.needsUpdate = true;
 }
-const pocketTex = new THREE.CanvasTexture(out); pocketTex.colorSpace = THREE.SRGBColorSpace; pocketTex.minFilter = THREE.LinearMipmapLinearFilter; pocketTex.generateMipmaps = true; pocketTex.anisotropy = 8;
-const pocketMat = new THREE.MeshBasicMaterial({ map: pocketTex, transparent: true, opacity: 0, depthWrite: false, toneMapped: false, side: THREE.DoubleSide });
-const pocket = new THREE.Mesh(new THREE.PlaneGeometry(SPAN, SPAN), pocketMat); pocket.position.z = ZC - 0.25; pocket.renderOrder = 2; cad.add(pocket);
-
-/* ---------- billes de gaz dans la coupe : elles tournent avec les poches, sont poussées par les parois,
-   prennent la couleur de la pression de leur poche et ressortent par le trou central ---------- */
-const NB = 900, PITCH = 18; // pas radial approximatif des spirales (mm par tour)
-const bGeo = new THREE.SphereGeometry(0.62, 12, 8);
-const bMat = new THREE.MeshBasicMaterial({ color: '#fff', transparent: true, opacity: 0, toneMapped: false, depthWrite: false });
-const balls = new THREE.InstancedMesh(bGeo, bMat, NB); balls.frustumCulled = false; balls.renderOrder = 4; cad.add(balls);
-const B = []; const bc = new THREE.Color();
+/* molécules : le même nombre du début à la fin dans chaque poche, donc elles se serrent quand la poche rétrécit */
 const brnd = (() => { let s = 11; return () => ((s = (s * 16807) % 2147483647) / 2147483647); })();
-function spawn(b, outer) { b.r = outer ? 52 + brnd() * 3.5 : Math.sqrt(36 + brnd() * (55 * 55 - 36)); b.a = brnd() * Math.PI * 2; b.s = 0; b.c = [...COLD]; b.out = 0; }
-for (let k = 0; k < NB; k++) { const b = {}; spawn(b, false); B.push(b); balls.setColorAt(k, bc.setRGB(0.3, 0.6, 1)); }
-const labAt = (x, y) => { const i = Math.round(N / 2 + x * SC), j = Math.round(N / 2 - y * SC); return i < 0 || j < 0 || i >= N || j >= N ? 0 : lab[j * N + i]; };
-const OFF = []; for (let rr = 1; rr <= 14; rr++) for (let k = 0; k < 8 + rr * 4; k++) { const a = k / (8 + rr * 4) * Math.PI * 2; OFF.push([Math.cos(a) * rr / SC, Math.sin(a) * rr / SC]); }
-let ballTh = null;
-function stepBalls(th, show) {
-  bMat.opacity = show; balls.visible = show > 0.01; if (!balls.visible) { ballTh = th; return; }
-  const dth = ballTh === null ? 0 : clamp(th - ballTh, -40, 40); ballTh = th;
-  for (let k = 0; k < NB; k++) {
-    const b = B[k];
-    if (b.out > 0) { b.out -= 1; if (b.out <= 0) spawn(b, true); }
-    // transport : rotation avec les poches et avancée vers le centre
-    b.a += dth * DEG; b.r -= PITCH * dth / 360;
-    let x = b.r * Math.cos(b.a), y = b.r * Math.sin(b.a);
-    // petite agitation : le gaz remplit toute la poche au lieu de s'entasser contre les parois
-    if (dth) { const jx = (brnd() - 0.5) * 0.5, jy = (brnd() - 0.5) * 0.5; if (labAt(x + jx, y + jy)) { x += jx; y += jy; } }
-    if (b.r < 5.2 && b.out <= 0) b.out = 14; // sort par le trou de refoulement
-    let l = labAt(x, y);
-    if (!l) { // poussée par une paroi : on la replace dans le gaz le plus proche
-      for (const [ox, oy] of OFF) { const m = labAt(x + ox, y + oy); if (m) { const f = labAt(x + ox * 1.8, y + oy * 1.8) === m ? 1.8 : 1; x += ox * f; y += oy * f; l = m; break; } }
-      b.r = Math.hypot(x, y); b.a = Math.atan2(y, x);
-    } else { b.r = Math.hypot(x, y); b.a = Math.atan2(y, x); }
-    const p = l ? (ring[l] ? 0 : regP[l]) : 0, tc = pcol(p);
-    for (let q = 0; q < 3; q++) b.c[q] += (tc[q] - b.c[q]) * 0.18;
-    const big = l && l === tlab ? 1.3 : 1;
-    b.s += ((l ? 1 : 0) * big - b.s) * 0.3;
-    const sc = b.out > 0 ? b.s * (b.out / 14) : b.s;
-    M4b.makeScale(sc, sc, sc).setPosition(x, y, ZC + 0.7); balls.setMatrixAt(k, M4b);
-    balls.setColorAt(k, bc.setRGB(b.c[0] / 255, b.c[1] / 255, b.c[2] / 255, THREE.SRGBColorSpace));
+const ND = 90, dots = new THREE.InstancedMesh(new THREE.SphereGeometry(0.55, 10, 8), new THREE.MeshBasicMaterial({ color: '#fff', transparent: true, opacity: 0, depthWrite: false, toneMapped: false }), ND * PK.length); dots.frustumCulled = false; dots.renderOrder = 4; cad.add(dots);
+const DP = (() => { const o = pocketAt(SP.A, TH0, TH0, newBuf()), w = Array.from({ length: NP }, (_, k) => Math.hypot(o[k * 4] - o[k * 4 + 2], o[k * 4 + 1] - o[k * 4 + 3])), mx = Math.max(...w), q = [];
+  while (q.length < ND) { const a = brnd(), i = Math.round(a * (NP - 1)); if (w[i] < 2 || brnd() * mx > w[i]) continue; const m = 1 / w[i]; q.push([a, mix(m, 1 - m, brnd()), brnd() * 6.28, brnd()]); } return q; })();
+const M4b = new THREE.Matrix4(), dc = new THREE.Color(), WHITE = new THREE.Color('#ffffff');
+for (let k = 0; k < ND * PK.length; k++) dots.setColorAt(k, WHITE);
+let pocketInfo = { vol: null, p: 0 };
+// pk : présence de la coupe (0 à 1)
+function setGas(th, pk) {
+  const on = pk > 0.01, [mx, my] = orbit(th); lowGas.visible = cen.visible = dots.visible = capF.visible = capM.visible = on; capM.position.set(mx - POSE, my, ZC - 0.02); capF.material.opacity = capM.material.opacity = pk; if (!on) { PK.forEach((p) => (p.m.visible = false)); edge.visible = false; pocketInfo = { vol: null, p: 0 }; return; }
+  lowGas.material.opacity = 0.34 * pk; cen.material.opacity = 0.86 * pk; dots.material.opacity = 0.95 * pk; setCentral(th);
+  const gen = Math.floor((th - TH0) / 360); let s = 0; pocketInfo = { vol: null, p: 0 }; edge.visible = false;
+  for (let n = gen - 1; n <= gen + 1; n++) for (const fam of ['A', 'B']) {
+    const ph = th - 360 * n; if (ph < 0 || ph > TH1 + 355 || s >= PK.length) continue;
+    const p = PK[s++], arm = ph > TH1; pocketAt(SP[fam], ph, th, p.o); const ar = areaOf(p.o), pr = ph <= TH0 ? 0 : arm ? 1 : pressure(ar);
+    p.ph = ph; p.a = arm ? 0 : sm(20, TH0, ph); p.m.visible = p.a > 0.01; p.m.material.opacity = p.a * pk * (fam === 'A' && n === 0 ? 0.95 : 0.72); pcol(pr, p.m.material.color); dc.copy(p.m.material.color).lerp(WHITE, 0.72);
+    if (p.m.visible) setStrip(p, ZC - 0.3);
+    if (fam === 'A' && n === 0 && ph >= TH0 && !arm) /* la poche suivie est celle qui se ferme sous nos yeux à l'étape 3 */ { const m = Math.floor(NP * 0.45) * 4; pocketInfo = { vol: ar * H / 1000, p: pr, x: (p.o[m] + p.o[m + 2]) / 2, y: (p.o[m + 1] + p.o[m + 3]) / 2 }; edge.visible = true; edge.material.opacity = pk * sm(TH0, TH0 + 12, ph) * (1 - sm(TH1 - 10, TH1, ph)); setEdge(p.o, 0.7, ZC + 0.15); }
+    for (let j = 0; j < ND; j++) {
+      const q = DP[j]; let a = q[0] + 0.01 * Math.sin(t * 2.1 + q[2]), b = clamp(q[1] + 0.08 * Math.sin(t * 2.9 + q[2] * 2), 0.06, 0.94), sc = sm(q[3] * 60, q[3] * 60 + 40, ph), ex = 0;
+      if (ph > TH1) { const st = TH1 + 5 + (1 - q[0]) * 160 + q[3] * 30; a = mix(a, 0.985, sm(st, st + 90, ph)); ex = sm(st + 75, st + 125, ph); }
+      const x = clamp(a, 0, 1) * (NP - 1), i0 = Math.min(Math.floor(x), NP - 2), f = x - i0, o = p.o, c = (e) => mix(mix(o[i0 * 4 + e], o[i0 * 4 + 4 + e], f), mix(o[i0 * 4 + 2 + e], o[i0 * 4 + 6 + e], f), b), i = (s - 1) * ND + j;
+      const X = mix(c(0), 5.5, ex), Y = mix(c(1), 0.5, ex); sc *= 1 - 0.98 * sm(0.7, 1, ex);
+      dots.setMatrixAt(i, M4b.makeScale(sc, sc, sc).setPosition(X, Y, ZC + 0.05)); dots.setColorAt(i, dc);
+    }
   }
-  balls.instanceMatrix.needsUpdate = true; balls.instanceColor.needsUpdate = true;
+  for (let i = s * ND; i < ND * PK.length; i++) dots.setMatrixAt(i, M4b.makeScale(1e-4, 1e-4, 1e-4).setPosition(0, 0, 500));
+  dots.instanceMatrix.needsUpdate = true; dots.instanceColor.needsUpdate = true;
 }
-const M4b = new THREE.Matrix4();
 
 /* ---------- particules : vapeur froide (aspiration) et chaude (refoulement) ---------- */
 const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
 const rnd = (() => { let s = 7; return () => ((s = (s * 16807) % 2147483647) / 2147483647); })();
+const jit = (a) => (rnd() - 0.5) * a;
+// aspiration : par l'orifice, puis le tour de la chambre, jusqu'aux deux entrées des spirales (côté 80° et côté -80°)
 function inletCurve(k) {
-  const span = (k % 2 ? 1 : -1) * (40 + rnd() * 150), z = 31 + rnd() * 26, r = 57;
-  const pts = [V3(112, 112, 41 + (rnd() - 0.5) * 6), V3(90, 90, 41 + (rnd() - 0.5) * 7), V3(72, 72, 41 + (rnd() - 0.5) * 8), V3(52, 52, 41 + (rnd() - 0.5) * 6), V3(43, 43, (41 + z) / 2)];
-  for (let s = 1; s <= 6; s++) { const a = (45 + span * s / 6) * DEG; pts.push(V3(r * Math.cos(a), r * Math.sin(a), z)); }
-  const a = (45 + span) * DEG; pts.push(V3(47 * Math.cos(a + Math.sign(span) * 0.2), 47 * Math.sin(a + Math.sign(span) * 0.2), z));
-  return new THREE.CatmullRomCurve3(pts);
+  const s = k % 5 < 2 ? 1 : -1, z = 33 + rnd() * 24, a0 = 45 * DEG, a1 = (s > 0 ? 82 + rnd() * 6 : -74 - rnd() * 8) * DEG, q = jit(9), q2 = jit(9), r = 55.6 + rnd() * 2.4;
+  const P = (rr, a, zz) => V3(rr * Math.cos(a), rr * Math.sin(a), zz);
+  const pts = [V3(150 + q * 0.7, 150 - q * 0.7, 41 + q2), V3(112 + q * 0.7, 112 - q * 0.7, 41 + q2), V3(74 + q * 0.6, 74 - q * 0.6, 41 + q2 * 0.8), V3(52 + q * 0.5, 52 - q * 0.5, 41 + q2 * 0.8), P(60, a0 + s * 0.05, mix(41, z, 0.4))];
+  const n = s > 0 ? 3 : 8; for (let i = 1; i <= n; i++) pts.push(P(r - (i === n ? 5 : 0), mix(a0 + s * 0.05, a1, i / n), mix(41, z, 0.4 + 0.6 * i / n)));
+  pts.push(P(r - 10, a1 + s * 0.28, z)); return new THREE.CatmullRomCurve3(pts, false, 'centripetal');
 }
+// la même arrivée, vue dans le plan de coupe
+function feedCurve(k) {
+  const s = k % 5 < 2 ? 1 : -1, a0 = 45 * DEG, a1 = (s > 0 ? 80 : -72 - rnd() * 6) * DEG, r = 55 + rnd() * 2.6, z = ZC + 0.4, P = (rr, a) => V3(rr * Math.cos(a), rr * Math.sin(a), z), q = jit(8);
+  const pts = [V3(64 + q * 0.6, 64 - q * 0.6, z), V3(47 + q * 0.6, 47 - q * 0.6, z), P(59.5, a0 + s * 0.08)], n = s > 0 ? 3 : 8;
+  for (let i = 1; i <= n; i++) pts.push(P(r - (i === n ? 4.5 : 0), mix(a0 + s * 0.08, a1, i / n))); return new THREE.CatmullRomCurve3(pts, false, 'centripetal');
+}
+// refoulement : trou de la volute fixe, passage sous le clapet levé, tourbillon dans la chambre arrière, orifice de sortie
 function outletCurve(k) {
-  const sx = (rnd() - 0.5) * 16, j = () => (rnd() - 0.5) * 6;
-  const pts = [V3(5.5 + j() * 0.6, 0.5 + j() * 0.6, 47), V3(5.5 + j() * 0.5, 0.5, 64), V3(5.5 + sx * 0.4, -1, 76),
-    V3(5.5 + sx, -9 + j(), 80), V3(12 + sx + j(), 6 + j(), 90), V3(24 + j(), 22 + j(), 96 + j() * 0.6), V3(44, 28 + j() * 0.5, 99 + j() * 0.5),
-    V3(62, 29 + j() * 0.3, 99 + j() * 0.3), V3(84, 29 + j() * 0.4, 99 + j() * 0.4), V3(112, 29 + j() * 0.6, 99 + j() * 0.6), V3(146, 29 + j(), 99 + j())];
-  return new THREE.CatmullRomCurve3(pts);
+  const a = rnd() * 6.28, r = Math.sqrt(rnd()) * 4.8, cx = r * Math.cos(a), cy = r * Math.sin(a), side = k % 3 - 1, w = rnd();
+  const pts = [V3(5.5 + cx * 1.5, 0.5 + cy * 1.5, 48), V3(5.5 + cx, 0.5 + cy, 60), V3(5.5 + cx, 0.5 + cy, 73.5),
+    V3(5.5 + cx * 1.2 + side * 5, -4 + cy * 0.6, 77.2), V3(5.5 + side * 13, -10 + w * 6, 81 + w * 4), V3(7 + side * 20, -3 + w * 10, 89 + w * 7), V3(18 + side * 14, 12 + w * 8, 97 + jit(5)), V3(36 + side * 4, 24 + jit(8), 99 + jit(7)),
+    V3(54, 29 + jit(8), 99 + jit(8)), V3(70, 29 + jit(7), 99 + jit(7)), V3(104, 29 + jit(7), 99 + jit(7)), V3(150, 29 + jit(8), 99 + jit(8))];
+  return new THREE.CatmullRomCurve3(pts, false, 'centripetal');
 }
-function flow(n, curves, c1, c2, size, speed) {
-  const geo = new THREE.SphereGeometry(size, 10, 8);
-  const mat = new THREE.MeshBasicMaterial({ color: '#fff', transparent: true, opacity: 0.95, depthWrite: false, toneMapped: false });
-  const m = new THREE.InstancedMesh(geo, mat, n); m.frustumCulled = false; m.renderOrder = 3; cad.add(m);
-  const A = new THREE.Color(c1), B = new THREE.Color(c2), cc = new THREE.Color();
-  const P = []; for (let i = 0; i < n; i++) { P.push({ c: curves[i % curves.length], u: rnd(), v: speed * (0.75 + rnd() * 0.5) }); cc.copy(A).lerp(B, rnd()); m.setColorAt(i, cc); }
-  m.instanceColor.needsUpdate = true;
-  return { m, mat, P, on: 0, umax: 1 };
+/* flux : des traînées fines qui filent le long de courbes (tête brillante, queue qui s'efface). On lit le sens et la vitesse sans flèche. */
+function flow(curves, c1, c2, rad, K, seg = 150) {
+  const P = [], N = [], U = [], F = [], ix = [];
+  curves.forEach((cv, i) => { const g = new THREE.TubeGeometry(cv, seg, 1, 6, false), b = P.length / 3, ph = rnd(), sz = 0.7 + rnd() * 0.6, p = g.attributes.position.array, n = g.attributes.normal.array, u = g.attributes.uv.array;
+    for (let v = 0; v < p.length / 3; v++) { const nx = n[v * 3], ny = n[v * 3 + 1], nz = n[v * 3 + 2]; P.push(p[v * 3] - nx, p[v * 3 + 1] - ny, p[v * 3 + 2] - nz); N.push(nx * sz, ny * sz, nz * sz); U.push(u[v * 2]); F.push(ph); }
+    for (const q of g.index.array) ix.push(q + b); g.dispose(); });
+  const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); geo.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3)); geo.setAttribute('aU', new THREE.Float32BufferAttribute(U, 1)); geo.setAttribute('aF', new THREE.Float32BufferAttribute(F, 1)); geo.setIndex(ix);
+  const un = { uT: { value: 0 }, uO: { value: 0 }, uK: { value: K }, uR: { value: rad }, uA: { value: new THREE.Color(c1) }, uB: { value: new THREE.Color(c2) }, uM: { value: 1 }, uG: { value: 1 }, uGU: { value: 0 } };
+  const mat = new THREE.ShaderMaterial({ uniforms: un, transparent: true, depthWrite: false,
+    vertexShader: `attribute float aU; attribute float aF; uniform float uT; uniform float uK; uniform float uR; varying float vF; varying float vU;
+      void main() { vU = aU; vF = fract(aU * uK - uT + aF * 7.0); float th = pow(vF, 1.6) * (1.0 - smoothstep(0.965, 1.0, vF) * 0.7); gl_Position = projectionMatrix * modelViewMatrix * vec4(position + normal * uR * (0.12 + th), 1.0); }`,
+    fragmentShader: `uniform float uO; uniform vec3 uA; uniform vec3 uB; uniform float uM; uniform float uG; uniform float uGU; varying float vF; varying float vU;
+      void main() { float a = pow(vF, 2.4) * (1.0 - smoothstep(0.975, 1.0, vF)) * smoothstep(0.0, 0.05, vU) * (1.0 - smoothstep(uM - 0.12, uM, vU)); if (vU < uGU) a *= uG;
+        vec3 c = mix(uA, uB, smoothstep(0.0, 0.9, vU)); gl_FragColor = vec4(mix(c, vec3(1.0), 0.4 * smoothstep(0.9, 0.97, vF)), a * uO);
+        #include <colorspace_fragment>
+      }` });
+  const m = new THREE.Mesh(geo, mat); m.frustumCulled = false; m.renderOrder = 4; cad.add(m); return { m, un, on: 0 };
 }
-const FIN = flow(170, Array.from({ length: 14 }, (_, k) => inletCurve(k)), '#9fe2ff', '#3f7dff', 1.05, 0.11);
-const FOUT = flow(150, Array.from({ length: 12 }, (_, k) => outletCurve(k)), '#ffb340', '#ff5a24', 1.05, 0.16);
+const FIN = flow(Array.from({ length: 48 }, (_, k) => inletCurve(k)), '#8fd2ff', '#3f86ff', 0.62, 3.2);
+const FEED = flow(Array.from({ length: 30 }, (_, k) => feedCurve(k)), '#8fd2ff', '#3f86ff', 0.5, 2.4, 110);
+const FOUT = flow(Array.from({ length: 54 }, (_, k) => outletCurve(k)), '#ff5a24', '#ffab4a', 0.6, 3.4, 170);
 // tuyaux (représentés en transparence) : arrivée depuis l'évaporateur, départ vers le condenseur
 function hose(pts, col) {
   const mat = new THREE.MeshStandardMaterial({ color: col, metalness: 0.1, roughness: 0.5, transparent: true, opacity: 0, depthWrite: false });
@@ -6241,20 +6332,8 @@ function hose(pts, col) {
 }
 const HIN = hose([V3(160, 160, 41), V3(120, 120, 41), V3(74, 74, 41)], '#3f7dff');
 const HOUT = hose([V3(74, 29, 99), V3(110, 29, 99), V3(160, 29, 99)], '#ff5a24');
-const M4 = new THREE.Matrix4(), PV = new THREE.Vector3();
-const U_REED = 0.27; // jusqu'au clapet sur la courbe de refoulement
-function stepFlow(F, dt, gate) {
-  F.m.visible = F.on > 0.01; F.mat.opacity = 0.95 * F.on; if (!F.m.visible) return;
-  F.P.forEach((p, i) => {
-    if (gate !== undefined && p.u < U_REED && gate < 0.25) { p.u = Math.min(p.u, 0.02); }
-    else { p.u += p.v * dt * (gate !== undefined && p.u < U_REED ? 0.6 + gate : 1); }
-    if (p.u >= F.umax) p.u -= F.umax;
-    const u = p.u, fade = Math.min(1, u / 0.06, (F.umax - u) / 0.08);
-    const sc = gate !== undefined && u < 0.03 && gate < 0.25 ? 0 : fade;
-    p.c.getPointAt(u, PV); M4.makeScale(sc, sc, sc).setPosition(PV); F.m.setMatrixAt(i, M4);
-  });
-  F.m.instanceMatrix.needsUpdate = true;
-}
+const U_REED = 0.2; // jusqu'au clapet sur la courbe de refoulement
+function stepFlow(F, dt, v, gate = 1) { F.m.visible = F.on > 0.01; F.un.uO.value = F.on; F.un.uG.value = gate; if (F.m.visible) F.un.uT.value += v * dt; }
 
 /* ---------- étiquettes ---------- */
 const TAGS = [
@@ -6275,16 +6354,16 @@ TAGS.forEach((tg) => { tg.el = document.createElement('span'); tg.el.style.opaci
 const labelTags = () => TAGS.forEach((tg) => (tg.el.innerHTML = `<i style="background:${tg.c}"></i>${T(tg.fr, tg.en)}`));
 labelTags();
 // points d'accroche sur les parois de la coupe (repère CAO)
-const fxPt = (() => { const r = GP.F[0]; let b = 0, bd = 1e9; for (let k = 0; k < r.length; k += 2) { const d = Math.abs(Math.hypot(r[k], r[k + 1]) - 44) + Math.abs(Math.atan2(r[k + 1], r[k]) - 1.4) * 8; if (d < bd) { bd = d; b = k; } } return [r[b], r[b + 1]]; })();
-const mobPt = (() => { const r = GP.M[0]; let b = 0, bd = 1e9; for (let k = 0; k < r.length; k += 2) { const d = Math.abs(Math.hypot(r[k] - POSE, r[k + 1]) - 30) + Math.abs(Math.atan2(r[k + 1], r[k] - POSE) + 0.9) * 8; if (d < bd) { bd = d; b = k; } } return [r[b] - POSE, r[b + 1]]; })();
+const fxPt = (() => { const r = SP.F; let b = 0, bd = 1e9; for (let k = 0; k < r.length; k += 2) { const d = Math.abs(Math.hypot(r[k], r[k + 1]) - 44) + Math.abs(Math.atan2(r[k + 1], r[k]) - 1.4) * 8; if (d < bd) { bd = d; b = k; } } return [r[b], r[b + 1]]; })();
+const mobPt = (() => { const r = SP.M.map((v, i) => (i % 2 ? v : v + POSE)); let b = 0, bd = 1e9; for (let k = 0; k < r.length; k += 2) { const d = Math.abs(Math.hypot(r[k] - POSE, r[k + 1]) - 30) + Math.abs(Math.atan2(r[k + 1], r[k] - POSE) + 0.9) * 8; if (d < bd) { bd = d; b = k; } } return [r[b] - POSE, r[b + 1]]; })();
 
 /* ---------- caméra : une clé par étape (repère CAO : cible, direction, distance) ---------- */
 const KEYS = [
   { tg: [40, 34, 56], dir: [0.85, 0.95, 0.75], dist: 500 },
   { tg: [34, 34, 42], dir: [0.95, 0.8, 0.42], dist: 300 },
-  { tg: [0, 0, ZC], dir: [0.16, 0.24, 1], dist: 340 },
-  { tg: [0, 0, ZC], dir: [0.08, 0.14, 1], dist: 265 },
-  { tg: [5.5, 10, 78], dir: [1, 0.9, 0.25], dist: 130 },
+  { tg: [0, 0, ZC], dir: [0.16, 0.24, 1], dist: 335 },
+  { tg: [0, 0, ZC], dir: [0.1, 0.16, 1], dist: 290 },
+  { tg: [16, 10, 80], dir: [1, 0.72, 0.34], dist: 172 },
   { tg: [78, 22, 84], dir: [0.8, 0.6, 0.9], dist: 440 },
 ];
 const aim = new THREE.Vector3(), want = new THREE.Vector3(), tv = new THREE.Vector3();
@@ -6292,13 +6371,19 @@ function camGoal(i) {
   const k = KEYS[i], asp = box.clientWidth / Math.max(1, box.clientHeight);
   aim.set(...k.tg).applyMatrix4(cad.matrixWorld);
   tv.set(...k.dir).normalize().transformDirection(cad.matrixWorld);
-  want.copy(tv).multiplyScalar(k.dist * (asp < 1 ? clamp(2.3 / asp, 1, 3) : clamp(1.75 / asp, 1, 2.3))).add(aim);
+  want.copy(tv).multiplyScalar(k.dist * (asp < 1 ? clamp(1.12 / asp, 1, 3) : clamp(1.75 / asp, 1, 2.3))).add(aim);
 }
+// ressort amorti sur la cible et sur l'orbite (angles, distance) : la caméra part doucement, tourne autour de la pièce et s'arrête sans à-coup
+const SPR = { v: [0, 0, 0, 0, 0, 0] }, sph = new THREE.Spherical(), spw = new THREE.Spherical();
+function damp(i, x, to, dt, T0) { const w = 2 / T0, e = w * dt, k = 1 / (1 + e + 0.48 * e * e + 0.235 * e * e * e), d = x - to, tm = (SPR.v[i] + w * d) * dt; SPR.v[i] = (SPR.v[i] - w * tm) * k; return to + (d + tm) * k; }
 function steer(dt, instant) {
-  if (userCam && !instant) return;
-  const a = instant || reduce ? 1 : 1 - Math.exp(-dt * 1.6);
-  if (controls.target.distanceTo(aim) < 0.05 && camera.position.distanceTo(want) < 0.05) return;
-  controls.target.lerp(aim, a); camera.position.lerp(want, a); needs = true;
+  if (userCam && !instant) { SPR.v.fill(0); return; }
+  if (instant || reduce) { controls.target.copy(aim); camera.position.copy(want); SPR.v.fill(0); needs = true; return; }
+  if (!dt || (controls.target.distanceTo(aim) < 0.02 && camera.position.distanceTo(want) < 0.02)) return;
+  sph.setFromVector3(tv.copy(camera.position).sub(controls.target)); spw.setFromVector3(tv.copy(want).sub(aim)); let th = spw.theta; th -= Math.round((th - sph.theta) / (2 * Math.PI)) * 2 * Math.PI;
+  const T0 = 0.62; ['x', 'y', 'z'].forEach((k, i) => (controls.target[k] = damp(i, controls.target[k], aim[k], dt, T0)));
+  sph.theta = damp(3, sph.theta, th, dt, T0); sph.phi = damp(4, sph.phi, spw.phi, dt, T0); sph.radius = damp(5, sph.radius, spw.radius, dt, T0);
+  camera.position.setFromSpherical(sph).add(controls.target); needs = true;
 }
 function lights() {
   const right = tv.setFromMatrixColumn(camera.matrixWorld, 0).clone();
@@ -6312,11 +6397,12 @@ function lights() {
 function build() {
   const M = CS.model; if (!M || !M.length) return;
   for (const it of M) {
-    const mat = new THREE.MeshStandardMaterial({ color: it.color, metalness: it.metalness, roughness: it.roughness });
-    capMat(mat, '#' + new THREE.Color(it.color).getHexString());
+    const grp = GR.find(([, re]) => re.test(it.base))[0], body = grp === 'H' || grp === 'FR' || grp === 'SH';
+    const mat = new THREE.MeshStandardMaterial({ color: it.color, metalness: it.metalness, roughness: it.roughness }), hex = '#' + new THREE.Color(it.color).getHexString();
+    capMat(mat, grp === 'OR' ? '#1cb89d' : grp === 'FX' ? '#e4e9f0' : '#' + new THREE.Color(it.color).lerp(new THREE.Color('#0c1118'), 0.42).getHexString(), body && grp !== 'SH' ? PB : PV2);
     const m = new THREE.Mesh(it.geo, mat); m.matrixAutoUpdate = false; m.matrix.copy(it.matrix); g.add(m);
-    const grp = GR.find(([, re]) => re.test(it.base))[0];
-    const p = { m, mat, m0: it.matrix.clone(), grp, op: 1, rot: ROT.test(it.base), orb: grp === 'OR', reed: /Clapet-souple/.test(it.base) };
+    if (body && grp !== 'SH') { const gl = new THREE.Mesh(it.geo, glass(hex, GK[grp])); gl.matrixAutoUpdate = false; gl.matrix.copy(it.matrix); gl.renderOrder = 1; g.add(gl); }
+    const p = { m, mat, m0: it.matrix.clone(), grp, rot: ROT.test(it.base), orb: grp === 'OR', reed: /Clapet-souple/.test(it.base) };
     parts.push(p); if (p.reed) reed = p;
   }
   const all = new THREE.Box3(); parts.forEach((p) => { if (!p.m.geometry.boundingBox) p.m.geometry.computeBoundingBox(); all.union(p.m.geometry.boundingBox.clone().applyMatrix4(p.m0)); });
@@ -6328,32 +6414,22 @@ function build() {
 
 /* ---------- état à l'instant t ---------- */
 const MA = new THREE.Matrix4(), MB = new THREE.Matrix4(), MC = new THREE.Matrix4();
-let reedLift = 0, lastTh = null;
+let reedLift = 0;
 function reedAt(th) { // ouverture du clapet : après l'ouverture des poches sur le centre (≈ 38° modulo 360)
   const a = ((th - (TH1 - 360)) % 360 + 360) % 360;
   return sm(0, 25, a) * (1 - sm(190, 240, a));
 }
-function setOpacity(p, op) {
-  if (Math.abs(p.op - op) < 1e-3) return;
-  p.op = op; const tr = op < 0.99;
-  if (p.mat.transparent !== tr) { p.mat.transparent = tr; p.mat.depthWrite = !tr; p.mat.needsUpdate = true; }
-  p.mat.opacity = op; p.m.visible = op > 0.02;
-}
 function apply(dt) {
   const i = chapAt(t), u = t - S[i], th = thetaAt(t);
-  // coupe : axiale (étapes 3-4), longitudinale (étape 5), aucune sinon
-  if (i === 2) setClip(0, 0, -1, 150 - (150 - ZC) * sm(0.2, 2.2, u));
-  else if (i === 3) setClip(0, 0, -1, ZC);
-  else if (i === 4) { if (u < 1) setClip(0, 0, -1, ZC + (150 - ZC) * sm(0, 1, u)); else setClip(-1, 0, 0, 120 - (120 - 5.5) * sm(1, 2.8, u)); }
-  else if (i === 5) setClip(-1, 0, 0, 5.5 + 115 * sm(0, 1.4, u));
-  else setClip(0, 0, -1, 1e5);
-  // opacités (fondu vers la valeur de l'étape ; plein tant qu'une coupe est active)
+  // coupe : le verre devient matière jusqu'au plan, les volutes s'ouvrent par l'autre bout ; les deux plans se rejoignent sur la section
+  const sw = (a, b, x) => { const q = clamp((x - a) / (b - a), 0, 1); return q * q * q * (q * (q * 6 - 15) + 10); };
+  let ax = 0, lo = 0; // avancement de la coupe axiale (étapes 3-4) et de la coupe longitudinale (étape 5)
+  if (i === 2) ax = sw(0.3, 3.2, u); else if (i === 3) ax = 1; else if (i === 4) { ax = 1 - sw(0, 1.5, u); lo = sw(1.5, 4, u); } else if (i === 5) lo = 1 - sw(0, 2.2, u);
+  if (lo > 0) { setPlane(PB, -1, 0, 0, -80 + 85.5 * lo); setPlane(PV2, -1, 0, 0, 80 - 74.5 * lo); HX.value.set(0, 1, -1).transformDirection(cad.matrixWorld); }
+  else { setPlane(PB, 0, 0, -1, -95 + (95 + ZC) * ax); setPlane(PV2, 0, 0, -1, 95 - (95 - ZC) * ax); HX.value.set(1, 1, 0).transformDirection(cad.matrixWorld); }
+  const mv = Math.max(ax, lo); PB.glow.value = PV2.glow.value = clamp(4 * mv * (1 - mv), 0, 1);
   const k = dt ? 1 - Math.exp(-dt * 3) : 1;
-  for (const p of parts) {
-    let target = OP[p.grp][i];
-    if (i === 5 && u < 1.4) target = 1;
-    setOpacity(p, dt ? p.op + (target - p.op) * k : target);
-  }
+  glassOp.value = 1 - sm(0.55, 1, mv); GK.H.value = 1; GK.FR.value = i <= 1 ? 0.6 : 0.8;
   // mouvements : arbre (rotation autour de Z CAO), volute mobile (orbite), clapet (levée)
   const [dx, dy] = orbit(th);
   const rotA = (th - 182.2) * DEG;
@@ -6367,21 +6443,17 @@ function apply(dt) {
     }
   }
   // clapets mis en valeur pendant le refoulement
-  const hv = i === 4 ? sm(1.2, 2.2, u) : 0;
-  for (const p of parts) if (p.grp === 'V') p.mat.emissive.setRGB(0.95 * hv, 0.62 * hv, 0.18 * hv);
-  // poches
-  const pk = i === 2 ? sm(0.8, 2.2, u) : i === 3 ? 1 : i === 4 ? 1 - sm(0, 0.8, u) : 0;
-  pocketMat.opacity = pk; pocket.visible = pk > 0.01;
-  if (pocket.visible && th !== lastTh) { drawPockets(th); lastTh = th; }
-  stepBalls(th, pk);
-  if (!pocket.visible) pocketInfo = { vol: null, p: 0 };
+  const hv = i === 4 ? sm(1.6, 3, u) : 0;
+  for (const p of parts) if (p.grp === 'V') p.mat.emissive.setRGB(0.6 * hv, 0.36 * hv, 0.08 * hv);
+  // poches : elles apparaissent quand les deux plans arrivent sur la section
+  const pk = sm(0.86, 1, ax); setGas(th, pk);
   // flux
   const on = (a, b) => (dt ? a + (b - a) * k : b);
-  FIN.on = on(FIN.on, i <= 1 ? 1 : 0); FOUT.on = on(FOUT.on, i === 0 || i >= 4 ? (i === 4 && u < 1.6 ? 0 : 1) : 0);
+  FIN.on = on(FIN.on, i <= 1 ? 1 : 0); FEED.on = on(FEED.on, i === 2 && u > 3 ? 1 : i === 3 ? 1 : 0); FOUT.on = on(FOUT.on, i === 0 || i === 5 || (i === 4 && u > 3) ? 1 : 0);
   HIN.on = on(HIN.on, i <= 1 ? 1 : 0); HOUT.on = on(HOUT.on, i === 0 || i === 5 ? 1 : 0);
   for (const h of [HIN, HOUT]) { h.mat.opacity = 0.22 * h.on; h.m.visible = h.on > 0.01; }
-  FOUT.umax = i === 4 ? 0.6 : 1;
-  stepFlow(FIN, dt * (i === 1 ? 1 : 0.8)); stepFlow(FOUT, dt, i >= 4 ? reedLift : 1);
+  FOUT.un.uM.value = i === 4 ? 0.72 : 1; FOUT.un.uGU.value = U_REED;
+  stepFlow(FIN, dt, 0.62); stepFlow(FEED, dt, 0.5); stepFlow(FOUT, dt, i >= 4 ? 0.35 + 0.75 * reedLift : 0.8, i >= 4 ? 0.08 + 0.92 * reedLift : 1);
 }
 
 /* ---------- textes et lectures ---------- */
@@ -6447,7 +6519,7 @@ function resize() {
   const w = box.clientWidth, h = box.clientHeight; if (!w || !h) return;
   renderer.setPixelRatio(CS.pr(w < 700 ? 1.5 : 2, w, h));
   renderer.setSize(w, h, false); camera.aspect = w / h;
-  const asp = w / h, wide = asp > 1.2; camera.setViewOffset(w, h, asp > 1.5 ? -w * 0.1 : wide ? w * 0.05 : 0, wide ? -h * 0.02 : -h * 0.1, w, h); camera.updateProjectionMatrix();
+  const asp = w / h, wide = asp > 1.2; camera.setViewOffset(w, h, asp > 1.5 ? -w * 0.1 : wide ? w * 0.05 : 0, wide ? -h * 0.02 : -h * 0.045, w, h); camera.updateProjectionMatrix();
   camGoal(chapAt(t)); if (!userCam) steer(0, true); needs = true;
 }
 new ResizeObserver(resize).observe(box);
@@ -6488,7 +6560,7 @@ new IntersectionObserver((es) => {
   visible = es[0].isIntersecting; needs = true;
   if (visible && !started && parts.length) { started = true; if (!reduce) { playing = true; label(); } }
 }, { rootMargin: '0px', threshold: 0.45 }).observe(box);
-CS.gp = { KEYS, seek: (x) => seek(x), get t() { return t; }, step: (dt) => { t += dt; apply(dt); sync(); needs = true; } }; // pour les tests
+CS.gp = { KEYS, cam: () => steer(0, true), sim: (T1, h = 1 / 30) => { for (let q = 0; q < T1; q += h) { t += h; apply(h); sync(); steer(h); } needs = true; }, seek: (x) => seek(x), get t() { return t; }, step: (dt) => { t += dt; apply(dt); sync(); needs = true; } }; // pour les tests
 function ready() { build(); CS.warm(renderer, scene, camera); if (visible && !started) { started = true; if (!reduce) playing = true; } if (reduce) seek(CH[0].d - 0.05); sync(); label(); }
 if (CS.model) ready(); else document.addEventListener('cs:model', ready, { once: true });
 sync(); label();
