@@ -660,11 +660,13 @@ details.panel .outline, details.panel .groups { border-top: 0; }
 table.cart, .ledger dd, .card .big, .keystats dd, .facts strong, .dm-hud-n, .lp-hud-n, .dm-ctrl output { font-variant-numeric: tabular-nums lining-nums; }
 table.gloss td:first-child { font-weight: 500; width: 50%; }
 table.gloss td:last-child { color: var(--ink-soft); }
-footer .team { flex-basis: 100%; color: var(--ink); }
-#doc .logos { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 28px 80px; padding: 36px 0 0; }
-#doc .logos img { display: block; width: auto; max-width: 100%; }
-#doc .lg-u { height: 88px; } #doc .lg-i { height: 100px; } #doc .lg-g { height: 68px; }
-@media (max-width: 760px) { #doc .logos { gap: 24px 36px; padding: 24px 0 0; } #doc .lg-u { height: 72px; } #doc .lg-i { height: 84px; } #doc .lg-g { height: 56px; } }
+footer .in { align-items: center; }
+footer .team { flex: 1 1 60%; color: var(--ink); }
+footer .logos { display: flex; align-items: center; gap: 18px; }
+footer .logos img { display: block; width: auto; }
+footer .lg-u { height: 30px; } footer .lg-i { height: 32px; } footer .lg-g { height: 24px; }
+footer .logos .cl, :root[data-theme="sable"] footer .logos .sb { display: none; }
+:root[data-theme="sable"] footer .logos .cl { display: block; }
 .no3d-img { position: absolute; right: 6%; top: 18%; width: min(52%, 720px); height: auto; }
 @media (max-width: 760px) { .no3d-img { left: 8%; right: auto; width: 84%; top: 16%; } }
 /* thèmes de couleurs à tester (sélecteur en bas à gauche) */
@@ -1721,17 +1723,13 @@ details.more > summary { transition: color .2s var(--ease); }
       <div class="tablewrap"><table class="cart gloss"><thead><tr><th>Français</th><th>English</th></tr></thead><tbody><tr><td>Compresseur scroll (compresseur à spirales)</td><td lang="en">Scroll compressor</td></tr><tr><td>Volute fixe</td><td lang="en">Fixed scroll (stationary scroll)</td></tr><tr><td>Volute mobile</td><td lang="en">Orbiting scroll</td></tr><tr><td>Poche de compression</td><td lang="en">Compression chamber (pocket)</td></tr><tr><td>Développante de cercle</td><td lang="en">Involute (of a circle)</td></tr><tr><td>Axe excentrique (arbre à maneton)</td><td lang="en">Eccentric shaft (with eccentric pin)</td></tr><tr><td>Masselotte (contrepoids)</td><td lang="en">Counterweight (balance weight)</td></tr><tr><td>Anti-rotation à billes</td><td lang="en">Ball coupling (anti-rotation mechanism)</td></tr><tr><td>Poulie</td><td lang="en">Pulley</td></tr><tr><td>Embrayage électromagnétique</td><td lang="en">Electromagnetic clutch</td></tr><tr><td>Plateau d'embrayage</td><td lang="en">Armature plate (clutch plate)</td></tr><tr><td>Entrefer (jeu plateau / poulie)</td><td lang="en">Air gap</td></tr><tr><td>Force d'arrachement</td><td lang="en">Pull-off force</td></tr><tr><td>Couple transmissible</td><td lang="en">Transmittable torque</td></tr><tr><td>Électro-aimant</td><td lang="en">Electromagnet</td></tr><tr><td>Bobine de l'électro-aimant</td><td lang="en">Field coil (clutch coil)</td></tr><tr><td>Roulement</td><td lang="en">Rolling-element bearing (ball bearing, needle roller bearing)</td></tr><tr><td>Circlips</td><td lang="en">Circlip (UK), snap ring (US)</td></tr><tr><td>Joint torique</td><td lang="en">O-ring</td></tr><tr><td>Joint à lèvres (joint d'arbre)</td><td lang="en">Shaft seal (lip seal)</td></tr><tr><td>Clapet de refoulement</td><td lang="en">Discharge valve (reed valve)</td></tr><tr><td>Aspiration</td><td lang="en">Suction</td></tr><tr><td>Refoulement</td><td lang="en">Discharge</td></tr><tr><td>Cylindrée</td><td lang="en">Displacement</td></tr><tr><td>Fluide frigorigène</td><td lang="en">Refrigerant</td></tr><tr><td>Condenseur</td><td lang="en">Condenser</td></tr><tr><td>Évaporateur</td><td lang="en">Evaporator</td></tr><tr><td>Détendeur (thermostatique)</td><td lang="en">Thermostatic expansion valve (TXV)</td></tr><tr><td>Bouteille déshydratante</td><td lang="en">Receiver-drier</td></tr><tr><td>Liaison pivot</td><td lang="en">Revolute joint</td></tr><tr><td>Liaison pivot glissant</td><td lang="en">Cylindrical joint</td></tr><tr><td>Liaison appui plan</td><td lang="en">Planar joint</td></tr><tr><td>Schéma cinématique</td><td lang="en">Kinematic diagram</td></tr><tr><td>Vue éclatée</td><td lang="en">Exploded view</td></tr><tr><td>Nomenclature</td><td lang="en">Parts list</td></tr></tbody></table></div>
     </details>
 <p class="credit-car" style="margin:0;font-size:13px;line-height:1.5;color:var(--ink-soft)"><span data-l="fr">Voiture : « Sport Sedan » par vinish.dev (<a href="https://vinish.dev/free-3d-models/" target="_blank" rel="noopener">https://vinish.dev/free-3d-models/</a>), licence CC BY 4.0 — modifiée : carrosserie avant rendue transparente, compartiment moteur ajouté.</span><span data-l="en">Car: “Sport Sedan” by vinish.dev (<a href="https://vinish.dev/free-3d-models/" target="_blank" rel="noopener">https://vinish.dev/free-3d-models/</a>), CC BY 4.0 licence — modified: front bodywork made transparent, engine bay added.</span></p>
-    <div class="logos">
-      <img src="logos/universite-poitiers.png" alt="Université de Poitiers" class="lg-u" loading="lazy">
-      <img src="logos/iut-poitiers.png" alt="IUT Poitiers Niort Châtellerault" class="lg-i" loading="lazy">
-      <img src="logos/gmp-poitiers.png" alt="GMP, Génie Mécanique Productique, Poitiers" class="lg-g" loading="lazy">
-    </div>
   </div>
 </section>
 
 <footer>
   <div class="in">
     <span class="team"><span data-l="fr">Équipe : Maël Donzelot · Jonas Gallato · Lucas Lafon · Nino Lamongie · Titouan Peralta · Mathys Thevenot</span><span data-l="en">Team: Maël Donzelot · Jonas Gallato · Lucas Lafon · Nino Lamongie · Titouan Peralta · Mathys Thevenot</span></span>
+    <span class="logos"><img src="logos/universite-poitiers-blanc.png" alt="Université de Poitiers" class="lg-u sb"><img src="logos/universite-poitiers.png" alt="Université de Poitiers" class="lg-u cl"><img src="logos/iut-poitiers-blanc.png" alt="IUT Poitiers Niort Châtellerault" class="lg-i sb"><img src="logos/iut-poitiers.png" alt="IUT Poitiers Niort Châtellerault" class="lg-i cl"><img src="logos/gmp-poitiers-blanc.png" alt="GMP, Génie Mécanique Productique, Poitiers" class="lg-g sb"><img src="logos/gmp-poitiers.png" alt="GMP, Génie Mécanique Productique, Poitiers" class="lg-g cl"></span>
     <span><span data-l="fr">Projet étudiant · SAÉ 1.1 · BUT GMP · IUT de Poitiers · 2026-2027</span><span data-l="en">Student project · SAÉ 1.1 · BUT GMP · IUT de Poitiers · 2026-2027</span></span>
     <span><span data-l="fr">Produit présenté à titre pédagogique, sans marque ni offre commerciale. Modèles 3D : fichiers CATIA de la SAÉ.</span><span data-l="en">Product shown for teaching purposes only: unbranded and not for sale. 3D models: CATIA files provided for the project.</span></span>
   </div>
