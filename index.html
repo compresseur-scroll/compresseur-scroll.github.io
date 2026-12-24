@@ -150,6 +150,61 @@ h1 .dim, h2 .dim { color: var(--dim); }
   .bar-r { gap: 8px; }
 }
 
+/* ---------- planche de pièces ---------- */
+.act.board { min-height: 100vh; min-height: 100svh; align-items: flex-start; padding-top: calc(var(--bar-h) + 7vh); padding-bottom: 0; }
+.act.board .copy { width: min(640px, 28vw); }
+.act.board h1 { font-size: clamp(32px, 3.2vw, 74px); font-weight: 800; font-stretch: 102%; line-height: .92; letter-spacing: -.035em; text-transform: uppercase; }
+.bd-go { color: var(--accent); height: 24px; }
+.bd-go svg { width: 16px; height: 22px; animation: bd-go 1.8s var(--ease) infinite; }
+@keyframes bd-go { 0% { transform: translateY(-4px); opacity: 0; } 35%, 70% { opacity: 1; } 100% { transform: translateY(8px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .bd-go svg { animation: none; } }
+.act.whole { min-height: 210vh; align-items: flex-end; padding-bottom: 32vh; }
+.act.whole h2 { font-size: clamp(40px, 4.6vw, 72px); }
+.act.whole .copy { width: min(600px, 46%); }
+#bd-intro, #bd-card { display: grid; gap: 18px; }
+#bd-intro[hidden], #bd-card[hidden] { display: none; }
+#bd-card { max-width: 440px; }
+#board { position: fixed; inset: 0; z-index: 6; pointer-events: none; }
+#board.off { visibility: hidden; }
+#board button { position: absolute; display: flex; align-items: flex-end; justify-content: center; gap: 6px; padding: 0 2px 3px; border: 0; border-radius: var(--r-m); background: transparent; color: var(--ink-soft);
+  font: 500 13px/1.2 var(--f-text); font-variant-numeric: tabular-nums; cursor: pointer; transition: color .15s var(--ease), background-color .15s var(--ease); }
+#board.live button { pointer-events: auto; }
+#board button .nm { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); white-space: nowrap; padding: 7px 10px; border-radius: var(--r-s); background: var(--surface); border: 1px solid var(--line-2); color: var(--ink); opacity: 0; pointer-events: none; transition: opacity .15s var(--ease); z-index: 2; }
+#board button.r .nm { left: auto; right: 0; transform: none; }
+#board button:hover .nm, #board button:focus-visible .nm { color: var(--ink); opacity: 1; }
+#board button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+#board.sel button { opacity: 0; pointer-events: none; }
+#bd-stage { position: fixed; z-index: 7; cursor: grab; touch-action: pan-y; }
+#bd-stage:active { cursor: grabbing; }
+.exploring #board, .exploring #bd-stage { display: none; }
+.act.board #bd-card h2 { font-size: clamp(30px, 2.7vw, 42px); line-height: 1.02; overflow-wrap: break-word; }
+.bd-dl { margin: 0; border-top: 1px solid var(--line); }
+.bd-dl div { display: grid; grid-template-columns: 7.2em minmax(0, 1fr); gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 14px; line-height: 1.4; }
+.bd-dl dt { color: var(--ink-soft); }
+.bd-dl dd { margin: 0; color: var(--ink); font-variant-numeric: tabular-nums; }
+.bd-dl dd small { display: block; font-size: 13px; color: var(--ink-soft); }
+.bd-dl i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 7px; }
+.act .copy .bd-fn { font-size: 15px; line-height: 1.5; }
+.bd-nav { display: flex; gap: 8px; }
+.bd-nav .btn { min-height: 44px; }
+.bd-nav .sq { width: 44px; padding: 0; justify-content: center; }
+@media (max-width: 760px) {
+  .act.board { align-items: flex-end; padding-bottom: 14px; }
+  .act.board .copy, :root[data-theme="sable"] .act.board .copy { width: 100%; padding: 0; gap: 8px; background: none; }
+  .act.board h1 { font-size: clamp(26px, 8vw, 34px); }
+  .act.board #bd-card h2 { font-size: 26px; }
+  .bd-go { display: none; }
+  .act.whole { min-height: 190vh; padding-bottom: 5vh; }
+  .act.whole .copy { width: 100%; }
+  .act.whole h2 { font-size: clamp(30px, 8.6vw, 40px); }
+  #bd-intro, #bd-card { gap: 8px; }
+  .bd-dl div { padding: 5px 0; font-size: 13px; }
+  .act .copy .bd-fn { font-size: 14px; line-height: 1.4; }
+  #board button { font-size: 12px; padding-bottom: 1px; }
+  #board button .nm { display: none; }
+}
+@media (min-width: 761px) and (max-height: 760px) { .act .copy .bd-fn { font-size: 14px; } .act.board { padding-top: calc(var(--bar-h) + 3vh); } #bd-card { gap: 12px; } .bd-dl div { padding: 6px 0; } }
+
 /* ---------- vitrine ---------- */
 main#story { position: relative; z-index: 5; pointer-events: none; }
 .act { min-height: 118vh; display: flex; align-items: center; padding: calc(var(--bar-h) + 40px) var(--edge) 40px; }
@@ -1054,12 +1109,10 @@ footer .team { flex-basis: 100%; color: var(--ink); }
 .jt { border-top: 1px solid var(--line); }
 .jt .in { display: grid; gap: 28px; }
 .jt-head { display: grid; gap: 16px; }
-.jt-cols, .jt-list li { display: grid; grid-template-columns: 2.4em minmax(0, 1fr) minmax(0, 1.1fr) minmax(0, 1.7fr); gap: 24px; }
+.jt-cols, .jt-list li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr) minmax(0, 1.7fr); gap: 24px; }
 .jt-cols { padding: 0 0 10px; border-bottom: 1px solid var(--line-2); font: 500 12px/1.2 var(--f-text); letter-spacing: .06em; text-transform: uppercase; color: var(--mute); }
-.jt-cols > span:first-child { grid-column: 2; }
-.jt-list { margin: -28px 0 0; padding: 0; list-style: none; counter-reset: jt; }
-.jt-list li { counter-increment: jt; padding: 22px 0; border-bottom: 1px solid var(--line); align-items: start; }
-.jt-list li::before { content: counter(jt, decimal-leading-zero); font: 700 13px/1.6 var(--f-display); color: var(--mute); }
+.jt-list { margin: -28px 0 0; padding: 0; list-style: none; }
+.jt-list li { padding: 22px 0; border-bottom: 1px solid var(--line); align-items: start; }
 .jt-list .need { font: 700 18px/1.3 var(--f-display); font-stretch: 104%; color: var(--ink); }
 .jt-list .sol { font-size: 16px; line-height: 1.5; color: var(--ink); }
 .jt-list .why { font-size: 15px; line-height: 1.55; color: var(--ink-soft); }
@@ -1068,8 +1121,7 @@ footer .team { flex-basis: 100%; color: var(--ink); }
 @media (max-width: 900px) {
   .jt-cols { display: none; }
   .jt-list { margin-top: 0; }
-  .jt-list li { grid-template-columns: 2.4em minmax(0, 1fr); gap: 8px 16px; }
-  .jt-list li > :not(:first-child) { grid-column: 2; }
+  .jt-list li { grid-template-columns: minmax(0, 1fr); gap: 8px; }
 }
 
 /* ---------- 20/12 : boutons, survols, ombres et lumière ---------- */
@@ -1165,8 +1217,9 @@ details.more > summary { transition: color .2s var(--ease); }
 <body>
 <div id="glow" aria-hidden="true"></div>
 <canvas id="stage" aria-hidden="true"></canvas>
-<img id="poster" src="compresseur_poster.png" alt="" width="1200" height="1064">
 <div class="grain" aria-hidden="true"></div>
+<div id="board" inert></div>
+<div id="bd-stage" hidden></div>
 <div id="tags" aria-hidden="true"></div>
 <div id="loader" role="status"><span data-l="fr">Chargement du modèle 3D</span><span data-l="en">Loading the 3D model</span> <span id="pct" class="num">0 %</span></div>
 
@@ -1191,10 +1244,20 @@ details.more > summary { transition: color .2s var(--ease); }
 </header>
 
 <main id="story">
-  <section class="act hero" id="top" data-key="hero">
+  <section class="act board" id="top" data-key="board">
+    <div class="copy" id="bd-copy">
+      <div id="bd-intro">
+        <h1><span data-l="fr">Compresseur scroll</span><span data-l="en">Scroll compressor</span></h1>
+        <p class="bd-go" aria-hidden="true"><svg viewBox="0 0 16 22"><path d="M8 1v18M2 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></p>
+      </div>
+      <div id="bd-card" hidden></div>
+    </div>
+  </section>
+
+  <section class="act hero whole" data-key="whole" data-anchor="0.76">
     <div class="copy">
-      <h1><span data-l="fr">Compresseur scroll</span><span data-l="en">Scroll compressor</span></h1>
-      <p class="sub"><span data-l="fr">Le cœur de la climatisation automobile. Deux volutes, aucun piston, une compression quasi continue.</span><span data-l="en">The heart of automotive air conditioning. Two scrolls, no piston, almost continuous compression.</span></p>
+      <h2><span data-l="fr">Le cœur de la climatisation <span class="dim">automobile.</span></span><span data-l="en">The heart of automotive <span class="dim">air conditioning.</span></span></h2>
+      <p class="sub"><span data-l="fr">Deux volutes, aucun piston, une compression quasi continue.</span><span data-l="en">Two scrolls, no piston, almost continuous compression.</span></p>
       <div class="cta-row">
         <a class="btn btn-ghost" href="#principe"><span data-l="fr">Comment il comprime</span><span data-l="en">How it compresses</span></a>
       </div>
@@ -1256,7 +1319,7 @@ details.more > summary { transition: color .2s var(--ease); }
 <section class="sec loop" id="circuit" aria-labelledby="loop-title">
   <div class="in">
     <div class="loop-head">
-      <p class="kicker"><b>01</b><span data-l="fr">Présentation fonctionnelle</span><span data-l="en">Functional overview</span></p>
+      <p class="kicker"><span data-l="fr">Présentation fonctionnelle</span><span data-l="en">Functional overview</span></p>
       <h2 id="loop-title"><span data-l="fr">Son rôle <span class="dim">dans la climatisation</span></span><span data-l="en">Its role <span class="dim">in the air conditioning</span></span></h2>
       <p class="lead"><span data-l="fr">Le compresseur fait circuler le fluide frigorigène en boucle fermée. Le fluide prend la chaleur de l'air de l'habitacle dans l'évaporateur, sous le tableau de bord, puis la cède à l'air extérieur dans le condenseur, un radiateur placé derrière la calandre.</span><span data-l="en">The compressor circulates the refrigerant around a closed loop. The refrigerant takes heat from the cabin air in the evaporator, under the dashboard, then gives it up to the outside air in the condenser, a radiator mounted behind the front grille.</span></p>
     </div>
@@ -1313,7 +1376,7 @@ details.more > summary { transition: color .2s var(--ease); }
 <section class="sec work" id="principe" aria-labelledby="work-title">
   <div class="in">
     <div class="work-head">
-      <p class="kicker"><b>02</b><span data-l="fr">Fonctionnement</span><span data-l="en">How it works</span></p>
+      <p class="kicker"><span data-l="fr">Fonctionnement</span><span data-l="en">How it works</span></p>
       <h2 id="work-title"><span data-l="fr">Comment <span class="dim">il comprime</span></span><span data-l="en">How it <span class="dim">compresses</span></span></h2>
       <p class="lead"><span data-l="fr">Deux spirales enferment le gaz dans des poches qui rétrécissent en allant vers le centre : la pression monte.⁠‌‍‌‌‍‌‍‌‌‍‍‌‍‍‍‍‌‍‍‌‍‍‍‌‌‍‍‌‌‌‌‍‌‍‍‍‌‌‍‍‌‌‍‌‌‌‌‌‌‍‌‌‌‍‍‍‌‍‍‌‌‌‌‍‌‍‍‌‍‍‌‌‌‍‍‌‍‍‌‌‌‍‍‌‌‌‌‍‌‍‍‍‌‍‌‌‌‍‍‌‍‍‍‍‌‌‍‌‌‌‌‌‌‌‍‍‌‌‍‌‌‌‍‍‌‌‌‌‌‌‍‍‌‌‍‌‌‌‍‍‌‍‍‌⁠</span><span data-l="en">Two spirals trap the gas in pockets that shrink as they move towards the centre: the pressure rises.⁠‌‍‌‌‍‌‍‌‌‍‍‌‍‍‍‍‌‍‍‌‍‍‍‌‌‍‍‌‌‌‌‍‌‍‍‍‌‌‍‍‌‌‍‌‌‌‌‌‌‍‌‌‌‍‍‍‌‍‍‌‌‌‌‍‌‍‍‌‍‍‌‌‌‍‍‌‍‍‌‌‌‍‍‌‌‌‌‍‌‍‍‍‌‍‌‌‌‍‍‌‍‍‍‍‌‌‍‌‌‌‌‌‌‌‍‍‌‌‍‌‌‌‍‍‌‌‌‌‌‌‍‍‌‌‍‌‌‌‍‍‌‍‍‌⁠</span></p>
     </div>
@@ -1411,7 +1474,7 @@ details.more > summary { transition: color .2s var(--ease); }
 <section class="sec em" id="embrayage" aria-labelledby="em-title">
   <div class="in">
     <div class="em-head">
-      <p class="kicker"><b>03</b><span data-l="fr">Embrayage électromagnétique</span><span data-l="en">Electromagnetic clutch</span></p>
+      <p class="kicker"><span data-l="fr">Embrayage électromagnétique</span><span data-l="en">Electromagnetic clutch</span></p>
       <h2 id="em-title"><span data-l="fr">40 W pour le garder enclenché. <span class="dim">Le moteur fait le reste.</span></span><span data-l="en">40 W to keep it engaged. <span class="dim">The engine does the rest.</span></span></h2>
       <p class="lead"><span data-l="fr">Ce que montre notre TP d'électronique, en cinq étapes, sur la maquette coupée en deux.</span><span data-l="en">What our electronics lab showed, in five steps, on the CAD model cut in half.</span></p>
     </div>
@@ -1482,7 +1545,7 @@ details.more > summary { transition: color .2s var(--ease); }
 <section class="sec dm" id="demontage" aria-labelledby="dm-title">
   <div class="in">
     <div class="dm-head">
-      <p class="kicker"><b>04</b><span data-l="fr">Démontage</span><span data-l="en">Disassembly</span></p>
+      <p class="kicker"><span data-l="fr">Démontage</span><span data-l="en">Disassembly</span></p>
       <h2 id="dm-title"><span data-l="fr">Pièce par pièce, <span class="dim">dans l'ordre du TP</span></span><span data-l="en">Part by part, <span class="dim">in the order used in the lab</span></span></h2>
       <p class="lead"><span data-l="fr">L'ordre réel de notre TP. Pour remonter le compresseur, on suit les étapes à l'envers.</span><span data-l="en">The order followed in our lab session. To reassemble it, follow the steps backwards.</span></p>
     </div>
@@ -1522,7 +1585,7 @@ details.more > summary { transition: color .2s var(--ease); }
 <section class="sec lk" id="liaisons" aria-labelledby="lk-title">
   <div class="in">
     <div class="lk-head">
-      <p class="kicker"><b>05</b><span data-l="fr">Liaisons et schéma cinématique</span><span data-l="en">Joints and kinematic diagram</span></p>
+      <p class="kicker"><span data-l="fr">Liaisons et schéma cinématique</span><span data-l="en">Joints and kinematic diagram</span></p>
       <h2 id="lk-title"><span data-l="fr">Cinq liaisons. <span class="dim">Un seul mouvement utile.</span></span><span data-l="en">Five joints. <span class="dim">One useful motion.</span></span></h2>
       <p class="lead"><span data-l="fr">Le compresseur devient fantôme et son schéma cinématique apparaît à l'intérieur, sur les vrais axes. Cliquez sur une liaison pour la retrouver dans la pièce.</span><span data-l="en">The compressor turns into a ghost and its kinematic diagram appears inside it, on the real axes. Click a joint to find it in the part.</span></p>
       
@@ -1571,7 +1634,7 @@ details.more > summary { transition: color .2s var(--ease); }
 <section class="sec pc" id="pieces" aria-labelledby="pc-title">
   <div class="in">
     <div class="pc-head">
-      <p class="kicker"><b>06</b><span data-l="fr">Pièces, matériaux et procédés</span><span data-l="en">Parts, materials and processes</span></p>
+      <p class="kicker"><span data-l="fr">Pièces, matériaux et procédés</span><span data-l="en">Parts, materials and processes</span></p>
       <h2 id="pc-title"><span data-l="fr">Aluminium pour alléger. <span class="dim">Acier là où les efforts sont grands.</span></span><span data-l="en">Aluminium to save weight. <span class="dim">Steel where the loads are highest.</span></span></h2>
       <p class="lead"><span data-l="fr">Les 40 références de la nomenclature, rangées par famille : une ligne par pièce, sauf les 4 roulements regroupés sur une ligne (37 lignes). Cliquez sur une pièce pour voir sa fonction, son matériau probable, sa fabrication et la raison de ce choix. Les pièces n'ont pas été pesées : les matériaux sont déduits de brevets de compresseurs scroll de climatisation et de la fonction de chaque pièce.</span><span data-l="en">The 40 items of the parts list, sorted by family: one line per part, except the 4 bearings grouped on one line (37 lines). Click a part to see what it does, its likely material, how it is made and why. The parts were not weighed: the materials are deduced from patents on A/C scroll compressors and from the function of each part.</span></p>
       <ul class="pc-key" aria-label="Niveau de certitude / Level of certainty">
@@ -1600,7 +1663,7 @@ details.more > summary { transition: color .2s var(--ease); }
 <section class="sec jt" id="choix" aria-labelledby="jt-title">
   <div class="in">
     <div class="jt-head">
-      <p class="kicker"><b>07</b><span data-l="fr">Justification des choix techniques</span><span data-l="en">Justification of technical choices</span></p>
+      <p class="kicker"><span data-l="fr">Justification des choix techniques</span><span data-l="en">Justification of technical choices</span></p>
       <h2 id="jt-title"><span data-l="fr">Un besoin, une solution. <span class="dim">Et la raison.</span></span><span data-l="en">One need, one solution. <span class="dim">And the reason.</span></span></h2>
       <p class="lead"><span data-l="fr">Ce que le compresseur doit faire, la solution retenue et pourquoi.⁠‌‍‌‌‍‌‍‌‌‍‍‌‍‍‍‍‌‍‍‌‍‍‍‌‌‍‍‌‌‌‌‍‌‍‍‍‌‌‍‍‌‌‍‌‌‌‌‌‌‍‌‌‌‍‍‍‌‍‍‌‌‌‌‍‌‍‍‌‍‍‌‌‌‍‍‌‍‍‌‌‌‍‍‌‌‌‌‍‌‍‍‍‌‍‌‌‌‍‍‌‍‍‍‍‌‌‍‌‌‌‌‌‌‌‍‍‌‌‍‌‌‌‍‍‌‌‌‌‌‌‍‍‌‌‍‌‌‌‍‍‌‍‍‌⁠</span><span data-l="en">What the compressor must do, the chosen solution and why.⁠‌‍‌‌‍‌‍‌‌‍‍‌‍‍‍‍‌‍‍‌‍‍‍‌‌‍‍‌‌‌‌‍‌‍‍‍‌‌‍‍‌‌‍‌‌‌‌‌‌‍‌‌‌‍‍‍‌‍‍‌‌‌‌‍‌‍‍‌‍‍‌‌‌‍‍‌‍‍‌‌‌‍‍‌‌‌‌‍‌‍‍‍‌‍‌‌‌‍‍‌‍‍‍‍‌‌‍‌‌‌‌‌‌‌‍‍‌‌‍‌‌‌‍‍‌‌‌‌‌‌‍‍‌‌‍‌‌‌‍‍‌‍‍‌⁠</span></p>
     </div>
@@ -1612,12 +1675,12 @@ details.more > summary { transition: color .2s var(--ease); }
 <section class="sec specs" id="specs" aria-labelledby="specs-title">
   <div class="in">
     <div class="specs-head">
-      <p class="kicker"><b>08</b><span data-l="fr">Caractéristiques</span><span data-l="en">Specifications</span></p>
+      <p class="kicker"><span data-l="fr">Caractéristiques</span><span data-l="en">Specifications</span></p>
       <h2 id="specs-title"><span data-l="fr">Fiche technique <span class="dim">du compresseur</span></span><span data-l="en">Technical data sheet <span class="dim">of the compressor</span></span></h2>
     </div>
     <div class="ledger-head">
       <h3><span data-l="fr">D'où viennent les chiffres</span><span data-l="en">Where the figures come from</span></h3>
-      <p><span data-l="fr">Valeurs calculées sur la maquette CAO. Valeurs électriques : mesures du TP d'électronique (partie 03) ; la force à 12 V est extrapolée, le couple calculé avec des hypothèses.</span><span data-l="en">Values computed from the CAD model. Electrical values: measurements from the electronics lab (section 03); the force at 12 V is extrapolated, the torque calculated with assumptions.</span></p>
+      <p><span data-l="fr">Valeurs calculées sur la maquette CAO. Valeurs électriques : mesures du TP d'électronique (partie Embrayage électromagnétique) ; la force à 12 V est extrapolée, le couple calculé avec des hypothèses.</span><span data-l="en">Values computed from the CAD model. Electrical values: measurements from the electronics lab (Electromagnetic clutch section); the force at 12 V is extrapolated, the torque calculated with assumptions.</span></p>
     </div>
     <div>
       <dl class="ledger">
@@ -1626,7 +1689,7 @@ details.more > summary { transition: color .2s var(--ease); }
         <div><dt><span data-l="fr">Entraînement</span><span data-l="en">Drive</span></dt><dd><span data-l="fr">Poulie à courroie</span><span data-l="en">Belt pulley</span><small><span data-l="fr">avec embrayage électromagnétique</span><span data-l="en">with electromagnetic clutch</span></small></dd></div>
         <div><dt><span data-l="fr">Encombrement</span><span data-l="en">Overall size</span></dt><dd class="dims-total num"></dd></div>
         <div><dt><span data-l="fr">Composition</span><span data-l="en">Composition</span></dt><dd class="num"><span data-l="fr">52 pièces</span><span data-l="en">52 parts</span><small><span data-l="fr">40 références</span><span data-l="en">40 distinct parts</span></small></dd></div>
-        <div><dt><span data-l="fr">Cylindrée (estimée)</span><span data-l="en">Displacement (estimated)</span></dt><dd class="num">≈ 77 cm³<small><span data-l="fr">par tour, calculée sur la CAO (partie 02)</span><span data-l="en">per revolution, computed from the CAD model (section 02)</span></small></dd></div>
+        <div><dt><span data-l="fr">Cylindrée (estimée)</span><span data-l="en">Displacement (estimated)</span></dt><dd class="num">≈ 77 cm³<small><span data-l="fr">par tour, calculée sur la CAO (partie Fonctionnement)</span><span data-l="en">per revolution, computed from the CAD model (How it works section)</span></small></dd></div>
         <div><dt><span data-l="fr">Rapport volumétrique</span><span data-l="en">Built-in volume ratio</span></dt><dd class="num">≈ <span data-l="fr">1,9</span><span data-l="en">1.9</span><small><span data-l="fr">38,7 → 20,4 cm³ par poche</span><span data-l="en">38.7 → 20.4 cm³ per pocket</span></small></dd></div>
         <div><dt><span data-l="fr">Bobine d'embrayage</span><span data-l="en">Clutch coil</span></dt><dd class="num">12 V · <span data-l="fr">3,33 A</span><span data-l="en">3.33 A</span><small><span data-l="fr">R = 3,57 Ω, 40 W</span><span data-l="en">R = 3.57 Ω, 40 W</span></small></dd></div>
         <div><dt><span data-l="fr">Couple transmissible</span><span data-l="en">Transmittable torque</span></dt><dd class="num">≈ 10 N·m<small><span data-l="fr">force de plaquage ≈ 2330 N à 12 V (extrapolée)</span><span data-l="en">clamping force ≈ 2,330 N at 12 V (extrapolated)</span></small></dd></div>
@@ -1639,7 +1702,7 @@ details.more > summary { transition: color .2s var(--ease); }
 <section class="sec doc" id="doc" aria-labelledby="doc-title">
   <div class="in">
     <div class="doc-head">
-      <p class="kicker"><b>09</b><span data-l="fr">Dossier technique</span><span data-l="en">Technical file</span></p>
+      <p class="kicker"><span data-l="fr">Dossier technique</span><span data-l="en">Technical file</span></p>
       <h2 id="doc-title"><span data-l="fr">Documentation <span class="dim">technique</span></span><span data-l="en">Technical <span class="dim">documentation</span></span></h2>
       <p class="lead"><span data-l="fr">Dossier technique bilingue du compresseur : fonctionnement, pièces et matériaux, montage, cinématique et étude électrique.</span><span data-l="en">Bilingual technical documentation on the compressor: operation, parts and materials, assembly, kinematics and electrical analysis.</span></p>
     </div>
@@ -1895,7 +1958,7 @@ const easeIO = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2
 const san = (s) => s.replace(/\s/g, '_').replace(/[\[\]\.:\/]/g, '');
 const pname = (base) => (CS.lang === 'fr' ? DATA.parts[base].fr : DATA.parts[base].en);
 
-const canvas = $('#stage'), poster = $('#poster'), loaderEl = $('#loader'), tagsEl = $('#tags'), glow = $('#glow');
+const canvas = $('#stage'), loaderEl = $('#loader'), tagsEl = $('#tags'), glow = $('#glow');
 const exEl = $('#explorer'), exInfo = $('#ex-info'), exRange = $('#ex-e'), exOut = $('#ex-eo');
 let renderer;
 try {
@@ -1953,7 +2016,8 @@ if (renderer) {
   const SHAFT = ['CS-Axe-Excentrique', 'CS-Masse-Inertie', 'CS-Masselotte', 'CS-Roulmt-axe-excentrique', 'CS-Vis-CHC-M4x16', 'CS-Circlips-Ext-10', 'CS-Volute-Mobile', 'CS-Roulmt-35-47'];
   const CLUTCH = ['CS-Poulie-Friction', 'CS-Embrayage', 'CS-Electro-Aimant', 'CS-Roulmt-35-52', 'CS-Circlips-Ext33', 'CS-Circlips-Ext-46', 'CS-Ecrou-M8'];
   const SCENES = {
-    hero: {},
+    board: {},
+    whole: {},
     explode: {},
     core: { focus: CORE, labels: ['CS-Volute-Fixe', 'CS-Volute-Mobile'], hl: ['CS-Volute-Mobile'] },
     shaft: { focus: SHAFT, labels: ['CS-Axe-Excentrique', 'CS-Masse-Inertie', 'CS-Masselotte', 'CS-Volute-Mobile'], labelsM: ['CS-Axe-Excentrique', 'CS-Volute-Mobile'], hl: ['CS-Axe-Excentrique'] },
@@ -1961,7 +2025,7 @@ if (renderer) {
     end: {},
   };
 
-  const cur = { e: 0, tx: 0, ty: 0, tz: 0, dist: 600, az: 32, el: 16, ox: -0.2, oy: 0 };
+  const cur = { e: 0, g: 0, tx: 0, ty: 0, tz: 0, dist: 600, az: 32, el: 16, ox: -0.2, oy: 0 };
   const tgt = { ...cur };
   let keys = [], fScroll = 0, needs = true, lastT = performance.now();
   const time0 = performance.now();
@@ -1985,11 +2049,16 @@ if (renderer) {
     return anchors.length - 1;
   }
 
-  function applyExplode(e) {
+  // e : éclatement (0 monté, 1 éclaté) ; g : planche (0 éclaté, 1 pièces posées à plat).
+  // Dans la vitrine les pièces partent l'une après l'autre, de la poulie vers le corps, et reviennent dans l'ordre inverse.
+  function applyExplode(e, g = 0) {
+    const lag = ex.on ? 0.3 : 0.55;
     for (const it of insts) {
-      const t = easeIO(clamp((e - it.k) / (1 - it.k), 0, 1));
+      const k = it.k * lag, t = easeIO(clamp((e - k) / (1 - k), 0, 1));
       it.o.position.copy(it.p0).addScaledVector(it.d, t);
       if (it.pop > 1e-3) it.o.position.addScaledVector(it.dn, POP * it.pop);
+      if (g > 1e-4 && it.cell) board.pose(it, g);
+      else if (it.posed) { it.o.quaternion.copy(it.q0); it.o.scale.copy(it.s0); it.posed = false; }
     }
   }
   function boxOf(list) {
@@ -2017,7 +2086,7 @@ if (renderer) {
     keys = steps.map((s) => {
       const k = s.dataset.key, sc = SCENES[k] || {};
       let K;
-      if (k === 'hero') { K = fit(bA, 32, 16, m ? AW : 0.46, AH, { e: 0, ...side(-0.24) }); K.dist *= m ? 1.02 : 1.04; }
+      if (k === 'whole') { K = fit(bA, 32, 16, m ? AW : 0.46, AH, { e: 0, ...side(-0.24) }); K.dist *= m ? 1.22 : 1.04; if (m) K.oy = 0.25; }
       else if (k === 'explode') {
         const sz = bE.getSize(new THREE.Vector3());
         K = fit(bE, m ? 50 : 12, m ? 20 : 13, 1, 1, { e: 1, ...(m ? { ox: 0, oy: 0.2 } : { ox: 0, oy: 0.2 }) });
@@ -2028,24 +2097,36 @@ if (renderer) {
       else if (k === 'core') { applyExplode(1); K = fit(boxOf(listOf(CORE)), 42, 18, AW, AH, { e: 1, ...side(0.2) }); K.dist *= 1.05; }
       else if (k === 'shaft') { applyExplode(1); K = fit(boxOf(listOf(SHAFT)), 22, 18, m ? AW : 0.5, AH, { e: 1, ...side(-0.2) }); K.dist *= m ? 0.95 : 0.9; }
       else if (k === 'clutch') { applyExplode(1); K = fit(boxOf(listOf(CLUTCH)), -28, 16, m ? AW : 0.42, AH, { e: 1, ...side(0.22) }); K.dist *= m ? 1.12 : 1.05; }
+      else if (k === 'board') {
+        const c = bE.getCenter(new THREE.Vector3());
+        K = { tx: c.x, ty: c.y, tz: c.z, az: 0, el: 5, ox: 0, oy: 0, e: 1, g: 1, dist: innerHeight / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2) * (m ? 0.62 : 1.05)) };
+        board.layout(K);
+      }
       else { K = fit(bA, 212, 18, m ? AW : 0.38, AH, { e: 0, ...side(0.27) }); K.dist *= m ? 1.5 : 1; }
+      K.g = K.g || 0; K.key = k; K.board = k === 'board';
       K.focus = sc.focus ? new Set(sc.focus) : null;
       K.hl = new Set(sc.hl || []);
       K.labels = (m && sc.labelsM) || sc.labels || [];
       return K;
     });
-    applyExplode(cur.e);
+    applyExplode(cur.e, cur.g);
   }
 
   const tagState = { key: -1, alpha: 0, els: [] };
-  const explodeCopy = document.querySelector('.explode .copy');
+  const explodeCopy = document.querySelector('.explode .copy'), heroStats = $('.keystats');
   function targetFromScroll() {
     fScroll = scrollFloat();
     const i = Math.floor(fScroll), fr = fScroll - i;
     const A = keys[clamp(i, 0, keys.length - 1)], B = keys[clamp(i + 1, 0, keys.length - 1)];
-    const t = i === 0 ? smooth(0.05, 0.95, fr) : smooth(0.2, 0.85, fr);
-    for (const k of ['e', 'tx', 'ty', 'tz', 'az', 'el', 'ox', 'oy']) tgt[k] = lerp(A[k], B[k], t);
+    const t = A.board ? smooth(0.34, 0.88, fr) : A.key === 'whole' ? smooth(0.08, 0.95, fr) : smooth(0.2, 0.85, fr);
+    for (const k of ['e', 'g', 'tx', 'ty', 'tz', 'az', 'el', 'ox', 'oy']) tgt[k] = lerp(A[k], B[k], t);
     tgt.dist = Math.exp(lerp(Math.log(A.dist), Math.log(B.dist), t));
+    // remontage : les pièces quittent la planche, se réalignent sur l'arbre, puis s'emboîtent
+    if (A.board && B !== A) { tgt.dist = Math.exp(lerp(Math.log(A.dist), Math.log(B.dist), smooth(0.52, 0.94, fr))); tgt.g = 1 - smooth(0.02, 0.46, fr); tgt.e = 1 - smooth(0.34, 0.86, fr); if (mobileQ.matches) tgt.dist *= 1 + 0.9 * smooth(0.14, 0.4, fr) * (1 - smooth(0.52, 0.84, fr)); const c = smooth(0.6, 0.94, fr); tgt.ox = lerp(A.ox, B.ox, c); tgt.oy = lerp(A.oy, B.oy, c); }
+    if (heroStats && !reduceMotion) heroStats.style.opacity = (1 - smooth(0.1, 0.26, Math.abs(fScroll - iWhole))).toFixed(3);
+    // démontage : la caméra recule un peu avant que les premières pièces ne partent
+    if (A.key === 'whole') { const c = smooth(0.06, 0.72, fr); for (const k of ['tx', 'ty', 'tz', 'ox', 'oy']) tgt[k] = lerp(A[k], B[k], c); tgt.dist = Math.exp(lerp(Math.log(A.dist), Math.log(B.dist), c)); }
+    board.scroll();
     for (const it of insts) {
       const da = A.focus ? (A.focus.has(it.base) ? 0 : 1) : 0, db = B.focus ? (B.focus.has(it.base) ? 0 : 1) : 0;
       it.dimT = lerp(da, db, t);
@@ -2054,7 +2135,7 @@ if (renderer) {
     // le texte de la vue éclatée arrive quand les pièces sont presque écartées
     if (explodeCopy && !reduceMotion) {
       const rb = explodeCopy.getBoundingClientRect().bottom;  // il s'efface dès qu'il quitte sa place en bas de l'écran
-      explodeCopy.style.opacity = Math.min(clamp((fScroll - 0.5) / 0.3, 0, 1), 1 - clamp((innerHeight * 0.9 - rb) / (innerHeight * 0.16), 0, 1)).toFixed(3);
+      explodeCopy.style.opacity = Math.min(clamp((fScroll - iExplode + 0.5) / 0.3, 0, 1), 1 - clamp((innerHeight * 0.9 - rb) / (innerHeight * 0.16), 0, 1)).toFixed(3);
     }
     const near = Math.round(fScroll);
     tagState.alpha = keys[near] && keys[near].labels.length ? 1 - smooth(0.1, 0.28, Math.abs(fScroll - near)) : 0;
@@ -2105,7 +2186,8 @@ if (renderer) {
     rim.position.copy(target).addScaledVector(back, dist * 0.9).addScaledVector(right, dist * 0.6).add(new THREE.Vector3(0, dist * 0.5, 0));
     rim.target.position.copy(target);
   }
-  const heroW = () => clamp(1 - fScroll * 1.6, 0, 1);
+  const iWhole = steps.findIndex((s) => s.dataset.key === 'whole');
+  const heroW = () => clamp(1 - Math.abs(fScroll - iWhole) * 1.6, 0, 1);  // balancement et parallaxe quand le compresseur est monté
   function idleSwing() { return heroW() * 22 * Math.sin((performance.now() - time0) / 1000 * 0.4); }
   function moveGlow(target) {
     v3.copy(target).project(camera);
@@ -2176,7 +2258,7 @@ if (renderer) {
     canvas.style.touchAction = '';
     ex.pick = null; ex.hover = null; setHighlight(); renderInfo();
     insts.forEach(paint);
-    if (ready) { targetFromScroll(); applyExplode(cur.e); }
+    if (ready) { targetFromScroll(); applyExplode(cur.e, cur.g); }
     needs = true;
     if (ex.trigger) ex.trigger.focus();
   }
@@ -2272,6 +2354,209 @@ if (renderer) {
     canvas.addEventListener('pointerup', (ev) => { if (!ex.on && t0 && Math.hypot(ev.clientX - t0[0], ev.clientY - t0[1]) < 8 && pick.near()) pick.ptr = [ev.clientX, ev.clientY]; t0 = null; });
   }
 
+  /* ---------- planche : chaque repère de la nomenclature a sa case, une pièce choisie s'approche ---------- */
+  const board = (() => {
+    const el = $('#board'), stage = $('#bd-stage'), copy = $('#bd-copy'), intro = $('#bd-intro'), card = $('#bd-card');
+    const iB = steps.findIndex((s) => s.dataset.key === 'board');
+    const reps = Object.keys(DATA.parts).sort((a, b) => DATA.parts[a].rep - DATA.parts[b].rep);
+    const cells = new Map(), btns = new Map();
+    const B = { sel: null, hov: null, live: false, in: reduceMotion ? 1 : 0, go: false, yaw: 0, pitch: 0, drag: null, spin: true };
+    const V = (x, y, z) => new THREE.Vector3(x, y, z);
+    const AX = [V(1, 0, 0), V(0, 1, 0), V(0, 0, 1)];
+    const qa = new THREE.Quaternion(), qb = new THREE.Quaternion(), qu = new THREE.Quaternion(), qr = new THREE.Quaternion(), eu = new THREE.Euler();
+    const ca = V(0, 0, 0), cb = V(0, 0, 0), off = V(0, 0, 0), m4 = new THREE.Matrix4(), rootInv = new THREE.Matrix4().copy(root.matrix).invert(), qRootInv = new THREE.Quaternion().setFromRotationMatrix(rootInv);
+    let cam = null, D = 1, area = null, farea = null, introH = 150;
+
+    for (const base of reps) {
+      const b = document.createElement('button'); b.type = 'button'; b.dataset.base = base;
+      b.addEventListener('click', (ev) => { open(base); if (B.sel && !ev.detail) card.querySelector('[data-d="0"]').focus({ preventScroll: true }); });
+      b.addEventListener('pointerenter', (ev) => { if (ev.pointerType !== 'touch') { B.hov = base; needs = true; } });
+      b.addEventListener('pointerleave', () => { if (B.hov === base) { B.hov = null; needs = true; } });
+      b.addEventListener('focus', () => { if (b.matches(':focus-visible')) { B.hov = base; needs = true; } });
+      b.addEventListener('blur', () => { if (B.hov === base) { B.hov = null; needs = true; } });
+      el.appendChild(b); btns.set(base, b);
+    }
+    function names() { for (const [base, b] of btns) { b.innerHTML = `<span class="nm">${pname(base)}</span>`; b.setAttribute('aria-label', pname(base)); } }
+
+    /* orientation de présentation, dans le repère de la vue (x droite, y haut, z vers le lecteur) :
+       disques et plaques de face, vis et arbre couchés en biais, le tout légèrement incliné */
+    function present(base, size) {
+      const ord = [0, 1, 2].sort((a, b) => size.getComponent(b) - size.getComponent(a)), [M, N, S] = ord, sz = ord.map((i) => size.getComponent(i));
+      const long = base !== 'CS-Corps' && sz[1] / sz[2] < 1.35 && sz[0] / sz[1] > 1.2;
+      const P = [V(0, 0, 0), V(0, 0, 0), V(0, 0, 0)]; // image des axes CAO dans la vue
+      let tilt;
+      if (long) {
+        const sg = M === 2 ? 1 : -1;
+        P[M] = V(Math.cos(0.6), Math.sin(0.6), 0).multiplyScalar(sg); P[S] = V(0, 0, 1); P[N] = V(0, 0, 0);
+        const c = AX[M].clone().cross(AX[S]).getComponent(N); P[N] = P[M].clone().cross(P[S]).multiplyScalar(c);
+        tilt = eu.set(0.2, -0.5, 0).clone();
+      } else {
+        const F = base === 'CS-Corps' ? 2 : S;                       // axe tourné vers le lecteur
+        const plate = sz[0] / sz[1] > 1.35;
+        const U = plate ? M : F === 0 ? 2 : 0;                       // axe repère dans le plan
+        P[F] = V(0, 0, F === 2 && base !== 'CS-Volute-Mobile' ? -1 : 1);
+        P[U] = plate ? V(1, 0, 0) : V(0, 1, 0);
+        const O = 3 - F - U, c = AX[F].clone().cross(AX[U]).getComponent(O); P[O] = P[F].clone().cross(P[U]).multiplyScalar(c);
+        tilt = eu.set(0.34, -0.5, 0).clone();
+      }
+      m4.makeBasis(P[0], P[1], P[2]);
+      return new THREE.Quaternion().setFromEuler(tilt).multiply(new THREE.Quaternion().setFromRotationMatrix(m4));
+    }
+    function extent(q, size) { // encombrement projeté d'une boîte tournée
+      let w = 0, h = 0, d = 0;
+      for (let i = 0; i < 3; i++) { off.copy(AX[i]).applyQuaternion(q).multiplyScalar(size.getComponent(i)); w += Math.abs(off.x); h += Math.abs(off.y); d += Math.abs(off.z); }
+      return [w, h, d];
+    }
+    const mm = (d) => 2 * d * Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2) / innerHeight; // mm par pixel à la profondeur d
+    function point(px, py, d, target, q) { // point de l'écran à la profondeur d, et repère local qui fait face au lecteur
+      const u = mm(d);
+      target.copy(cam.p).addScaledVector(cam.f, d).addScaledVector(cam.r, (px - innerWidth / 2) * u).addScaledVector(cam.u, (innerHeight / 2 - py) * u);
+      const z = cam.p.clone().sub(target).normalize(), x = cam.u.clone().cross(z).normalize(), y = z.clone().cross(x);
+      q.setFromRotationMatrix(m4.makeBasis(x, y, z));
+    }
+
+    /* cases de la nomenclature : posées dès l'ouverture, avant même que la maquette soit chargée */
+    function grid() {
+      const m = mobileQ.matches, W = innerWidth, H = innerHeight, bar = 64, cr = copy.getBoundingClientRect();
+      if (!intro.hidden && intro.offsetHeight) introH = intro.offsetHeight;
+      area = m ? { x: 10, y: bar + 6, w: W - 20, h: H - bar - 6 - introH - 24 } : { x: cr.right + 36, y: bar + H * 0.03, w: 0, h: H * 0.94 - bar };
+      if (!m) area.w = W - area.x - Math.max(24, cr.left * 0.6);
+      farea = m ? { x: 12, y: bar + 4, w: W - 24, h: Math.max(170, H - bar - 420) } : area;
+      const nb = 5, ns = m ? 6 : 10, rs = Math.ceil(30 / ns), hb = area.h * (m ? 0.36 : 0.5) / 2, hs = (area.h - 2 * hb) / rs;
+      reps.forEach((base, i) => {
+        const big = i < 10, j = i - 10, n = big ? nb : ns, col = big ? i % nb : j % ns, row = big ? Math.floor(i / nb) : Math.floor(j / ns);
+        const w = area.w / n, h = big ? hb : hs, c = { x: area.x + col * w, y: area.y + (big ? row * hb : 2 * hb + row * hs), w, h, big, wave: (col / n + (big ? row : 2 + row) / (2 + rs)) / 2 };
+        cells.set(base, c);
+        const b = btns.get(base); b.className = !big && col >= ns - 2 ? 'r' : '';
+        b.style.cssText = `left:${c.x}px;top:${c.y}px;width:${w}px;height:${h}px`;
+      });
+      Object.assign(stage.style, { left: farea.x + 'px', top: farea.y + 'px', width: farea.w + 'px', height: farea.h + 'px' });
+    }
+    function layout(K) {
+      grid();
+      const az = THREE.MathUtils.degToRad(K.az), e = THREE.MathUtils.degToRad(K.el), t = V(K.tx, K.ty, K.tz);
+      const p = V(K.tx + K.dist * Math.sin(az) * Math.cos(e), K.ty + K.dist * Math.sin(e), K.tz + K.dist * Math.cos(az) * Math.cos(e));
+      const f = t.clone().sub(p).normalize(), r = f.clone().cross(V(0, 1, 0)).normalize(), u = r.clone().cross(f);
+      cam = { p, f, r, u }; D = K.dist;
+      const m = mobileQ.matches;
+      reps.forEach((base) => {
+        const c = cells.get(base), big = c.big;
+        const list = byBase.get(base) || [];
+        list.forEach((it, q) => {
+          if (!it.q1) {
+            const g = it.o.geometry; if (!g.boundingBox) g.computeBoundingBox();
+            it.c0 = g.boundingBox.getCenter(V(0, 0, 0)).multiply(it.s0).applyQuaternion(it.q0);
+            const s = g.boundingBox.getSize(V(0, 0, 0)).multiply(it.s0), a = V(0, 0, 0);
+            for (let i2 = 0; i2 < 3; i2++) { off.copy(AX[i2]).applyQuaternion(it.q0).multiplyScalar(s.getComponent(i2)); a.x += Math.abs(off.x); a.y += Math.abs(off.y); a.z += Math.abs(off.z); }
+            it.size = a; it.q1 = present(base, a);
+          }
+          const N = list.length, nc = N > 4 ? 4 : N > 1 ? 2 : 1, nr = Math.ceil(N / nc), cx = q % nc, cy = Math.floor(q / nc);
+          const [ew, eh, ed] = extent(it.q1, it.size), lab = 0, u0 = mm(D);
+          const place = (A, fill, lb, d) => {
+            const sw = A.w * fill / nc, sh = (A.h - lb) * fill / nr;
+            return { x: A.x + A.w / 2 + (cx - (nc - 1) / 2) * sw, y: A.y + (A.h - lb) / 2 + (cy - (nr - 1) / 2) * sh, sw, sh, d };
+          };
+          const P1 = place(c, 0.88, lab, D), rel = Math.max(it.size.x, it.size.y, it.size.z) / (big ? 172 : 122);
+          it.cell = { ...P1, s: Math.min(P1.sw * 0.94 / ew, P1.sh * 0.94 / eh) * u0 * Math.pow(Math.min(1, rel), big ? 0.3 : 0.12) };
+          const Df = D * 0.62, P2 = place(farea, 0.86, 0, Df), R = Math.hypot(ew, eh, ed);
+          it.near = { ...P2, s: Math.min(P2.sw, P2.sh) / R * mm(Df) * (N > 1 ? 1.2 : 1.32) };
+          it.C1 = V(0, 0, 0); it.Q1 = new THREE.Quaternion(); point(it.cell.x, it.cell.y, D, it.C1, it.Q1);
+          it.C2 = V(0, 0, 0); it.Q2 = new THREE.Quaternion(); point(it.near.x, it.near.y, Df, it.C2, it.Q2);
+          it.bk = c.wave; // vague de départ, d'un coin à l'autre de la planche
+        });
+      });
+    }
+
+    /* pose d'une pièce entre l'éclaté (position déjà calculée) et sa case, puis entre sa case et l'avant-plan */
+    function pose(it, g) {
+      const t = easeIO(clamp((g - it.bk * 0.45) / 0.55, 0, 1));
+      if (t <= 0) { if (it.posed) { it.o.quaternion.copy(it.q0); it.o.scale.copy(it.s0); it.posed = false; } return; }
+      // case (monde)
+      cb.copy(it.C1); qu.setFromEuler(eu.set(mouse.sy * 0.1, mouse.sx * 0.16, 0)); qb.copy(it.Q1).multiply(qu).multiply(it.q1); let s = it.cell.s;
+      if (B.in < 1) { const n = 1 - Math.pow(1 - clamp((B.in - it.bk * 0.6) / 0.4, 0, 1), 3); s *= Math.max(0.001, n); cb.addScaledVector(cam.f, D * 0.12 * (1 - n)); } // arrivée des pièces dans leur case
+      if (it.bh > 1e-3) { cb.addScaledVector(cam.f, -D * 0.05 * it.bh); s *= 1 + 0.08 * it.bh; }
+      if (it.bf > 1e-3) {
+        const f = easeIO(it.bf);
+        cb.lerp(it.C2, f); s = Math.exp(lerp(Math.log(s), Math.log(it.near.s), f));
+        qu.setFromEuler(eu.set(B.pitch, B.yaw, 0)); qr.copy(it.Q2).multiply(qu).multiply(it.q1); qb.slerp(qr, f);
+      }
+      // retour dans le repère CAO
+      cb.applyMatrix4(rootInv); qb.premultiply(qRootInv);
+      ca.copy(it.o.position).add(it.c0);
+      // vol : léger arc vers le lecteur
+      const arc = Math.sin(Math.PI * t) * D * 0.06; off.copy(cam.f).multiplyScalar(-arc).applyQuaternion(qRootInv);
+      ca.lerp(cb, t).add(off); s = lerp(1, s, t); qa.identity().slerp(qb, t);
+      it.o.quaternion.copy(qa).multiply(it.q0); it.o.scale.copy(it.s0).multiplyScalar(s);
+      it.o.position.copy(ca).sub(off.copy(it.c0).multiplyScalar(s).applyQuaternion(qa));
+      it.posed = true;
+    }
+
+    const info = (rep) => { for (const g of window.CS_PIECES || []) for (const p of g.p) { const n = (p.rep.match(/\d+/g) || []).map(Number); if (n.includes(rep) || (/ à |-|–/.test(p.rep) && n.length === 2 && rep >= n[0] && rep <= n[1])) return p; } return null; };
+    const CERT = { o: ['constaté au TP', 'seen in the lab'], s: ['sourcé', 'sourced'], p: ['probable', 'likely'], h: ['hypothèse', 'assumption'] };
+    function fill() {
+      const base = B.sel; if (!base) return;
+      const p = DATA.parts[base], st = DATA.stations.find((x) => x.parts.includes(base)), c = classOf(base), i = info(p.rep), l = CS.lang === 'fr' ? 0 : 1;
+      const row = (k, v) => `<div><dt>${k}</dt><dd>${v}</dd></div>`;
+      card.innerHTML = `<h2>${i && !/à/.test(i.rep) ? i.n[l].replace(/\s*\(×\d+\)/, '').replace(/« /g, '«\u00a0').replace(/ »/g, '\u00a0»') : pname(base)}</h2>${i ? `<p class="bd-fn">${i.fn[l]}</p>` : ''}
+        <dl class="bd-dl">${p.qty > 1 ? row(T('Quantité', 'Quantity'), p.qty) : ''}${row(T('Encombrement', 'Overall size'), p.dims.map((v) => CS.fmt(v)).join(' × ') + ' mm')}${row('Volume', CS.fmt2(p.vol) + ' cm³' + (p.qty > 1 ? T(' par pièce', ' each') : ''))}${i ? row(T('Matériau', 'Material'), `${i.m[l]}<small>${CERT[i.c][l]}</small>`) : ''}${row(T('Classe', 'Class'), `<i style="background:${c.c}"></i>${c.id !== 'L' ? (l ? c.id.replace('CE', 'EC') : c.id) + ' · ' : ''}${l ? c.en : c.fr}`)}${row(T('Ensemble', 'Assembly'), l ? st.en : st.fr)}</dl>
+        <div class="bd-nav"><button type="button" class="btn btn-ghost btn-sm sq" data-d="-1" aria-label="${l ? 'Previous part' : 'Pièce précédente'}">←</button><button type="button" class="btn btn-ghost btn-sm sq" data-d="1" aria-label="${l ? 'Next part' : 'Pièce suivante'}">→</button><button type="button" class="btn btn-ghost btn-sm" data-d="0">${T('Toute la planche', 'All parts')}</button></div>`;
+    }
+    function open(base) {
+      if (!B.live) return;
+      B.sel = base; B.hov = null; B.yaw = 0; B.pitch = 0; B.spin = !reduceMotion;
+      intro.hidden = true; card.hidden = false; stage.hidden = false; el.classList.add('sel'); fill(); el.inert = true; needs = true;
+    }
+    function close(refocus) {
+      if (!B.sel) return; const b = btns.get(B.sel);
+      B.sel = null; intro.hidden = false; card.hidden = true; stage.hidden = true; el.classList.remove('sel'); el.inert = !B.live; needs = true;
+      if (refocus) b.focus({ preventScroll: true });
+    }
+    card.addEventListener('click', (ev) => {
+      const b = ev.target.closest('[data-d]'); if (!b) return; const d = +b.dataset.d;
+      if (!d) return close(ev.detail === 0);
+      open(reps[(reps.indexOf(B.sel) + d + reps.length) % reps.length]); card.querySelector(`[data-d="${d}"]`).focus({ preventScroll: true });
+    });
+    document.addEventListener('click', (ev) => { if (B.sel && !ev.target.closest('#bd-card, #bd-stage, #board')) close(); });
+    addEventListener('keydown', (ev) => {
+      if (!B.sel || ex.on) return;
+      if (ev.key === 'Escape') close(true);
+      else if (ev.key === 'ArrowRight' || ev.key === 'ArrowLeft') { ev.preventDefault(); open(reps[(reps.indexOf(B.sel) + (ev.key === 'ArrowRight' ? 1 : -1) + reps.length) % reps.length]); }
+    });
+    stage.addEventListener('pointerdown', (ev) => { B.drag = { x: ev.clientX, y: ev.clientY, m: 0 }; stage.setPointerCapture(ev.pointerId); });
+    stage.addEventListener('pointermove', (ev) => {
+      if (!B.drag) return; const dx = ev.clientX - B.drag.x, dy = ev.clientY - B.drag.y;
+      B.drag.m += Math.abs(dx) + Math.abs(dy); if (B.drag.m > 5) B.spin = false;
+      B.yaw += dx * 0.009; B.pitch = clamp(B.pitch + dy * 0.007, -1.3, 1.3); B.drag.x = ev.clientX; B.drag.y = ev.clientY; needs = true;
+    });
+    stage.addEventListener('pointerup', () => { if (B.drag && B.drag.m < 5) close(); B.drag = null; });
+    stage.addEventListener('pointercancel', () => (B.drag = null));
+    document.addEventListener('cs:lang', () => { names(); fill(); });
+    names(); grid(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { grid(); if (ready) { buildKeys(); targetFromScroll(); } });
+
+    return Object.assign(B, {
+      grid, layout, pose, close,
+      enter() { B.go = true; if (fScroll > 0.3) B.in = 1; },
+      scroll() { // texte et cases visibles seulement autour de la planche
+        copy.style.opacity = (1 - smooth(0.05, 0.2, fScroll - iB)).toFixed(3);
+        if (B.sel && fScroll - iB > 0.012) close();
+      },
+      update(a, dt) {
+        if (B.in < 1 && B.go) { B.in = Math.min(1, B.in + dt / 1.5); needs = true; }
+        const near = Math.abs(fScroll - iB) < 0.4 && !ex.on, al = near ? smooth(0.95, 0.998, cur.g) : 0;
+        if (B.al !== al) { B.al = al; el.style.opacity = al.toFixed(3); el.classList.toggle('off', al <= 0); }
+        const live = al > 0.6 && B.in >= 1; if (live !== B.live) { B.live = live; el.classList.toggle('live', live); el.inert = !live || !!B.sel; if (!live) B.hov = null; }
+        let mv = false;
+        for (const it of insts) {
+          const f = it.base === B.sel ? 1 : 0, h = it.base === B.hov && !B.sel ? 1 : 0;
+          if (Math.abs(f - it.bf) > 1e-3) { it.bf += clamp(f - it.bf, -dt * 1.9, dt * 1.9) || 0; if (reduceMotion) it.bf = f; mv = true; } else it.bf = f;
+          if (Math.abs(h - it.bh) > 1e-3) { it.bh += (h - it.bh) * a; mv = true; } else it.bh = h;
+        }
+        if (B.sel) { if (B.spin) B.yaw += dt * 0.35; mv = mv || B.spin; }
+        return mv;
+      },
+    });
+  })();
+
   /* ---------- boucle ---------- */
   const tv = new THREE.Vector3();
   function frame(now) {
@@ -2310,17 +2595,18 @@ if (renderer) {
     }
     mouse.sx += (mouse.x - mouse.sx) * a; mouse.sy += (mouse.y - mouse.sy) * a;
     if (Math.abs(mouse.x - mouse.sx) > 1e-3 || Math.abs(mouse.y - mouse.sy) > 1e-3) moving = true;
-    for (const k of ['e', 'tx', 'ty', 'tz', 'dist', 'az', 'el', 'ox', 'oy']) {
+    for (const k of ['e', 'g', 'tx', 'ty', 'tz', 'dist', 'az', 'el', 'ox', 'oy']) {
       const d = tgt[k] - cur[k];
-      if (Math.abs(d) > (k === 'e' || k === 'ox' || k === 'oy' ? 1e-4 : 0.01)) { cur[k] += d * a; moving = true; } else cur[k] = tgt[k];
+      if (Math.abs(d) > (k === 'e' || k === 'g' || k === 'ox' || k === 'oy' ? 1e-4 : 0.01)) { cur[k] += d * a; moving = true; } else cur[k] = tgt[k];
     }
     pick.update();
+    if (ready && board.update(a, dt)) moving = true;
     for (const it of insts) {
-      const dT = Math.max(it.dimT, pick.iso && it.cid !== pick.iso ? 1 : 0);
+      const dT = Math.max(it.dimT, pick.iso && it.cid !== pick.iso ? 1 : 0, board.sel && it.base !== board.sel ? (mobileQ.matches ? 1.08 : 0.9) : 0);
       const d = dT - it.dim;
       if (Math.abs(d) > 1e-3) { it.dim += d * a; moving = true; } else it.dim = dT;
       setOpacity(it);
-      const hT = Math.max(it.hlT, it.base === pick.hov ? 1 : 0);
+      const hT = Math.max(it.hlT, it.base === pick.hov || it.base === board.hov ? 1 : 0);
       const dh = hT - it.hl;
       if (Math.abs(dh) > 1e-3) { it.hl += dh * a; moving = true; paint(it); } else if (it.hl !== hT) { it.hl = hT; paint(it); }
       const pT = it.base === pick.hov ? 1 : 0, dp = pT - it.pop;
@@ -2330,7 +2616,7 @@ if (renderer) {
     const inView = scrollY < end + innerHeight * 0.6;
     const swinging = !reduceMotion && heroW() > 0;
     if (ready && inView && (moving || needs || (swinging && ((frame.n = (frame.n || 0) + 1) & 1)))) {
-      applyExplode(cur.e);
+      applyExplode(cur.e, cur.g);
       placeCamera();
       renderer.render(scene, camera);
       moveGlow(tv.set(cur.tx, cur.ty, cur.tz));
@@ -2352,7 +2638,7 @@ if (renderer) {
     renderer.setPixelRatio(pr());
     renderer.setSize(innerWidth, innerHeight, false);
     computeAnchors();
-    if (ready) { buildKeys(); targetFromScroll(); }
+    if (ready) { buildKeys(); targetFromScroll(); } else board.grid();
     needs = true;
   }
   addEventListener('scroll', () => { if (ready && !ex.on) targetFromScroll(); }, { passive: true });
@@ -2404,14 +2690,14 @@ if (renderer) {
       o.geometry.computeBoundingBox();
       const mat = material(base);
       o.material = mat;
-      const it = { o, base, p0: o.position.clone(), d: new THREE.Vector3(d[0], d[1], d[2]), mat, dim: 0, dimT: 0, hl: 0, hlT: 0, k: 0, pop: 0, cid: classOf(base).id };
+      const it = { o, base, p0: o.position.clone(), q0: o.quaternion.clone(), s0: o.scale.clone(), bf: 0, bh: 0, d: new THREE.Vector3(d[0], d[1], d[2]), mat, dim: 0, dimT: 0, hl: 0, hlT: 0, k: 0, pop: 0, cid: classOf(base).id };
       it.dn = it.d.lengthSq() > 0 ? it.d.clone().normalize() : new THREE.Vector3();
       insts.push(it); byObj.set(o, it);
       if (!byBase.has(base)) byBase.set(base, []);
       byBase.get(base).push(it);
     });
     const lenMax = Math.max(...insts.map((it) => it.d.length()));
-    for (const it of insts) it.k = 0.3 * (1 - it.d.length() / lenMax);
+    for (const it of insts) it.k = 1 - it.d.length() / lenMax;
     ready = true;
     // maquette montée partagée avec le circuit de climatisation
     root.updateMatrixWorld(true);
@@ -2420,7 +2706,7 @@ if (renderer) {
     computeAnchors(); buildKeys(); targetFromScroll();
     Object.assign(cur, tgt);
     for (const it of insts) { it.dim = it.dimT; it.hl = it.hlT; paint(it); }
-    loaderEl.hidden = true; poster.classList.add('gone');
+    loaderEl.hidden = true; board.enter();
     if (ex.on) { applyExplode(ex.e); frameGroup(ex.g, true); }
   }
   requestAnimationFrame(frame);
@@ -4732,7 +5018,7 @@ const LINKS = [
   { id: 'L3', sym: ['CE1', 'CE3'], sfr: "Appui plan en B, de normale <span class='vec'>z</span>", sen: "Planar at B, normal <span class='vec'>z</span>", a: 'CE3', b: 'CE1', kind: 'plane', pt: 'B',
     fr: 'Appui plan de normale z', en: 'Planar joint, normal z', dof: [1, 1, 0, 0, 0, 1], tor: [['0', 'v<sub>x</sub>'], ['0', 'v<sub>y</sub>'], ['ω<sub>z</sub>', '0']],
     rfr: 'Billes entre la volute mobile et le bâti, rond guide-bille, grande rondelle.', ren: 'Balls between the orbiting scroll and the frame, ball guide ring, large washer.',
-    jfr: "Les billes reprennent la poussée du gaz selon z. En plus, l'anti-rotation à billes bloque ω<sub>z</sub> : la volute translate sans tourner.", jen: 'The balls take the gas thrust along z. The ball anti-rotation also blocks ω<sub>z</sub>: the scroll translates without turning.', parts: /Billes|Rond-Guide|Grande-Rondelle|Vis_M4x20/ },
+    jfr: "Les billes reprennent la poussée du gaz selon z. En plus, l'anti-rotation à billes bloque ω<sub>z</sub> : la volute translate sans tourner. De l'autre côté, la volute mobile s'appuie aussi sur la volute fixe : c'est un second contact plan, mais entre les deux mêmes classes (CE3 et CE1), donc le schéma minimal n'en garde qu'un.", jen: 'The balls take the gas thrust along z. The ball anti-rotation also blocks ω<sub>z</sub>: the scroll translates without turning. On the other side, the orbiting scroll also bears on the fixed scroll: a second planar contact, but between the same two classes (EC3 and EC1), so the minimal diagram keeps only one.', parts: /Billes|Rond-Guide|Grande-Rondelle|Vis_M4x20/ },
   { id: 'L4', sym: ['CE1', 'CE4'], sfr: "Pivot d'axe (O, <span class='vec'>z</span>)", sen: "Revolute, axis (O, <span class='vec'>z</span>)", a: 'CE1', b: 'CE4', kind: 'pivot', pt: 'O',
     fr: "Pivot d'axe (O, z)", en: 'Revolute joint, axis (O, z)', dof: [0, 0, 0, 0, 0, 1], tor: [['0', '0'], ['0', '0'], ['ω<sub>z</sub>', '0']],
     rfr: 'Roulement 35-52 de la poulie, sur le nez du couvercle, arrêté par un circlips.', ren: '35-52 pulley bearing, on the front cover nose, held by a circlip.',
@@ -4973,8 +5259,9 @@ function bush(p, r, cid, link, g) { tube(p.clone().addScaledVector(U, -D.bL / 2)
 // arrêts de l'arbre (solide B), juste à l'extérieur du palier : disques minces
 function stops(p, r, cid, link, g) { for (const s of [-1, 1]) disc(p.clone().addScaledVector(U, s * (D.bL / 2 + 2.6)), r, 1.4, cid, link, g, { w: W.ring, fill: 0.28 }); }
 // appui plan : deux cadres rectangulaires parallèles, normale U ; e1, e2 = axes du cadre ; side = côté du solide B
-function plane3(p, cA, cB, link, gA, gB, e1, e2, side) {
-  const frame = (cid, s, g, off) => {
+// pA, sA = centre et côté de la plaque fixe ; pB, sB = ceux de la plaque mobile (elles se font toujours face)
+function plane3(pA, sA, pB, sB, cA, cB, link, gA, gB, e1, e2, side) {
+  const frame = (cid, p, s, g, off) => {
     const ctr = p.clone().addScaledVector(U, off), arr = [];
     const k = [[-1, -1], [1, -1], [1, 1], [-1, 1]];
     for (let i = 0; i < 4; i++) {
@@ -4985,7 +5272,7 @@ function plane3(p, cA, cB, link, gA, gB, e1, e2, side) {
     mkFill(new THREE.PlaneGeometry(s, s).rotateX(-Math.PI / 2), cid, link, 0.13, g, ctr, U).quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(e1, U, e2));
     return ctr;
   };
-  return { a: frame(cA, D.plate, gA, -side * D.gap / 2), b: frame(cB, D.plate * 0.7, gB, side * D.gap / 2) };
+  return { a: frame(cA, pA, sA, gA, -side * D.gap / 2), b: frame(cB, pB, sB, gB, side * D.gap / 2) };
 }
 
 /* ---------- plan technique : sol quadrillé, trièdre, cartouche ---------- */
@@ -5045,7 +5332,7 @@ function build() {
   const up = new THREE.Vector3(0, 1, 0).addScaledVector(U, -U.y).normalize(), down = up.clone().negate();
   const side3 = new THREE.Vector3().crossVectors(U, up).normalize();
   const rdir = E > 0.5 ? radial.clone().normalize() : up.clone();
-  eVis = Math.max(E, 20);
+  eVis = Math.max(E, 16);
   const s1r = sOf(centerOf(/Roulmt-axe-excentrique/) || O), sAr = sOf(A0), minGap = D.bL + 18;
   const sA = Math.abs(sAr - s1r) < minGap ? s1r + (Math.sign(sAr - s1r) || -1) * minGap : sAr; // symbole écarté de L1 pour rester lisible
   const Av = ax(sA).addScaledVector(rdir, eVis);
@@ -5066,9 +5353,10 @@ function build() {
   bush(P1, D.bR, 'CE1', 'L1', gCE1); stops(P1, D.stopR, 'CE2', 'L1', gCE2);
   bush(Av, D.bR, 'CE3', 'L2', gCE3); stops(Av, D.stopR, 'CE2', 'L2', gCE2);
   // L3 : appui plan au droit des billes, décalé radialement ; cadre CE3 du côté du moyeu
-  const sgn = Math.sign(sA - s3) || 1, rr = eVis + D.bR + D.plate / 2 + 6;
-  const P3 = ax(s3).addScaledVector(rdir, rr), e1 = side3.clone(), e2 = new THREE.Vector3().crossVectors(e1, U).normalize();
-  const pl = plane3(P3, 'CE1', 'CE3', 'L3', gCE1, gCE3, e1, e2, sgn);
+  const pB = 18, pA = pB + 2 * eVis + 4; // la plaque du bâti couvre toute l'orbite
+  const sgn = Math.sign(sA - s3) || 1, rm = D.bR + pA / 2 + 2, rr = rm + eVis;
+  const P3 = ax(s3).addScaledVector(rdir, rr), M3 = ax(s3).addScaledVector(rdir, rm), e1 = side3.clone(), e2 = new THREE.Vector3().crossVectors(e1, U).normalize();
+  const pl = plane3(M3, pA, P3, pB, 'CE1', 'CE3', 'L3', gCE1, gCE3, e1, e2, sgn);
   // CE3 : du dessus du palier L2, en équerre, jusqu'au dos de son cadre
   const h3 = Av.clone().addScaledVector(rdir, D.bR), k3 = ax(sA).addScaledVector(rdir, rr);
   rod(h3, k3, 'CE3', gCE3); rod(k3, pl.b, 'CE3', gCE3);
@@ -5081,12 +5369,12 @@ function build() {
   disc(ax(s5 + 3.2), 10, 2, 'CE2', 'L5', gCE2);
   const fl = rod(ax(s5 + 4.2).addScaledVector(up, 9), ax(s5 + 16).addScaledVector(up, 24), 'CE2', gCE2, 'L5'); if (fl) fl.userData.weld = true;
   // CE1 : longeron sous l'axe, pattes vers L1, L4 et le cadre de L3, symbole de masse
-  const g = R * 0.46, gs = (s) => ax(s).addScaledVector(down, g);
+  const g = Math.max(R * 0.46, rm + pA / 2 + 8), gs = (s) => ax(s).addScaledVector(down, g);
   const sL3 = sOf(pl.a), sLo = Math.min(sL3, s1) - 10, sHi = Math.max(s4, s1) + 10;
   rod(gs(sLo), gs(sHi), 'CE1', gCE1);
   rod(P1.clone().addScaledVector(down, D.bR), gs(s1), 'CE1', gCE1);
   rod(P4.clone().addScaledVector(down, bR4), gs(s4), 'CE1', gCE1);
-  const lp = pl.a.clone().addScaledVector(e1, D.plate / 2), q = gs(sL3).addScaledVector(e1, D.plate / 2);
+  const lat = pl.a.clone().sub(O).dot(e1), lp = pl.a.clone().addScaledVector(down, pA / 2), q = gs(sL3).addScaledVector(e1, lat);
   rod(lp, q, 'CE1', gCE1); rod(q, gs(sL3), 'CE1', gCE1);
   const gm = (sLo + sHi) / 2;
   rod(gs(gm), gs(gm).addScaledVector(down, 10), 'CE1', gCE1);
@@ -5101,8 +5389,8 @@ function build() {
   sym.forEach((m) => (m.renderOrder = 2));
 
   Object.assign(anchors, { L1: [P1.clone().addScaledVector(up, 18), null], L2: [Av.clone().addScaledVector(rdir, 16).addScaledVector(U, 16), 'CE3'],
-    L3: [P3.clone().addScaledVector(rdir, D.plate / 2 + 8), 'CE3'], L4: [P4.clone().addScaledVector(up, 26), null], L5: [P5.clone().addScaledVector(U, 14).addScaledVector(up, 20), 'CE2'] });
-  FR.focus = { L1: P1, L2: Av, L3: P3, L4: P4, L5: P5 };
+    L3: [M3.clone().addScaledVector(e1, pA / 2 + 10), null], L4: [P4.clone().addScaledVector(up, 26), null], L5: [P5.clone().addScaledVector(U, 14).addScaledVector(up, 20), 'CE2'] });
+  FR.focus = { L1: P1, L2: Av, L3: M3, L4: P4, L5: P5 };
   tagsEl.innerHTML = LINKS.map((l) => `<button type="button" data-l="${l.id}">${l.id}</button>`).join('');
   tagsEl.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => select(b.dataset.l)));
 
